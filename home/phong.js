@@ -32,23 +32,23 @@
     'trong-hanh-chinh': {
       ten: 'Phòng Tổ chức - Hành chính - Tổng hợp', nhan: /hanh chinh|tong hop|tchc/,
       nut: [
-        nut('tb', 'Thông báo chung', 'cong-van', 'tb', 1, 'tb'), nut('ks', 'Tra khách sạn', 'giao-viec', 'ks', 1, 'ks'), nut('tau', 'Tra vé tàu - xe', 'ke-toan', 'tau', 1, 'tau'),
+        nut('lct', '', 'khong-mau', '', 1, 'htb'), nut('ks', 'Tra khách sạn', 'giao-viec', 'ks', 1, 'ks'), nut('tau', 'Tra vé tàu - xe', 'ke-toan', 'tau', 1, 'tau'),
         nut('ve', 'Tra vé máy bay', 'hanh-chinh', 've', 1, 've'), nut('ctp', 'Công tác phí', 'xi-mang', 'ctp'), nut('lich', 'Lịch họp và phòng họp', 'cong-van', 'lich', 1),
         nut('xe', 'Đăng ký xe', 'thanh-toan', 'xe', 1), nut('phep', 'Nghỉ phép', 'trinh-ky', 'phep', 1, 'phep'), nut('su', 'Hồ sơ nhân sự', 'giao-viec', 'su'), nut('cong', 'Chấm công', 'thanh-toan', 'cong', 1, 'cong'),
-        nut('t1', '', 'khong-mau', ''), nut('t2', '', 'khong-mau', ''),   // t1 đến t6 là nút trống, đặt tên sau
+        nut('t1', '', 'khong-mau', ''), nut('t2', '', 'khong-mau', ''),   // t1 đến t5 là nút trống, đặt tên sau
         nut('vpp', 'Văn phòng phẩm', 'ke-toan', 'vpp', 1, 'vpp'), nut('sua', 'Báo sửa chữa', 'xang-dau', 'sua', 1), nut('cd', 'Cài đặt', 'cai-dat', 'cd', 0, 'cd'),
-        nut('t3', '', 'khong-mau', ''), nut('bh', 'Bảo hiểm', 'ke-toan', 'bh'), nut('t4', '', 'khong-mau', ''), nut('t6', '', 'khong-mau', ''), nut('t5', '', 'khong-mau', ''), nut('td', 'Tuyển dụng', 'thanh-toan', 'td'),
+        nut('t3', '', 'khong-mau', ''), nut('bh', 'Bảo hiểm', 'ke-toan', 'bh'), nut('t4', '', 'khong-mau', ''), nut('tb', 'Thông báo chung', 'cong-van', 'tb', 0, 'tb'), nut('t5', '', 'khong-mau', ''), nut('td', 'Tuyển dụng', 'thanh-toan', 'td'),
       ],
-      du: { kieu: 'bon', luoi: `"tb tb ks ks . lich lich lich lich" ${N} "tb tb . . . lich lich lich lich" ${K} "tb tb tau tau . lich lich lich lich" ${N} "tb tb . . . . . . ." ${K} "tb tb ve ve . xe xe t1 t2" ${N} "tb tb . . . xe xe t1 t2" ${K} "tb tb ctp ctp . xe xe t1 t2" ${N} ". . . . . . . . ." ${R} "su cong phep phep . vpp sua cd cd" ${O} ". . . . . . . . ." ${K} "t3 t3 bh t4 . t6 t6 t5 td" ${O}${COT8}`,
-        co: { tb: 'to:1', ks: 'nho:2', tau: 'nho:2', ve: 'nho:2', ctp: 'nho:2', lich: 'rong', xe: 'vua:3', t1: 'dung3', t2: 'dung4', su: 'dung1', cong: 'dung2', phep: 'vua:2', vpp: 'dung1', sua: 'dung2', cd: 'vua:4', t3: 'vua:1', bh: 'dung3', t4: 'dung4', t6: 'vua:3', t5: 'dung3', td: 'dung4' } },
+      du: { kieu: 'bon', luoi: `"lct lct ks ks . lich lich lich lich" ${N} "lct lct . . . lich lich lich lich" ${K} "lct lct tau tau . lich lich lich lich" ${N} "lct lct . . . . . . ." ${K} "lct lct ve ve . xe xe t1 t2" ${N} "lct lct . . . xe xe t1 t2" ${K} "lct lct ctp ctp . xe xe t1 t2" ${N} ". . . . . . . . ." ${R} "su cong phep phep . vpp sua cd cd" ${O} ". . . . . . . . ." ${K} "t3 t3 bh t4 . tb tb t5 td" ${O}${COT8}`,
+        co: { lct: 'to:1', ks: 'nho:2', tau: 'nho:2', ve: 'nho:2', ctp: 'nho:2', lich: 'rong', xe: 'vua:3', t1: 'dung3', t2: 'dung4', su: 'dung1', cong: 'dung2', phep: 'vua:2', vpp: 'dung1', sua: 'dung2', cd: 'vua:4', t3: 'vua:1', bh: 'dung3', t4: 'dung4', tb: 'vua:3', t5: 'dung3', td: 'dung4' } },
     },
     'trong-xi-mang': { ten: 'Phòng Kinh doanh Xi măng', nhan: /xi mang/ },
     'trong-xang-dau': { ten: 'Phòng Kinh doanh Xăng dầu', nhan: /xang dau/ },
     'trong-ke-toan': { ten: 'Phòng Tài chính - Kế toán', nhan: /ke toan|tai chinh/ },
   };
   // Phòng chưa có tính năng riêng: các nút dùng chung nằm đúng chỗ như ở phòng Hành chính, ô còn lại là nước trong. Phòng nào có tính năng thì khai nut và du riêng
-  const HC = PHONG['trong-hanh-chinh'], DUNG_CHUNG = ['tb', 'lich', 'xe', 'phep', 'vpp', 'sua', 'cong'];
-  Object.values(PHONG).forEach((p) => { if (!p.nut) Object.assign(p, { du: HC.du, nut: HC.nut.map((n) => (DUNG_CHUNG.includes(n.o) ? { ...n } : nut(n.o, '', 'khong-mau', '', 1))) }); });
+  const HC = PHONG['trong-hanh-chinh'], DUNG_CHUNG = ['lct', 'lich', 'xe', 'phep', 'vpp', 'sua', 'cong'];
+  Object.values(PHONG).forEach((p) => { if (!p.nut) Object.assign(p, { du: HC.du, nut: HC.nut.map((n) => (DUNG_CHUNG.includes(n.o) ? { ...n } : nut(n.o, '', 'khong-mau', '', n.o === 'tb' ? 0 : 1))) }); });
 
   const boDau = (s) => String(s || '').toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
   // Ai mở được nút nội bộ của một phòng: người của phòng đó (theo tên phòng ban trong Cài đặt), quản trị,
