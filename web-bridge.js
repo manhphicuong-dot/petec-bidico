@@ -1,6 +1,6 @@
 // Cầu nối Web dùng Firebase Web SDK v10 — đọc/ghi chung 100% collection Firestore với bản Windows
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 const cfg = (window.VGG_WEB_CONFIG && window.VGG_WEB_CONFIG.firebaseConfig) || {};
@@ -16,7 +16,10 @@ if (daCauHinh) {
 const provider = new GoogleAuthProvider();
 let currentAuthUser = null;
 const authReady = auth
-  ? new Promise((ok) => onAuthStateChanged(auth, (u) => { currentAuthUser = u; ok(u); }))
+  ? new Promise((ok) => {
+      getRedirectResult(auth).catch(() => {});
+      onAuthStateChanged(auth, (u) => { currentAuthUser = u; ok(u); });
+    })
   : Promise.resolve(null);
 
 const fsList = async (col) => {
@@ -160,9 +163,18 @@ const bridgeImpl = {
   getStatus: () => WEB_RPC.getStatus(),
   loginGoogle: async () => {
     if (!auth) throw new Error('Chưa điền firebaseConfig trong github/web-config.js');
-    const res = await signInWithPopup(auth, provider);
-    currentAuthUser = res.user;
-    return { ok: true, email: res.user.email };
+    try {
+      const res = await signInWithPopup(auth, provider);
+      currentAuthUser = res.user;
+      return { ok: true, email: res.user.email };
+    } catch (err) {
+      const code = err && err.code ? String(err.code) : '';
+      if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment' || code === 'auth/cancelled-popup-request') {
+        await signInWithRedirect(auth, provider);
+        return { ok: true, redirecting: true };
+      }
+      throw new Error('Đăng nhập Google thất bại: ' + (err && err.message ? err.message : code));
+    }
   },
   logoutGoogle: async () => {
     if (auth) await signOut(auth);

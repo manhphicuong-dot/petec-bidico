@@ -278,7 +278,7 @@
           ? `<span style="color:#16a34a;">✔ Đã nạp Firebase (${st.firebaseProjectId || 'OK'})</span>`
           : '<span style="color:#dc2626;">✖ Chưa chọn file Firebase JSON</span>';
         q('#vgg-auth-status').innerHTML = (st.isAuthenticated || st.googleSignedIn)
-          ? '<span style="color:#16a34a;">✔ Đã đăng nhập Google</span>'
+          ? `<span style="color:#16a34a;">✔ Đã đăng nhập Google${st.googleEmail ? ' (' + st.googleEmail + ')' : ''}</span>`
           : '<span style="color:#d97706;">⚠ Chưa đăng nhập Google</span>';
         q('#vgg-login-btn').style.display = (st.isAuthenticated || st.googleSignedIn) ? 'none' : 'inline-flex';
         q('#vgg-logout-btn').style.display = (st.isAuthenticated || st.googleSignedIn) ? 'inline-flex' : 'none';

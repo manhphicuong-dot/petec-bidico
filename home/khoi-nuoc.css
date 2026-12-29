@@ -31,7 +31,7 @@
 :root[data-theme=dark] .mach.doc { background-image: url('../assets/home/ron-doc-toi.png'); }
 :root[data-theme=dark] .mach.ngang { background-image: url('../assets/home/ron-ngang-toi.png'); }
 @media (max-width: 820px) {   /* cửa sổ hẹp: hai cột, khối to vẫn trải hết bề ngang */
-  .phong-nuoc { --khe: 16px; }
+  .phong-nuoc { --khe: 16px; height: auto; min-height: 100%; overflow: visible; padding-bottom: 28px; }
   .phong-nuoc h1 { margin-top: 74px; padding: 0 20px; }
   .luoi-nuoc { width: calc(100% - 32px); height: auto; gap: 16px; grid-template: none !important; grid-template-columns: 1fr 1fr !important; grid-auto-rows: minmax(84px, auto); grid-auto-flow: dense; }
   .khoi.khoi { margin: 0; grid-area: auto !important; min-height: 152px; } .khoi.nho { min-height: 84px; } .khoi.to { grid-column: span 2 !important; min-height: 310px; } .khoi.rong { grid-column: span 2 !important; } .khoi:not(.to, .nho) { padding: 22px 16px 22px 22px; font-size: 16px; } .khoi.to .hinh { width: 110px; } .khoi.nho { font-size: 15px; } .luoi-nuoc .mach { display: none; }
