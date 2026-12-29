@@ -71,7 +71,7 @@ const goi=(ten,...ds)=>new Promise((ok,hong)=>{cho.set(++soGoi,{ok,hong});parent
 addEventListener('message',e=>{if(e.source!==parent||e.data?.cc!=='tra')return;const c=cho.get(e.data.so);if(!c)return;cho.delete(e.data.so);e.data.loi?c.hong(new Error(e.data.loi)):c.ok(e.data.kq)});
 const MA=[['X','X (Đủ công)'],['P','P (Nghỉ phép)'],['CT','CT (Công tác)'],['KP','KP (Không phép)'],['L','L (Nghỉ lễ)']];
 const THU=['CN','T2','T3','T4','T5','T6','T7'];
-let S=null,but='CT',hen=0,dirty=false;
+let S=null,but='CT',hen=0,dirty=false,phongMo=new URLSearchParams(location.search).get('phong')||'';
 const bao=t=>{$('tb').textContent=t;$('tb').hidden=false;clearTimeout(hen);hen=setTimeout(()=>$('tb').hidden=true,4500)};
 const maOBang=(bg,nvId,d,dayObj)=>{const a=bg.phepAuto?.[nvId]?.[String(d)];if(a)return{v:'P',auto:a};const m=bg.bang?.[nvId]?.[String(d)];if(m)return{v:m,auto:null};const x=dayObj||S.ngay?.find(y=>y.d===Number(d));if(x&&!x.nghi&&x.iso<=(S.homNay||''))return{v:'X',auto:null};return{v:'',auto:null}};
 const maO=(nvId,d,dayObj)=>maOBang(S,nvId,d,dayObj);
@@ -97,7 +97,7 @@ const veBangHtml=(bg,sua)=>{
 const fmtThang=th=>{const [y,m]=String(th||'').split('-');return m&&y?`Tháng ${m}/${y}`:th};
 function ve(){
  if(!S)return;
- $('sub').textContent=S.toi.xemTatCa?`Phòng Nhân sự tổng hợp • Tự động chấm X (T2–T6), tự trừ P khi có đơn nghỉ phép duyệt`:`${S.tenP} • Hệ thống tự chấm công X theo ngày (T2–T6), tự trừ phép P khi có đơn duyệt`;
+ $('sub').textContent=S.cacBangDocLap?.length?`Phòng Nhân sự tổng hợp • Tự động chấm X (T2–T6), tự trừ P khi có đơn nghỉ phép duyệt`:`${S.tenP} • Hệ thống tự chấm công X theo ngày (T2–T6), tự trừ phép P khi có đơn duyệt`;
  $('thang').value=S.thang;
  $('phong').hidden=true;
  $('thangCards').hidden=false;
@@ -125,7 +125,7 @@ function ve(){
   $('than').innerHTML=`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><h2 style="font-size:17px">${E(S.tenP)} — ${fmtThang(S.thang)}</h2><div style="display:flex;gap:8px;align-items:center">${nutCard(true)}</div></div>${veBangHtml(S,sua)}`;
  }
 }
-async function tai(th,ph){$('tai').disabled=true;try{S=await goi('layChamCong',th||$('thang').value,ph||$('phong').value);dirty=false;$('loi').hidden=true;ve()}catch(e){$('loi').hidden=false;$('loi').textContent='Chưa tải được: '+e.message}$('tai').disabled=false}
+async function tai(th,ph){$('tai').disabled=true;try{S=await goi('layChamCong',th||$('thang').value,ph||phongMo||'');dirty=false;$('loi').hidden=true;ve()}catch(e){$('loi').hidden=false;$('loi').textContent='Chưa tải được: '+e.message}$('tai').disabled=false}
 $('tai').onclick=()=>tai();
 $('thang').onchange=()=>tai($('thang').value,$('phong').value);
 $('phong').onchange=()=>tai($('thang').value,$('phong').value);

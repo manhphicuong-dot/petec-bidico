@@ -66,7 +66,7 @@
     <base target="_top">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PETEC BIDICO 3.7.65</title>
+    <title>PETEC BIDICO 3.7.66</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Vue 3 CDN (Cloudflare cdnjs tốc độ cao, ổn định tại VN) -->
@@ -625,7 +625,10 @@
                 padding-inline: max(0px, (var(--co-giot) * 1.29 + 6px - clamp(20px, 3vw, 44px) - (100% - min(100%, 1160px)) / 2 - (min(100%, 1160px) - 72px) / 8) * 4 / 3);
             }
         }
+        .ten-ngan { display: none; }
         @media (max-width: 760px) {
+            .ten-dai { display: none; }
+            .ten-ngan { display: inline; }
             .water-home { padding: 10px 10px 14px !important; }
             .water-home .stage { padding-top: 46px !important; gap: 8px !important; }
             .water-home nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 8px; }
@@ -1092,7 +1095,10 @@
             color: var(--ink);
             text-align: left;
         }
+        .ten-ngan { display: none; }
         @media (max-width: 760px) {
+            .ten-dai { display: none; }
+            .ten-ngan { display: inline; }
             .water-home {
                 padding: 10px 10px 14px !important;
             }
@@ -1115,28 +1121,68 @@
             .water-home .ben .drop {
                 width: 100%;
                 max-width: 112px;
+                aspect-ratio: 1;
                 margin: 0 !important;
                 justify-self: center;
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: flex-start;
+                text-align: left;
+                padding: 11px 10px 10px;
+                border-radius: 26px;
+                overflow: hidden;
+                background: linear-gradient(155deg, rgba(255, 255, 255, .48) 0%, rgba(210, 214, 222, .28) 55%, rgba(255, 255, 255, .42) 100%);
+                box-shadow: 0 6px 16px rgba(20, 24, 34, .22), 0 0 0 1.5px rgba(255, 255, 255, .52), inset 2px 3px 6px rgba(255, 255, 255, .85), inset -2px -3px 6px rgba(30, 35, 45, .18);
+                backdrop-filter: blur(4px);
+            }
+            .water-home .drop[data-hinh="cong-van"]   { background: linear-gradient(155deg, rgba(96, 165, 250, .42), rgba(59, 130, 246, .26)); }
+            .water-home .drop[data-hinh="trinh-ky"]   { background: linear-gradient(155deg, rgba(244, 114, 136, .42), rgba(225, 29, 72, .24)); }
+            .water-home .drop[data-hinh="thanh-toan"] { background: linear-gradient(155deg, rgba(77, 182, 172, .42), rgba(13, 148, 136, .25)); }
+            .water-home .drop[data-hinh="cai-dat"]    { background: linear-gradient(155deg, rgba(167, 139, 250, .42), rgba(109, 40, 217, .24)); }
+            .water-home .drop[data-hinh="luat"]       { background: linear-gradient(155deg, rgba(225, 75, 105, .44), rgba(136, 19, 55, .28)); }
+            .water-home .drop[data-hinh="giao-viec"]  { background: linear-gradient(155deg, rgba(232, 121, 249, .42), rgba(162, 28, 175, .24)); }
+            .water-home .drop[data-hinh="hanh-chinh"] { background: linear-gradient(155deg, rgba(251, 191, 36, .44), rgba(217, 119, 6, .26)); }
+            .water-home .drop[data-hinh="xi-mang"]    { background: linear-gradient(155deg, rgba(148, 163, 184, .42), rgba(71, 85, 105, .26)); }
+            .water-home .drop[data-hinh="xang-dau"]   { background: linear-gradient(155deg, rgba(251, 146, 60, .46), rgba(234, 88, 12, .28)); }
+            .water-home .drop[data-hinh="ke-toan"]    { background: linear-gradient(155deg, rgba(74, 222, 128, .44), rgba(22, 163, 74, .26)); }
+            .water-home .drop::before {
+                content: "";
+                position: absolute;
+                left: 10%;
+                top: 6%;
+                width: 66%;
+                height: 16%;
+                border-radius: 99px;
+                background: linear-gradient(180deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0));
+                pointer-events: none;
             }
             .water-home .orb,
             .water-home .phong .orb {
-                width: 68px;
-                height: 68px;
-                margin: 0 auto;
-                border-radius: 20px;
-                overflow: hidden;
-                box-shadow: 0 6px 14px rgba(20, 24, 34, .22), 0 0 0 1px rgba(255, 255, 255, .38), inset 0 2px 4px rgba(255, 255, 255, .7);
+                width: 30px !important;
+                height: 30px !important;
+                margin: 0 !important;
+                border-radius: 0;
+                box-shadow: none;
+                background: none !important;
+                overflow: visible;
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
             }
             .water-home .orb .bong,
             .water-home .orb .huong,
-            .water-home .orb .vet {
+            .water-home .orb .vet,
+            .water-home .orb img.tron,
+            .water-home .orb img.rieng {
                 display: none !important;
             }
-            .water-home .orb img.tron {
-                width: 132% !important;
-                height: 132% !important;
-                max-width: none !important;
-                object-fit: cover;
+            .water-home .orb .icon {
+                width: 28px !important;
+                height: 28px !important;
+                stroke: #fff;
+                filter: drop-shadow(0 1px 2px rgba(20, 30, 50, .4));
             }
             .water-home .phan-he .drop:nth-child(1) { grid-column: 1; grid-row: 1; }
             .water-home .phan-he .drop:nth-child(2) { grid-column: 2; grid-row: 1; }
@@ -1368,7 +1414,7 @@
                                 <svg class="vet" viewBox="-1.165 -1.165 2.33 2.33" aria-hidden="true"><path/><path/><path/></svg>
                                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4z"/><path d="M9 8V5h6v3M4 13h16M12 12v2"/></svg>
                             </span>
-                            <strong>Phòng Tổ&nbsp;chức&nbsp;- Hành&nbsp;chính&nbsp;- Tổng&nbsp;hợp</strong>
+                            <strong><span class="ten-dai">Phòng Tổ&nbsp;chức&nbsp;- Hành&nbsp;chính&nbsp;- Tổng&nbsp;hợp</span><span class="ten-ngan">P. TC - HC - TH</span></strong>
                         </button>
 
                         <button type="button" class="drop" data-hinh="xi-mang" data-a="#5c6e88" data-b="#8496b0" data-c="#e6eef6"
@@ -1383,7 +1429,7 @@
                                 <svg class="vet" viewBox="-1.165 -1.165 2.33 2.33" aria-hidden="true"><path/><path/><path/></svg>
                                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l-1.500 3L18 10v10H6V10l2.500-3z"/><path d="M8.500 7h7M9.500 14h5M9.500 17h5"/></svg>
                             </span>
-                            <strong>Phòng Kinh&nbsp;doanh<br>Xi&nbsp;măng</strong>
+                            <strong><span class="ten-dai">Phòng Kinh&nbsp;doanh<br>Xi&nbsp;măng</span><span class="ten-ngan">P. Kinh doanh<br>Xi măng</span></strong>
                         </button>
 
                         <button type="button" class="drop" data-hinh="xang-dau" data-a="#d86836" data-b="#f28e5e" data-c="#ffe6d4"
@@ -1398,7 +1444,7 @@
                                 <svg class="vet" viewBox="-1.165 -1.165 2.33 2.33" aria-hidden="true"><path/><path/><path/></svg>
                                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5.500A1.500 1.500 0 016.500 4h6A1.500 1.500 0 0114 5.500V20M3.500 20h12M7.500 7.500h4v3h-4z"/><path d="M14 12h1.500a1.500 1.500 0 011.500 1.500v2.500a1.500 1.500 0 003 0V9l-2.500-2.500"/></svg>
                             </span>
-                            <strong>Phòng Kinh&nbsp;doanh<br>Xăng&nbsp;dầu</strong>
+                            <strong><span class="ten-dai">Phòng Kinh&nbsp;doanh<br>Xăng&nbsp;dầu</span><span class="ten-ngan">P. Kinh doanh<br>Xăng dầu</span></strong>
                         </button>
 
                         <button type="button" class="drop" data-hinh="ke-toan" data-a="#42925a" data-b="#6ab67e" data-c="#dcf8e2"
@@ -1413,7 +1459,7 @@
                                 <svg class="vet" viewBox="-1.165 -1.165 2.33 2.33" aria-hidden="true"><path/><path/><path/></svg>
                                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a1 1 0 011 1v16a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1zM9 6.500h6v3H9z"/><path d="M9.200 13h.01M12 13h.01M14.800 13h.01M9.200 17h.01M12 17h.01M14.800 17h.01" stroke-width="2.200"/></svg>
                             </span>
-                            <strong>Phòng Tài&nbsp;chính - Kế&nbsp;toán</strong>
+                            <strong><span class="ten-dai">Phòng Tài&nbsp;chính - Kế&nbsp;toán</span><span class="ten-ngan">P. Tài chính - Kế toán</span></strong>
                         </button>
                     </nav>
 
@@ -1450,7 +1496,7 @@
         <!-- ==================== CHẤM CÔNG ==================== -->
         <template v-else-if="activePortal === 'cham-cong'">
             <div class="vung-cum goc" v-show="!khoaNha"><button type="button" class="vung tron" data-hinh="trang-chu" data-a="#8c8b88" data-b="#b3b1ad" data-c="#eceae6" title="Về trang chủ" aria-label="Về trang chủ" @click="veTrangChu"><span class="orb"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 3 10.6v9.9a.9.9 0 0 0 .9.9h5.6v-6.2h5v6.2h5.6a.9.9 0 0 0 .9-.9v-9.9L12 3.2Z"/></svg></span></button><button type="button" class="vung tron" data-hinh="trang-chu" data-a="#8c8b88" data-b="#b3b1ad" data-c="#eceae6" title="Quay lại" aria-label="Quay lại" @click="quayLai"><span class="orb"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 7.4V4.4L3.2 9l6.2 4.6v-3h4.8a2.6 2.6 0 0 1 0 5.2h-3.7a1.6 1.6 0 0 0 0 3.2h3.7a5.8 5.8 0 0 0 0-11.6H9.4Z"/></svg></span></button></div>
-            <iframe ref="khungChamCong" :key="luotChamCong" class="khung-vpp" title="Chấm công" :src="'./cham-cong/index.html?nen=' + homeTheme"></iframe>
+            <iframe ref="khungChamCong" :key="luotChamCong" class="khung-vpp" title="Chấm công" :src="'./cham-cong/index.html?nen=' + homeTheme + '&phong=' + encodeURIComponent(chamCongPhong)"></iframe>
         </template>
 
         <!-- ==================== TRA CỨU LUẬT ==================== -->
@@ -16092,9 +16138,10 @@
                     });
                     const moDuocNut = (n) => n.chung || moDuocNoiBo.value || (n.mo === 'cd' && canDo('canSettings'));   // Cài đặt có quyền riêng, ai được cấp thì ở phòng nào cũng mở được
                     const phong = computed(() => !activePortal.value.startsWith('trong-') ? null : window.xemPhong(activePortal.value, moDuocNut));
+                    const chamCongPhong = ref('');
                     const moNutPhong = (n) => {
                         if (n.kin) { showAlert('Chức năng này chỉ dành cho người trong phòng.', 'Nội bộ ' + phong.value.ten, 'info'); return; }
-                        if (n.mo === 've') activePortal.value = 've-may-bay'; else if (n.mo === 'ks') activePortal.value = 'tra-khach-san'; else if (n.mo === 'tau') activePortal.value = 'tra-tau-xe'; else if (n.mo === 'vpp') activePortal.value = 'van-phong-pham'; else if (n.mo === 'phep') activePortal.value = 'nghi-phep'; else if (n.mo === 'cong') activePortal.value = 'cham-cong'; else if (n.mo === 'cd') moCaiDat();
+                        if (n.mo === 've') activePortal.value = 've-may-bay'; else if (n.mo === 'ks') activePortal.value = 'tra-khach-san'; else if (n.mo === 'tau') activePortal.value = 'tra-tau-xe'; else if (n.mo === 'vpp') activePortal.value = 'van-phong-pham'; else if (n.mo === 'phep') activePortal.value = 'nghi-phep'; else if (n.mo === 'cong') { chamCongPhong.value = activePortal.value; activePortal.value = 'cham-cong'; } else if (n.mo === 'cd') moCaiDat();
                     };
                     let _dungKhoi = null;   // ánh sáng theo chuột của các khối nước trong phòng
                     watch(() => phong.value && phong.value.khoa, (v) => {
@@ -19590,7 +19637,7 @@
                         setupCropView, startCornerDrag, onCropPointerMove, onCropPointerUp, reAutoDetectCorners, resetFullCorners, rotateCropSource, retakeCurrentCrop,
                         saveCropAndContinue, saveCropAndReview, continueScanning, goToReviewStep, editReviewPage, deleteReviewPage, movePage, rotateReviewPage, generateAndApplyPdf,
                         homeRealAdmin, homeTestRoleEmail, homeTestUsers, changeTestRole,
-                        activePortal, khungMo, hienKhung, luotKhung, mucKhung, baoKhung, khungVe, khungDiLai, khungVpp, luotVpp, khungNghiPhep, luotNghiPhep, khungChamCong, luotChamCong, khungPheDuyet, mucDuyet, moPheDuyet, soChoDuyet, goHomePortal, quayLai, veTrangChu, moCaiDat, phong, moNutPhong, khoaNha, khungGiaoViec, gocLuat, nutDongGoc, dongGocLuat, taiGocLuat, hoiGoogle, choGoogle, nutDongGoogle, danhDauGoogle, luiGoogle, taiLaiGoogle, googleRaNgoai, dongGoogle, homeTheme, toggleHomeTheme, reduceEffects, toggleReduceEffects, showHomeUserMenu, homeSearchQuery, handleHomeSearchEnter, openFromHomeDrop, openPhongFromHome, homeRonHtml, khungLuat, openDeptDocsFromHome, filterDocDept, approvalSubTab, qrDisplayModal, hienMa, openProposalQrModal, qrVerifyCodeInput, qrVerifyResult, qrCameraActive, qrVideoRef, startQrCamera, stopQrCamera, handleQrImageFile, verifyQrCodeUI, formatMoneyVND, activeTab, nhapSubTab, danhsachSubTab, thumucSubTab, loading, loadingMessage, loadingAI, isAIExtracted, externalJsonInput, copyExternalAIPrompt, importExternalAIJson,
+                        activePortal, khungMo, hienKhung, luotKhung, mucKhung, baoKhung, khungVe, khungDiLai, khungVpp, luotVpp, khungNghiPhep, luotNghiPhep, khungChamCong, luotChamCong, chamCongPhong, khungPheDuyet, mucDuyet, moPheDuyet, soChoDuyet, goHomePortal, quayLai, veTrangChu, moCaiDat, phong, moNutPhong, khoaNha, khungGiaoViec, gocLuat, nutDongGoc, dongGocLuat, taiGocLuat, hoiGoogle, choGoogle, nutDongGoogle, danhDauGoogle, luiGoogle, taiLaiGoogle, googleRaNgoai, dongGoogle, homeTheme, toggleHomeTheme, reduceEffects, toggleReduceEffects, showHomeUserMenu, homeSearchQuery, handleHomeSearchEnter, openFromHomeDrop, openPhongFromHome, homeRonHtml, khungLuat, openDeptDocsFromHome, filterDocDept, approvalSubTab, qrDisplayModal, hienMa, openProposalQrModal, qrVerifyCodeInput, qrVerifyResult, qrCameraActive, qrVideoRef, startQrCamera, stopQrCamera, handleQrImageFile, verifyQrCodeUI, formatMoneyVND, activeTab, nhapSubTab, danhsachSubTab, thumucSubTab, loading, loadingMessage, loadingAI, isAIExtracted, externalJsonInput, copyExternalAIPrompt, importExternalAIJson,
                         currentDateFormatted, userGreeting, recentDocuments, handleSignOut,
                         documents, handoverLogs, folders, folderHierarchy, settingsData, settingsRows, skuPreview, savedDocSku,
                         formDoc, attachMode, isDocumentSaved, moveModal, fileInput,
