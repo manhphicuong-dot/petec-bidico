@@ -44,12 +44,23 @@ const fsDel = async (col, id) => {
 const gonMa = (v) => String(v || '').replace(/\s/g, '').toUpperCase();
 const gonSo = (v) => String(v || '').replace(/\D/g, '');
 
-async function layNguoiHienTai() {
+async function layNguoiHienTai(usersCache = null) {
   await authReady;
   if (!currentAuthUser || !currentAuthUser.email) return null;
   const email = currentAuthUser.email.trim().toLowerCase();
-  const u = await fsGet('users', email);
-  return u ? { ...u, email } : { email, name: currentAuthUser.displayName || email, role: 'staff', unregistered: true };
+  let u = null;
+  try { u = await fsGet('users', email); } catch (_e) {}
+  if (!u && Array.isArray(usersCache)) {
+    u = usersCache.find((x) => String(x.email || '').trim().toLowerCase() === email) || null;
+  }
+  if (u) return { ...u, email, name: u.name || currentAuthUser.displayName || email };
+  const isRootAdmin = email === 'manhphicuong@gmail.com';
+  return {
+    email,
+    name: currentAuthUser.displayName || (isRootAdmin ? 'Mạnh Phi Cường' : email),
+    role: isRootAdmin ? 'admin' : 'staff',
+    unregistered: !isRootAdmin
+  };
 }
 
 const WEB_RPC = {
@@ -68,7 +79,7 @@ const WEB_RPC = {
   async getAuthBootstrapStatus() {
     await authReady;
     const users = currentAuthUser ? await fsList('users').catch(() => []) : [];
-    const currentUser = await layNguoiHienTai();
+    const currentUser = await layNguoiHienTai(users);
     const realAdmin = Boolean(currentUser && currentUser.role === 'admin');
     return {
       hasAnyUser: users.length > 0,
