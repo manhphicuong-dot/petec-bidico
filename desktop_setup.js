@@ -101,7 +101,7 @@
       <div id="vgg-mode-section" style="margin-bottom:14px;">
         <div class="vgg-label" style="margin-bottom:6px;">2. Chế độ làm việc hiện tại</div>
         <div class="vgg-mode-tabs" style="margin-bottom:0;">
-          <button type="button" id="vgg-mode-cloud" class="vgg-mode-tab active">
+          <button type="button" id="vgg-mode-cloud" class="vgg-mode-tab active" style="display:none;">
             <div class="vgg-mode-title">☁️ Chế độ Cloud</div>
             <div class="vgg-mode-sub">Google Sheets &amp; Drive</div>
           </button>
@@ -120,7 +120,7 @@
       <details style="margin-bottom:14px;padding:12px;border-radius:12px;border:1px solid #e2e8f0;background:#f8fafc;">
         <summary style="font-size:12px;font-weight:800;color:#0f172a;cursor:pointer;user-select:none;">🔄 3. Đồng Bộ Dữ Liệu</summary>
         <div style="margin-top:12px;">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+          <div style="display:none;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
             <div id="vgg-sync-section" style="padding:12px;border-radius:10px;border:1px solid #fed7aa;background:#fff7ed;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
               <div>
                 <div style="font-size:11px;font-weight:800;color:#9a3412;">☁️ → 💾 TẢI TỪ CLOUD VỀ MÁY</div>
@@ -153,11 +153,11 @@
           <div id="vgg-fb-sync-section" style="margin-bottom:12px;padding:12px;border-radius:10px;border:1px solid #fecaca;background:#fef2f2;display:flex;flex-direction:column;gap:8px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
               <div>
-                <div style="font-size:11px;font-weight:800;color:#991b1b;">☁️ → 🔥 ĐỒNG BỘ GOOGLE SHEETS LÊN FIREBASE</div>
-                <div style="font-size:11px;color:#7f1d1d;margin-top:2px;">Chép toàn bộ hồ sơ, thư mục, nhân sự, phê duyệt, giao việc, VPP, nghỉ phép sang Firebase</div>
+                <div style="font-size:11px;font-weight:800;color:#991b1b;">🔥 → 💾 TẢI DỮ LIỆU TỪ FIREBASE VỀ MÁY</div>
+                <div style="font-size:11px;color:#7f1d1d;margin-top:2px;">Lấy Firebase làm gốc: tải &amp; đồng bộ dữ liệu từ Firebase về ổ cứng Local</div>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" id="vgg-migrate-fb-btn" class="vgg-btn" style="background:#dc2626;color:#fff;white-space:nowrap;">🔥 Đồng Bộ Lên Firebase</button>
+                <button type="button" id="vgg-migrate-fb-btn" class="vgg-btn" style="display:none;background:#dc2626;color:#fff;white-space:nowrap;">🔥 Đồng Bộ Lên Firebase</button>
                 <button type="button" id="vgg-fb-to-local-btn" class="vgg-btn vgg-btn-dark" style="white-space:nowrap;">💾 Tải Firebase Về Máy</button>
               </div>
             </div>
@@ -169,7 +169,7 @@
             </div>
           </div>
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px;border-top:1px solid #e2e8f0;">
+          <div style="display:none;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px;border-top:1px solid #e2e8f0;">
             <div>
               <label style="display:block;font-size:10px;font-weight:700;color:#64748b;margin-bottom:3px;">VỀ MÁY: TRÙNG TÊN FILE</label>
               <select id="vgg-sync-file-mode" class="vgg-input" style="padding:5px 8px;font-size:11px;">
@@ -220,7 +220,7 @@
     let lastStatus = { hasClientSecret: false, hasFirebaseKey: false, firebaseProjectId: '', isAuthenticated: false, hasSpreadsheetId: false, geminiKeyCount: 0, storageMode: 'firebase', localDataDir: '' };
 
     const applyModeUI = (mode) => {
-      currentMode = (mode === 'local' || mode === 'cloud') ? mode : 'firebase';
+      currentMode = (mode === 'local') ? 'local' : 'firebase';
       q('#vgg-mode-cloud').classList.toggle('active', currentMode === 'cloud');
       q('#vgg-mode-firebase').classList.toggle('active', currentMode === 'firebase');
       q('#vgg-mode-local').classList.toggle('active', currentMode === 'local');

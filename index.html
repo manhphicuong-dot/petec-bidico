@@ -60,7 +60,7 @@
     <base target="_top">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PETEC BIDICO 3.7.56</title>
+    <title>PETEC BIDICO 3.7.59</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Vue 3 CDN (Cloudflare cdnjs tốc độ cao, ổn định tại VN) -->
@@ -16422,7 +16422,7 @@
                         });
                     };
 
-                    const hienMa = (m) => String(m || '').replace(/^(\d{4})(\d{4})$/, '$1 $2');   // mã 8 số hiện hai cụm
+                    const hienMa = (m) => String(m || '').replace(/^(\d{4})(\d{4})$/, '$1 $2').replace(/^(\d{3})(\d{3})$/, '$1 $2');   // mã 6 hoặc 8 số hiện hai cụm
                     if (!window.__vungTron3D) {
                         window.__vungTron3D = true;
                         let rafId = 0, lastX = 0, lastY = 0, hasPos = false;
