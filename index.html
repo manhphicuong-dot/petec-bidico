@@ -8,8 +8,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="PETEC BIDICO">
     <meta name="theme-color" content="#7c1c47">
-    <script src="./web-config.js"></script>
-    <script type="module" src="./web-bridge.js"></script>
+    <script src="./web-config.js?v=1798533730798"></script>
+    <script type="module" src="./web-bridge.js?v=1798533730798"></script>
     <script src="./muon-tra.js"></script>
     <script src="./home/hinh.js"></script>
     <script src="./home/nhap-anh.js"></script>
@@ -27,9 +27,9 @@
     <script src="./home/voi.js"></script>
     <script src="./home/lan-giot.js"></script>
     <script src="./home/anh-sang.js"></script>
-    <script src="./home/khoi-nuoc.js"></script>
+    <script src="./home/khoi-nuoc.js?v=1798533730798"></script>
     <script src="./home/phong.js"></script>
-    <link rel="stylesheet" href="./home/khoi-nuoc.css">
+    <link rel="stylesheet" href="./home/khoi-nuoc.css?v=1798533730798">
     <script>
         (function () {
             if (!window.vggDesktopBridge || !window.vggDesktopBridge.callRpc) return;
@@ -1158,8 +1158,8 @@
             .water-home .phong .orb {
                 position: relative;
                 z-index: 1;
-                width: 30px !important;
-                height: 30px !important;
+                width: 24px !important;
+                height: 24px !important;
                 margin: 0 !important;
                 border-radius: 0;
                 box-shadow: none;
@@ -1177,8 +1177,8 @@
                 display: none !important;
             }
             .water-home .orb .icon {
-                width: 28px !important;
-                height: 28px !important;
+                width: 22px !important;
+                height: 22px !important;
                 stroke: #fff;
                 filter: drop-shadow(0 1px 3px rgba(20, 40, 80, .4));
             }
@@ -1197,13 +1197,13 @@
             .water-home .ben .drop + .drop strong,
             .water-home .ben .drop[data-hinh=luat] strong {
                 left: 0 !important;
-                font-size: 11.5px;
+                font-size: 11px;
                 letter-spacing: 0;
             }
             .water-home .drop strong {
-                font-size: 11.5px;
-                line-height: 1.2;
-                margin-top: 3px;
+                font-size: 11px;
+                line-height: 1.15;
+                margin-top: 2px;
                 display: block;
             }
             .water-home .drop small,
@@ -5702,7 +5702,7 @@
                     <div class="flex-1 min-h-0 overflow-y-auto app-scroll p-6">
                         <!-- Thẻ 4: quản trị đăng bản cập nhật, nội dung do cap-nhat.js vẽ -->
                         <div v-if="settingSubTab === 'capnhat' && currentUser?.role === 'admin'" key="cap-nhat" :ref="ganCapNhat" class="max-w-4xl"></div>
-                        <!-- Thẻ 5: Luồng Phê Duyệt cố định cho các nghiệp vụ & Văn phòng phẩm -->
+                        <!-- Thẻ 5: Luồng Phê Duyệt cố định cho tất cả nghiệp vụ & 4 phòng ban -->
                         <div v-else-if="settingSubTab === 'vpp'" key="vpp" class="max-w-4xl space-y-5">
                             <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs space-y-4">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -5710,7 +5710,7 @@
                                         <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
                                             <i class="fa-solid fa-sitemap text-sky-600"></i> CẤU HÌNH LUỒNG PHÊ DUYỆT CỐ ĐỊNH
                                         </h3>
-                                        <p class="text-xs text-slate-500 mt-0.5">Quy định từng bước duyệt: chọn Cấp duyệt trước rồi chỉ định người cụ thể trong cấp đó.</p>
+                                        <p class="text-xs text-slate-500 mt-0.5">Mỗi nghiệp vụ có 4 thẻ áp dụng cho 4 phòng ban. Quy định cụ thể từng bước: chọn Cấp duyệt trước rồi chỉ định người trong cấp đó.</p>
                                     </div>
                                     <button type="button" @click="saveApprovalFlowsUI"
                                         class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
@@ -5718,15 +5718,32 @@
                                     </button>
                                 </div>
 
+                                <!-- Chọn nghiệp vụ -->
                                 <div class="flex flex-wrap gap-2 border-b border-slate-100 pb-3">
-                                    <button v-for="[fk, flabel] in [['nghiPhep','Đơn xin nghỉ phép'],['thanhToan','Đề xuất thanh toán / Phê duyệt chung']]" :key="fk" type="button"
+                                    <button v-for="[fk, flabel] in [['nghiPhep','Đơn xin nghỉ phép'],['thanhToan','Đề xuất thanh toán / Phê duyệt chung'],['vpp','Văn phòng phẩm']]" :key="fk" type="button"
                                         @click="activeFlowKey = fk"
                                         :class="activeFlowKey === fk ? 'bg-sky-600 text-white border-sky-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'"
                                         class="px-3.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer transition-all">{{ flabel }}</button>
                                 </div>
 
-                                <div class="space-y-2.5">
-                                    <div v-for="(step, sIdx) in (approvalFlows[activeFlowKey] || [])" :key="sIdx"
+                                <!-- 4 thẻ áp dụng cho 4 phòng -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                                    <button v-for="dp in FLOW_DEPTS" :key="dp.key" type="button"
+                                        @click="activeFlowDept = dp.key"
+                                        :class="activeFlowDept === dp.key ? 'bg-sky-50 border-sky-500 ring-2 ring-sky-500/20 text-sky-900' : 'bg-slate-50/70 border-slate-200 hover:bg-slate-100 text-slate-700'"
+                                        class="text-left p-3 rounded-xl border transition-all cursor-pointer space-y-1">
+                                        <div class="flex items-center justify-between gap-1.5">
+                                            <span class="text-[11px] font-bold uppercase tracking-wide" :class="activeFlowDept === dp.key ? 'text-sky-700' : 'text-slate-500'">{{ dp.short }}</span>
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold" :class="activeFlowDept === dp.key ? 'bg-sky-600 text-white' : 'bg-slate-200 text-slate-700'">{{ ((approvalFlows[activeFlowKey] && approvalFlows[activeFlowKey][dp.key]) || []).length }} luồng</span>
+                                        </div>
+                                        <div class="text-xs font-bold leading-snug">{{ dp.label }}</div>
+                                        <div class="text-[11px] text-slate-500 truncate">{{ flowStepSummary(activeFlowKey, dp.key) }}</div>
+                                    </button>
+                                </div>
+
+                                <!-- Cấu hình Luồng 1, Luồng 2... của phòng đang chọn -->
+                                <div class="space-y-2.5 pt-1">
+                                    <div v-for="(step, sIdx) in ((approvalFlows[activeFlowKey] && approvalFlows[activeFlowKey][activeFlowDept]) || [])" :key="sIdx"
                                         class="flex flex-wrap items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70">
                                         <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold shrink-0">Luồng {{ sIdx + 1 }}</span>
                                         <select v-model="step.cap" @change="onFlowCapChange(step)"
@@ -5746,19 +5763,19 @@
                                         </select>
                                         <span v-else class="flex-1 text-xs text-slate-500 italic">Tự động gửi tới Trưởng/Phó phòng của người tạo đơn</span>
                                         <div class="flex items-center gap-1 shrink-0">
-                                            <button type="button" :disabled="sIdx === 0" @click="moveFlowStep(activeFlowKey, sIdx, -1)" class="px-2 py-1 rounded border border-slate-300 bg-white text-xs disabled:opacity-40 cursor-pointer">↑</button>
-                                            <button type="button" :disabled="sIdx === (approvalFlows[activeFlowKey] || []).length - 1" @click="moveFlowStep(activeFlowKey, sIdx, 1)" class="px-2 py-1 rounded border border-slate-300 bg-white text-xs disabled:opacity-40 cursor-pointer">↓</button>
-                                            <button type="button" :disabled="(approvalFlows[activeFlowKey] || []).length <= 1" @click="removeFlowStep(activeFlowKey, sIdx)" class="px-2 py-1 rounded border border-rose-200 bg-white text-rose-600 text-xs disabled:opacity-40 cursor-pointer">Xóa</button>
+                                            <button type="button" :disabled="sIdx === 0" @click="moveFlowStep(activeFlowKey, activeFlowDept, sIdx, -1)" class="px-2 py-1 rounded border border-slate-300 bg-white text-xs disabled:opacity-40 cursor-pointer">↑</button>
+                                            <button type="button" :disabled="sIdx === ((approvalFlows[activeFlowKey] && approvalFlows[activeFlowKey][activeFlowDept]) || []).length - 1" @click="moveFlowStep(activeFlowKey, activeFlowDept, sIdx, 1)" class="px-2 py-1 rounded border border-slate-300 bg-white text-xs disabled:opacity-40 cursor-pointer">↓</button>
+                                            <button type="button" :disabled="((approvalFlows[activeFlowKey] && approvalFlows[activeFlowKey][activeFlowDept]) || []).length <= 1" @click="removeFlowStep(activeFlowKey, activeFlowDept, sIdx)" class="px-2 py-1 rounded border border-rose-200 bg-white text-rose-600 text-xs disabled:opacity-40 cursor-pointer">Xóa</button>
                                         </div>
                                     </div>
-                                    <button type="button" @click="addFlowStep(activeFlowKey)"
+                                    <button type="button" @click="addFlowStep(activeFlowKey, activeFlowDept)"
                                         class="px-3.5 py-2 rounded-lg border border-dashed border-sky-400 text-sky-700 hover:bg-sky-50 text-xs font-bold cursor-pointer">
                                         + Thêm luồng duyệt
                                     </button>
                                 </div>
                             </div>
 
-                            <div :ref="ganVpp"></div>
+                            <div :ref="ganVpp" v-show="activeFlowKey === 'vpp'"></div>
                         </div>
                         <!-- Thẻ 1: Thông Tin Công Ty (dùng cho hợp đồng) -->
                         <div v-else-if="settingSubTab === 'company'" class="max-w-4xl space-y-5">
@@ -13982,8 +13999,16 @@
                                     }
                                     usedStaffCodes.value = Array.from(histSet);
                                     if (res.approvalFlows && typeof res.approvalFlows === 'object') {
-                                        if (Array.isArray(res.approvalFlows.nghiPhep) && res.approvalFlows.nghiPhep.length) approvalFlows.value.nghiPhep = res.approvalFlows.nghiPhep;
-                                        if (Array.isArray(res.approvalFlows.thanhToan) && res.approvalFlows.thanhToan.length) approvalFlows.value.thanhToan = res.approvalFlows.thanhToan;
+                                        for (const fk of ['nghiPhep', 'thanhToan', 'vpp']) {
+                                            const raw = res.approvalFlows[fk];
+                                            if (Array.isArray(raw) && raw.length) {
+                                                for (const dp of FLOW_DEPTS) approvalFlows.value[fk][dp.key] = raw.map(x => ({ ...x }));
+                                            } else if (raw && typeof raw === 'object') {
+                                                for (const dp of FLOW_DEPTS) {
+                                                    if (Array.isArray(raw[dp.key]) && raw[dp.key].length) approvalFlows.value[fk][dp.key] = raw[dp.key].map(x => ({ ...x }));
+                                                }
+                                            }
+                                        }
                                     }
                                     if (!formDoc.value.luuY) {
                                         const firstEmpName = (res.employeesFull && res.employeesFull.length > 0)
@@ -14049,11 +14074,36 @@
                         }
                     };
 
-                    const activeFlowKey = ref('nghiPhep');
-                    const approvalFlows = ref({
-                        nghiPhep: [{ cap: 'tp_gui', userId: '' }, { cap: 'bod', userId: '' }],
-                        thanhToan: [{ cap: 'tp_gui', userId: '' }, { cap: 'bod', userId: '' }]
+                    const FLOW_DEPTS = [
+                        { key: 'HCNS', short: 'HCNS', label: 'Phòng Tổ chức - Hành chính - Tổng hợp' },
+                        { key: 'XM', short: 'KD Xi măng', label: 'Phòng Kinh doanh Xi măng' },
+                        { key: 'XD', short: 'KD Xăng dầu', label: 'Phòng Kinh doanh Xăng dầu' },
+                        { key: 'TCKT', short: 'Tài chính - Kế toán', label: 'Phòng Tài chính - Kế toán' }
+                    ];
+                    const mkDeptFlows = () => ({
+                        HCNS: [{ cap: 'tp_gui', userId: '' }, { cap: 'bod', userId: '' }],
+                        XM: [{ cap: 'tp_gui', userId: '' }, { cap: 'bod', userId: '' }],
+                        XD: [{ cap: 'tp_gui', userId: '' }, { cap: 'bod', userId: '' }],
+                        TCKT: [{ cap: 'tp_gui', userId: '' }, { cap: 'bod', userId: '' }]
                     });
+                    const activeFlowKey = ref('nghiPhep');
+                    const activeFlowDept = ref('HCNS');
+                    const approvalFlows = ref({
+                        nghiPhep: mkDeptFlows(),
+                        thanhToan: mkDeptFlows(),
+                        vpp: mkDeptFlows()
+                    });
+                    const flowStepSummary = (fk, dk) => {
+                        const arr = (approvalFlows.value[fk] && approvalFlows.value[fk][dk]) || [];
+                        const capTen = { tp_gui: 'TP gửi', bod: 'BGĐ', tp: 'Trưởng phòng', pp: 'Phó phòng', custom: 'Chỉ định' };
+                        return arr.map((s, i) => {
+                            if (s.userId) {
+                                const emp = (settingsRows.value.employees || []).find(e => (e.email || e.name) === s.userId);
+                                return `L${i + 1}: ${emp ? emp.name : s.userId}`;
+                            }
+                            return `L${i + 1}: ${capTen[s.cap] || s.cap}`;
+                        }).join(' → ');
+                    };
                     const employeesByCap = (cap) => {
                         const list = settingsRows.value.employees || [];
                         return list.filter(e => {
@@ -14066,16 +14116,17 @@
                         });
                     };
                     const onFlowCapChange = (step) => { if (step) step.userId = ''; };
-                    const addFlowStep = (key) => {
-                        if (!approvalFlows.value[key]) approvalFlows.value[key] = [];
-                        approvalFlows.value[key].push({ cap: 'bod', userId: '' });
+                    const addFlowStep = (key, dept) => {
+                        if (!approvalFlows.value[key]) approvalFlows.value[key] = mkDeptFlows();
+                        if (!approvalFlows.value[key][dept]) approvalFlows.value[key][dept] = [];
+                        approvalFlows.value[key][dept].push({ cap: 'bod', userId: '' });
                     };
-                    const removeFlowStep = (key, idx) => {
-                        const arr = approvalFlows.value[key];
+                    const removeFlowStep = (key, dept, idx) => {
+                        const arr = approvalFlows.value[key] && approvalFlows.value[key][dept];
                         if (Array.isArray(arr) && arr.length > 1) arr.splice(idx, 1);
                     };
-                    const moveFlowStep = (key, idx, dir) => {
-                        const arr = approvalFlows.value[key];
+                    const moveFlowStep = (key, dept, idx, dir) => {
+                        const arr = approvalFlows.value[key] && approvalFlows.value[key][dept];
                         const to = idx + dir;
                         if (!Array.isArray(arr) || to < 0 || to >= arr.length) return;
                         const [item] = arr.splice(idx, 1);
@@ -19771,7 +19822,7 @@
                         toggleFolder, expandAllFolders, collapseAllFolders, getAllDescendantFolderCodes, renameFolderUI, deleteFolderUI, deleteDocumentUI, getDocumentsForFolder, getDocumentsForFolderRecursive, openDocumentFile, copyToClipboard, openExternalAi, showMindMapColorPicker, mindMapColorPresets, applyMindMapNodeColor, applyMindMapCustomColor, mindMapViewMode, backToMindMapsList, openedMindMapTabs, activeMindMapTabId, activeMindMapTabObj, mindMapCanvasRef, savedMindMaps, loadingSavedMindMaps, savingMindMap, mindMapSearchQuery, mindMapCreateModal, filteredSavedMindMaps, countMindMapNodes, formatMindMapTime, fetchSavedMindMaps, createBlankMindMap, openCreateAiMindMapModal, submitCreateAiMindMap, openSavedMindMap, saveActiveMindMap, renameSavedMindMap, deleteSavedMindMap, deleteActiveSavedMindMap, selectMindMapTab, closeMindMapTab, openMindMapFromAiText, openMindMapFromFullConversation, setMindMapLayout, mindMapZoomIn, mindMapZoomOut, mindMapFit, mindMapUndo, mindMapRedo, mindMapAddChild, mindMapDeleteNode, exportMindMapJson, exportMindMapPng, mainNavRef, onNavMouseDown, onNavMouseMove, onNavMouseUp, onNavWheel, openedFileTabs, activeFileTabId, splitFileTabId, activeFileTabObj, splitFileTabObj, openInAppFileTab, closeFileTab, downloadFileTab, escapeHtmlText, formatAiMessageHtml, handleAiRichTextClick,
                         openMoveDocumentModal, openMoveFolderModal, confirmMove, uploadToFolder,
                         saveSettingsData, fetchSettingsData,
-                        settingsActiveSubTab, settingSubTab, ganCapNhat, ganVpp, companyName, companyNameInput, companyInfoForm, companyMismatchWarning, saveCompanyName, activeFlowKey, approvalFlows, employeesByCap, onFlowCapChange, addFlowStep, removeFlowStep, moveFlowStep, saveApprovalFlowsUI, saveCompanyInfo, copyCompanyInfo, openCloudLocalSetup, newEmployee, newOfflineLoc,
+                        settingsActiveSubTab, settingSubTab, ganCapNhat, ganVpp, companyName, companyNameInput, companyInfoForm, companyMismatchWarning, saveCompanyName, FLOW_DEPTS, activeFlowKey, activeFlowDept, approvalFlows, flowStepSummary, employeesByCap, onFlowCapChange, addFlowStep, removeFlowStep, moveFlowStep, saveApprovalFlowsUI, saveCompanyInfo, copyCompanyInfo, openCloudLocalSetup, newEmployee, newOfflineLoc,
                         departmentsList, positionsCatalog, usedStaffCodes, deptForm, positionForm, resetDeptForm, editDepartmentRow, saveDepartmentUI, deleteDepartmentRow, resetPositionForm, editPositionRow, savePositionUI, deletePositionRow, getPositionsForDept, getEmployeesInDept, getUserPermForEmployee, resetNewEmployeeForm, editEmployeeRow, onNewEmployeeDeptChange, onNewEmployeeRoleChange,
                         addNewEmployee, renameEmployee, addNewOfflineLoc, renameOfflineLoc, removeEmployee, removeOfflineLoc, addNewOfflineLocFromForm,
                         expandedEmployee, getDocsForEmployee, expandedOfflineLoc, getDocsForOfflineLoc, getOfflineLocStats,
@@ -19813,7 +19864,7 @@
         }
     </script>
     <script src="./mindmap_engine.js"></script>
-    <script src="./desktop_setup.js"></script>
+    <script src="./desktop_setup.js?v=1798533730798"></script>
     <script src="./cap-nhat.js"></script>
     <script src="./van-phong-pham/bao.js"></script>
 </body>
