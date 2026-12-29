@@ -1,0 +1,16 @@
+{
+  "name": "PETEC BIDICO",
+  "short_name": "PETEC BIDICO",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f3f1",
+  "theme_color": "#7c1c47",
+  "icons": [
+    {
+      "src": "./assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
