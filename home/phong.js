@@ -12,6 +12,7 @@
     lct: '<path d="M5.500 8h13A1.500 1.500 0 0120 9.500V18a1.500 1.500 0 01-1.500 1.500h-13A1.500 1.500 0 014 18V9.500A1.500 1.500 0 015.500 8zM9 8V6a1.500 1.500 0 011.500-1.500h3A1.500 1.500 0 0115 6v2M4 13h16M12 12v2.200"/>',
     ctp: '<path d="M4.500 7.500h13A1.500 1.500 0 0119 9v9a1.500 1.500 0 01-1.500 1.500H6A2 2 0 014 17.500V6.500a2 2 0 012-2h10v3M19 11.500h-3.500a2 2 0 000 4H19"/>',
     lich: '<path d="M5.500 5.500h13A1.500 1.500 0 0120 7v11.500a1.500 1.500 0 01-1.500 1.500h-13A1.500 1.500 0 014 18.500V7a1.500 1.500 0 011.500-1.500zM4 10h16M8.500 3.500v4M15.500 3.500v4M8 13.500h2M14 13.500h2M8 16.700h2"/>',
+    sn: '<path d="M4 19h16M5 19v-5a2 2 0 012-2h10a2 2 0 012 2v5M7 12V9M12 12V9M17 12V9"/><path d="M7 6.5c0 .9-.7 1.5-.7 1.5s-.7-.6-.7-1.5c0-.6.7-1.3.7-1.3s.7.7.7 1.3zM12.7 6.5c0 .9-.7 1.5-.7 1.5s-.7-.6-.7-1.5c0-.6.7-1.3.7-1.3s.7.7.7 1.3zM17.7 6.5c0 .9-.7 1.5-.7 1.5s-.7-.6-.7-1.5c0-.6.7-1.3.7-1.3s.7.7.7 1.3z"/>',
     xe: '<path d="M3.500 16.500v-4l2-5A1.800 1.800 0 017.200 6.300h9.600a1.800 1.800 0 011.700 1.200l2 5v4zM4 12.300h16M7 14.500h1.500M15.500 14.500H17M5.500 16.500v2M18.500 16.500v2"/>',
     phep: '<circle cx="12" cy="12" r="4"/><path d="M12 3.500v1.700M12 18.800v1.700M3.500 12h1.700M18.800 12h1.700M6 6l1.200 1.200M16.800 16.800L18 18M18 6l-1.200 1.200M7.200 16.800L6 18"/>',
     su: '<circle cx="9" cy="8.300" r="3.300"/><path d="M3 19c0-3.500 2.600-5.800 6-5.800s6 2.300 6 5.800M15.500 5.300a3.200 3.200 0 010 6M17.500 13.800c2.100.7 3.500 2.600 3.500 5.200"/>',
@@ -33,7 +34,7 @@
       ten: 'Phòng Tổ chức - Hành chính - Tổng hợp', nhan: /hanh chinh|tong hop|tchc/,
       nut: [
         nut('lct', '', 'khong-mau', '', 1, 'htb'), nut('ks', 'Tra khách sạn', 'giao-viec', 'ks', 1, 'ks'), nut('tau', 'Tra vé tàu - xe', 'ke-toan', 'tau', 1, 'tau'),
-        nut('ve', 'Tra vé máy bay', 'hanh-chinh', 've', 1, 've'), nut('ctp', 'Công tác phí', 'xi-mang', 'ctp'), nut('lich', 'Lịch họp và phòng họp', 'cong-van', 'lich', 1),
+        nut('ve', 'Tra vé máy bay', 'hanh-chinh', 've', 1, 've'), nut('ctp', 'Công tác phí', 'xi-mang', 'ctp'), nut('lich', 'Sinh nhật trong tháng', 'cong-van', 'sn', 0, 'sn'),
         nut('xe', 'Đăng ký xe', 'thanh-toan', 'xe', 1), nut('phep', 'Nghỉ phép', 'trinh-ky', 'phep', 1, 'phep'), nut('su', 'Hồ sơ nhân sự', 'giao-viec', 'su'), nut('cong', 'Chấm công', 'thanh-toan', 'cong', 1, 'cong'),
         nut('t1', '', 'khong-mau', ''), nut('t2', '', 'khong-mau', ''),   // t1 đến t5 là nút trống, đặt tên sau
         nut('vpp', 'Văn phòng phẩm', 'ke-toan', 'vpp', 1, 'vpp'), nut('sua', 'Báo sửa chữa', 'xang-dau', 'sua', 1), nut('cd', 'Cài đặt', 'cai-dat', 'cd', 0, 'cd'),
@@ -47,7 +48,7 @@
     'trong-ke-toan': { ten: 'Phòng Tài chính - Kế toán', nhan: /ke toan|tai chinh/ },
   };
   // Phòng chưa có tính năng riêng: các nút dùng chung nằm đúng chỗ như ở phòng Hành chính, ô còn lại là nước trong. Phòng nào có tính năng thì khai nut và du riêng
-  const HC = PHONG['trong-hanh-chinh'], DUNG_CHUNG = ['lct', 'lich', 'xe', 'phep', 'vpp', 'sua', 'cong'];
+  const HC = PHONG['trong-hanh-chinh'], DUNG_CHUNG = ['lct', 'xe', 'phep', 'vpp', 'sua', 'cong'];
   Object.values(PHONG).forEach((p) => { if (!p.nut) Object.assign(p, { du: HC.du, nut: HC.nut.map((n) => (DUNG_CHUNG.includes(n.o) ? { ...n } : nut(n.o, '', 'khong-mau', '', n.o === 'tb' ? 0 : 1))) }); });
 
   const boDau = (s) => String(s || '').toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');

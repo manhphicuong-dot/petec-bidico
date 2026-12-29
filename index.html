@@ -8,8 +8,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="PETEC BIDICO">
     <meta name="theme-color" content="#7c1c47">
-    <script src="./web-config.js?v=1798534733919"></script>
-    <script type="module" src="./web-bridge.js?v=1798534733919"></script>
+    <script src="./web-config.js?v=1798535413375"></script>
+    <script type="module" src="./web-bridge.js?v=1798535413375"></script>
     <script src="./muon-tra.js"></script>
     <script src="./home/hinh.js"></script>
     <script src="./home/nhap-anh.js"></script>
@@ -27,9 +27,9 @@
     <script src="./home/voi.js"></script>
     <script src="./home/lan-giot.js"></script>
     <script src="./home/anh-sang.js"></script>
-    <script src="./home/khoi-nuoc.js?v=1798534733919"></script>
+    <script src="./home/khoi-nuoc.js?v=1798535413375"></script>
     <script src="./home/phong.js"></script>
-    <link rel="stylesheet" href="./home/khoi-nuoc.css?v=1798534733919">
+    <link rel="stylesheet" href="./home/khoi-nuoc.css?v=1798535413375">
     <script>
         (function () {
             if (!window.vggDesktopBridge || !window.vggDesktopBridge.callRpc) return;
@@ -66,7 +66,7 @@
     <base target="_top">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PETEC BIDICO 3.7.70</title>
+    <title>PETEC BIDICO 3.7.71</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Vue 3 CDN (Cloudflare cdnjs tốc độ cao, ổn định tại VN) -->
@@ -1580,7 +1580,7 @@
                 <h1>{{ phong.ten }}</h1>
                 <div class="luoi-nuoc" :class="phong.kieu" :key="phong.khoa" :style="{ gridTemplate: phong.luoi }">
                     <i class="mach doc"></i><i class="mach ngang"></i><i class="mach ngang tren"></i>
-                    <button v-for="n in phong.nut" :key="n.o" type="button" class="khoi" :class="n.lop" :data-o="n.o" :data-mau="n.mau" :aria-disabled="(n.mo && !n.kin && (n.o !== 'lct' || thongBaoMoiNhatPhong)) ? null : 'true'" :aria-label="n.ten ? null : n.kin ? 'Chức năng nội bộ' : (n.o === 'lct' ? 'Thông báo' : 'Nút trống')" :style="{ gridArea: n.o }" @click="moNutPhong(n)"><svg class="hinh" viewBox="0 0 24 24" aria-hidden="true" v-html="n.hinh"></svg><template v-if="n.o === 'lct' && thongBaoMoiNhatPhong"><div class="tb-preview"><span v-if="thongBaoMoiNhatPhong.phamVi !== 'ALL'" class="tb-badge">{{ FLOW_DEPTS.find(d => d.key === thongBaoMoiNhatPhong.phamVi)?.short || 'Phòng' }}</span><div v-if="thongBaoMoiNhatPhong.tieuDe" class="tb-title">{{ thongBaoMoiNhatPhong.tieuDe }}</div><div class="tb-body">{{ thongBaoMoiNhatPhong.noiDung }}</div><div class="tb-meta">{{ thongBaoMoiNhatPhong.taoTen }} · {{ fmtThongBaoTime(thongBaoMoiNhatPhong.taoLuc) }}</div></div></template><b v-else>{{ n.ten }}</b><svg v-if="!n.chung" class="rieng-phong" viewBox="0 0 24 24" role="img" aria-label="Nội bộ phòng"><path d="M6.500 10.500h11A1.500 1.500 0 0119 12v7a1.500 1.500 0 01-1.500 1.500h-11A1.500 1.500 0 015 19v-7a1.500 1.500 0 011.500-1.500zM8 10.500V8a4 4 0 018 0v2.500"/></svg></button>
+                    <button v-for="n in phong.nut" :key="n.o" type="button" class="khoi" :class="n.lop" :data-o="n.o" :data-mau="n.mau" :aria-disabled="(n.mo && !n.kin && (n.o !== 'lct' || thongBaoMoiNhatPhong)) ? null : 'true'" :aria-label="n.ten ? null : n.kin ? 'Chức năng nội bộ' : (n.o === 'lct' ? 'Thông báo' : 'Nút trống')" :style="{ gridArea: n.o }" @click="moNutPhong(n)"><svg class="hinh" viewBox="0 0 24 24" aria-hidden="true" v-html="n.hinh"></svg><template v-if="n.o === 'lct' && thongBaoMoiNhatPhong"><div class="tb-preview"><span v-if="thongBaoMoiNhatPhong.phamVi !== 'ALL'" class="tb-badge">{{ FLOW_DEPTS.find(d => d.key === thongBaoMoiNhatPhong.phamVi)?.short || 'Phòng' }}</span><div v-if="thongBaoMoiNhatPhong.tieuDe" class="tb-title">{{ thongBaoMoiNhatPhong.tieuDe }}</div><div class="tb-body">{{ thongBaoMoiNhatPhong.noiDung }}</div><div class="tb-meta">Phòng TC - HC - TH · {{ fmtThongBaoTime(thongBaoMoiNhatPhong.taoLuc) }}</div></div></template><template v-else-if="n.o === 'lich' && !n.kin && n.mo === 'sn'"><div class="sn-preview"><div class="sn-head">Sinh nhật tháng {{ new Date().getMonth() + 1 }}</div><div v-if="sinhNhatTrongThang.length" class="sn-list"><span v-for="sn in sinhNhatTrongThang.slice(0, 6)" :key="sn.name">{{ sn.ngay }} — {{ sn.name }}</span><span v-if="sinhNhatTrongThang.length > 6">+{{ sinhNhatTrongThang.length - 6 }} người</span></div><div v-else class="sn-empty">Chưa có nhân sự sinh nhật tháng này</div></div></template><b v-else>{{ n.ten }}</b><svg v-if="!n.chung" class="rieng-phong" viewBox="0 0 24 24" role="img" aria-label="Nội bộ phòng"><path d="M6.500 10.500h11A1.500 1.500 0 0119 12v7a1.500 1.500 0 01-1.500 1.500h-11A1.500 1.500 0 015 19v-7a1.500 1.500 0 011.500-1.500zM8 10.500V8a4 4 0 018 0v2.500"/></svg></button>
                 </div>
             </div>
         </div>
@@ -5890,6 +5890,11 @@
                                             class="w-full h-9 px-3 rounded-lg bg-white border border-slate-200 focus:border-orange-400 focus:ring-2 focus:ring-orange-500/15 text-slate-800 text-[13px] mt-1">
                                     </div>
                                     <div>
+                                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider ml-1">Ngày Sinh (dd/mm/yyyy)</label>
+                                        <input v-model="newEmployee.birthDate" type="text" placeholder="dd/mm/yyyy"
+                                            class="w-full h-9 px-3 rounded-lg bg-white border border-slate-200 focus:border-orange-400 focus:ring-2 focus:ring-orange-500/15 text-slate-800 text-[13px] mt-1">
+                                    </div>
+                                    <div>
                                         <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider ml-1">Email Google (Đăng nhập &amp; Phân quyền)</label>
                                         <input v-model="newEmployee.email" type="email" placeholder="nhanvien@gmail.com"
                                             class="w-full h-9 px-3 rounded-lg bg-white border border-slate-200 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/15 text-slate-800 text-[13px] mt-1">
@@ -7008,6 +7013,34 @@
         </main>
         </div>
 
+        <!-- Modal Sinh Nhật Nhân Viên Trong Tháng (Nội bộ HCNS) -->
+        <div v-if="sinhNhatModal"
+            class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[154] flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[82vh] flex flex-col border border-slate-200 overflow-hidden">
+                <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+                    <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-cake-candles text-sky-600"></i> Sinh nhật nhân viên tháng {{ new Date().getMonth() + 1 }}/{{ new Date().getFullYear() }}
+                    </h3>
+                    <button type="button" @click="sinhNhatModal = false" class="w-8 h-8 rounded-lg hover:bg-slate-200/70 text-slate-500 cursor-pointer flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="p-5 overflow-y-auto space-y-2.5 flex-1">
+                    <div v-if="!sinhNhatTrongThang.length" class="text-center py-8 text-xs text-slate-500">
+                        Chưa có nhân viên nào có sinh nhật trong tháng này. Bạn có thể cập nhật ngày sinh tại <b>Cài đặt → Nhân sự</b>.
+                    </div>
+                    <div v-for="sn in sinhNhatTrongThang" :key="sn.name + sn.ngay"
+                        class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50/70">
+                        <div>
+                            <div class="text-sm font-bold text-slate-800">{{ sn.name }}</div>
+                            <div class="text-xs text-slate-500">{{ sn.role || 'Nhân sự' }}{{ sn.department ? ' · ' + sn.department : '' }}</div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">{{ sn.ngay }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Modal Thông Báo Chung & Thông Báo Phòng Ban -->
         <div v-if="thongBaoModal.isOpen"
             class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[154] flex items-center justify-center p-4">
@@ -7071,7 +7104,7 @@
                                         :class="tb.phamVi === 'ALL' ? 'bg-sky-100 text-sky-800' : 'bg-amber-100 text-amber-800'">
                                         {{ tb.phamVi === 'ALL' ? 'Thông báo chung (Tất cả phòng)' : tb.tenPhamVi }}
                                     </span>
-                                    <span class="text-[11px] text-slate-400">{{ fmtThongBaoTime(tb.taoLuc) }} · {{ tb.taoTen }}</span>
+                                    <span class="text-[11px] text-slate-400">Phòng TC - HC - TH · {{ fmtThongBaoTime(tb.taoLuc) }}</span>
                                 </div>
                                 <button v-if="thongBaoCoQuyen" type="button" @click="xoaThongBaoUI(tb.id)"
                                     class="px-2 py-1 rounded border border-rose-200 text-rose-600 hover:bg-rose-50 text-[11px] font-semibold cursor-pointer">Xóa</button>
@@ -13079,6 +13112,7 @@
                         editIndex: -1,
                         name: '',
                         phone: '',
+                        birthDate: '',
                         email: '',
                         department: '',
                         deptCode: '',
@@ -14125,7 +14159,8 @@
                                     deptCode: String(e.deptCode || '').trim().toUpperCase(),
                                     role: String(e.role || '').trim(),
                                     level: e.level !== undefined && e.level !== null ? e.level : '',
-                                    staffCode: String(e.staffCode || '').trim().toUpperCase()
+                                    staffCode: String(e.staffCode || '').trim().toUpperCase(),
+                                    birthDate: String(e.birthDate || '').trim()
                                 }));
                             const histSet = new Set(
                                 (usedStaffCodes.value || []).map(c => String(c || '').trim().toUpperCase()).filter(Boolean)
@@ -14443,6 +14478,7 @@
                             editIndex: -1,
                             name: '',
                             phone: '',
+                            birthDate: '',
                             email: '',
                             department: '',
                             deptCode: '',
@@ -14470,6 +14506,7 @@
                             editIndex: idx,
                             name: emp.name || '',
                             phone: emp.phone || '',
+                            birthDate: emp.birthDate || '',
                             email: emp.email || (matchedUser ? matchedUser.email : ''),
                             department: emp.department || (deptByName ? deptByName.name : ''),
                             deptCode,
@@ -14582,6 +14619,7 @@
                         const empObj = {
                             name,
                             phone: (newEmployee.value.phone || '').trim(),
+                            birthDate: (newEmployee.value.birthDate || '').trim(),
                             email,
                             department: (newEmployee.value.department || '').trim(),
                             deptCode: String(newEmployee.value.deptCode || '').trim().toUpperCase(),
@@ -16476,10 +16514,36 @@
                         }
                     };
 
+                    const sinhNhatModal = ref(false);
+                    const sinhNhatTrongThang = computed(() => {
+                        const thangHienTai = new Date().getMonth() + 1;
+                        const list = settingsRows.value.employees || [];
+                        const kq = [];
+                        for (const e of list) {
+                            if (!e || !e.name || !e.birthDate) continue;
+                            const s = String(e.birthDate).trim();
+                            let d = 0, m = 0;
+                            const vn = s.match(/^(\d{1,2})[\/\-](\d{1,2})(?:[\/\-]\d{2,4})?$/);
+                            const iso = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+                            if (vn) { d = Number(vn[1]); m = Number(vn[2]); }
+                            else if (iso) { m = Number(iso[2]); d = Number(iso[3]); }
+                            if (m === thangHienTai && d >= 1 && d <= 31) {
+                                kq.push({
+                                    day: d,
+                                    ngay: `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`,
+                                    name: e.name,
+                                    role: e.role || '',
+                                    department: e.department || ''
+                                });
+                            }
+                        }
+                        return kq.sort((a, b) => a.day - b.day || a.name.localeCompare(b.name, 'vi'));
+                    });
+
                     const chamCongPhong = ref('');
                     const moNutPhong = (n) => {
                         if (n.kin) { showAlert('Chức năng này chỉ dành cho người trong phòng.', 'Nội bộ ' + phong.value.ten, 'info'); return; }
-                        if (n.mo === 'tb') moThongBaoModal(); else if (n.mo === 'htb') { if (thongBaoMoiNhatPhong.value) moThongBaoModal(); } else if (n.mo === 've') activePortal.value = 've-may-bay'; else if (n.mo === 'ks') activePortal.value = 'tra-khach-san'; else if (n.mo === 'tau') activePortal.value = 'tra-tau-xe'; else if (n.mo === 'vpp') activePortal.value = 'van-phong-pham'; else if (n.mo === 'phep') activePortal.value = 'nghi-phep'; else if (n.mo === 'cong') { chamCongPhong.value = activePortal.value; activePortal.value = 'cham-cong'; } else if (n.mo === 'cd') moCaiDat();
+                        if (n.mo === 'tb') moThongBaoModal(); else if (n.mo === 'sn') sinhNhatModal.value = true; else if (n.mo === 'htb') { if (thongBaoMoiNhatPhong.value) moThongBaoModal(); } else if (n.mo === 've') activePortal.value = 've-may-bay'; else if (n.mo === 'ks') activePortal.value = 'tra-khach-san'; else if (n.mo === 'tau') activePortal.value = 'tra-tau-xe'; else if (n.mo === 'vpp') activePortal.value = 'van-phong-pham'; else if (n.mo === 'phep') activePortal.value = 'nghi-phep'; else if (n.mo === 'cong') { chamCongPhong.value = activePortal.value; activePortal.value = 'cham-cong'; } else if (n.mo === 'cd') moCaiDat();
                     };
                     let _dungKhoi = null;   // ánh sáng theo chuột của các khối nước trong phòng
                     watch(() => phong.value && phong.value.khoa, (v) => {
@@ -19996,7 +20060,7 @@
                         setupCropView, startCornerDrag, onCropPointerMove, onCropPointerUp, reAutoDetectCorners, resetFullCorners, rotateCropSource, retakeCurrentCrop,
                         saveCropAndContinue, saveCropAndReview, continueScanning, goToReviewStep, editReviewPage, deleteReviewPage, movePage, rotateReviewPage, generateAndApplyPdf,
                         homeRealAdmin, homeTestRoleEmail, homeTestUsers, changeTestRole,
-                        activePortal, khungMo, hienKhung, luotKhung, mucKhung, baoKhung, khungVe, khungDiLai, khungVpp, luotVpp, khungNghiPhep, luotNghiPhep, khungChamCong, luotChamCong, chamCongPhong, thongBaoModal, thongBaoDsPhong, thongBaoCoQuyen, thongBaoMoiNhatPhong, taiThongBao, moThongBaoModal, guiThongBaoUI, xoaThongBaoUI, fmtThongBaoTime, khungPheDuyet, mucDuyet, moPheDuyet, soChoDuyet, goHomePortal, quayLai, veTrangChu, moCaiDat, phong, moNutPhong, khoaNha, khungGiaoViec, gocLuat, nutDongGoc, dongGocLuat, taiGocLuat, hoiGoogle, choGoogle, nutDongGoogle, danhDauGoogle, luiGoogle, taiLaiGoogle, googleRaNgoai, dongGoogle, homeTheme, toggleHomeTheme, reduceEffects, toggleReduceEffects, showHomeUserMenu, homeSearchQuery, handleHomeSearchEnter, openFromHomeDrop, openPhongFromHome, homeRonHtml, khungLuat, openDeptDocsFromHome, filterDocDept, approvalSubTab, qrDisplayModal, hienMa, openProposalQrModal, qrVerifyCodeInput, qrVerifyResult, qrCameraActive, qrVideoRef, startQrCamera, stopQrCamera, handleQrImageFile, verifyQrCodeUI, formatMoneyVND, activeTab, nhapSubTab, danhsachSubTab, thumucSubTab, loading, loadingMessage, loadingAI, isAIExtracted, externalJsonInput, copyExternalAIPrompt, importExternalAIJson,
+                        activePortal, khungMo, hienKhung, luotKhung, mucKhung, baoKhung, khungVe, khungDiLai, khungVpp, luotVpp, khungNghiPhep, luotNghiPhep, khungChamCong, luotChamCong, chamCongPhong, sinhNhatModal, sinhNhatTrongThang, thongBaoModal, thongBaoDsPhong, thongBaoCoQuyen, thongBaoMoiNhatPhong, taiThongBao, moThongBaoModal, guiThongBaoUI, xoaThongBaoUI, fmtThongBaoTime, khungPheDuyet, mucDuyet, moPheDuyet, soChoDuyet, goHomePortal, quayLai, veTrangChu, moCaiDat, phong, moNutPhong, khoaNha, khungGiaoViec, gocLuat, nutDongGoc, dongGocLuat, taiGocLuat, hoiGoogle, choGoogle, nutDongGoogle, danhDauGoogle, luiGoogle, taiLaiGoogle, googleRaNgoai, dongGoogle, homeTheme, toggleHomeTheme, reduceEffects, toggleReduceEffects, showHomeUserMenu, homeSearchQuery, handleHomeSearchEnter, openFromHomeDrop, openPhongFromHome, homeRonHtml, khungLuat, openDeptDocsFromHome, filterDocDept, approvalSubTab, qrDisplayModal, hienMa, openProposalQrModal, qrVerifyCodeInput, qrVerifyResult, qrCameraActive, qrVideoRef, startQrCamera, stopQrCamera, handleQrImageFile, verifyQrCodeUI, formatMoneyVND, activeTab, nhapSubTab, danhsachSubTab, thumucSubTab, loading, loadingMessage, loadingAI, isAIExtracted, externalJsonInput, copyExternalAIPrompt, importExternalAIJson,
                         currentDateFormatted, userGreeting, recentDocuments, handleSignOut,
                         documents, handoverLogs, folders, folderHierarchy, settingsData, settingsRows, skuPreview, savedDocSku,
                         formDoc, attachMode, isDocumentSaved, moveModal, fileInput,
@@ -20049,7 +20113,7 @@
         }
     </script>
     <script src="./mindmap_engine.js"></script>
-    <script src="./desktop_setup.js?v=1798534733919"></script>
+    <script src="./desktop_setup.js?v=1798535413375"></script>
     <script src="./cap-nhat.js"></script>
     <script src="./van-phong-pham/bao.js"></script>
 </body>
