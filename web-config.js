@@ -2,12 +2,13 @@
 // Bộ khóa này AN TOÀN để đưa lên GitHub Pages / Firebase Hosting khi đi kèm Firestore Security Rules.
 window.VGG_WEB_CONFIG = {
   firebaseConfig: {
-    apiKey: '',
-    authDomain: '',
-    projectId: '',
-    storageBucket: '',
-    messagingSenderId: '',
-    appId: ''
+    apiKey: 'AIzaSyA4LoQgEqDk6s90qS30i6E8C8L6-QeEbJ4',
+    authDomain: 'doc-track-6bbf1.firebaseapp.com',
+    projectId: 'doc-track-6bbf1',
+    storageBucket: 'doc-track-6bbf1.firebasestorage.app',
+    messagingSenderId: '500371736782',
+    appId: '1:500371736782:web:e1034e5e6832f3bc9ce89f',
+    measurementId: 'G-MJDPDKXKN4'
   },
   // Tùy chọn: OAuth Web Client ID từ Google Cloud Console nếu dùng Xuất Google Docs / Xem file Drive trên trình duyệt
   googleClientId: ''
