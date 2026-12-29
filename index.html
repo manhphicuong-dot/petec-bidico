@@ -8,8 +8,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="PETEC BIDICO">
     <meta name="theme-color" content="#7c1c47">
-    <script src="./web-config.js?v=1798533938263"></script>
-    <script type="module" src="./web-bridge.js?v=1798533938263"></script>
+    <script src="./web-config.js?v=1798533979153"></script>
+    <script type="module" src="./web-bridge.js?v=1798533979153"></script>
     <script src="./muon-tra.js"></script>
     <script src="./home/hinh.js"></script>
     <script src="./home/nhap-anh.js"></script>
@@ -27,9 +27,9 @@
     <script src="./home/voi.js"></script>
     <script src="./home/lan-giot.js"></script>
     <script src="./home/anh-sang.js"></script>
-    <script src="./home/khoi-nuoc.js?v=1798533938263"></script>
+    <script src="./home/khoi-nuoc.js?v=1798533979153"></script>
     <script src="./home/phong.js"></script>
-    <link rel="stylesheet" href="./home/khoi-nuoc.css?v=1798533938263">
+    <link rel="stylesheet" href="./home/khoi-nuoc.css?v=1798533979153">
     <script>
         (function () {
             if (!window.vggDesktopBridge || !window.vggDesktopBridge.callRpc) return;
@@ -997,7 +997,12 @@
         }
         :root[data-theme=dark] .vung.goc i::before,
         :root[data-theme=dark] .vung-cum.goc .vung i::before { opacity: .6; }
-        @media (max-width: 1080px) { .vung.goc { --rong: 112px; font-size: 14px; top: 8px; left: 10px; } .vung-cum.goc { top: 8px; left: 10px; } .vung-cum.goc .vung { --rong: 112px; font-size: 14px; } }
+        @media (max-width: 1080px) {
+            .vung.goc { --rong: 112px; font-size: 14px; top: 12px; left: 14px; }
+            .vung-cum.goc { top: 12px; left: 14px; gap: 12px; }
+            .vung-cum.goc .vung { --rong: 122px; font-size: 14px; margin: 0; }
+            .vung-cum.goc .vung.tron { width: 44px; height: 44px; }
+        }
         @media (prefers-reduced-motion: reduce) { .vung .orb { transition: none; } }
         /* ==================== NỀN GIỌT NƯỚC CHUNG TRONG PHẦN CÔNG VĂN ==================== */
         /* Khung lớn trong mờ để lộ nền, ô nhập và bảng nằm trên nền. Bên trong luôn dùng nền sáng. */
@@ -1103,13 +1108,14 @@
                 padding: 10px 10px 14px !important;
             }
             .water-home .stage {
-                padding-top: 4px !important;
+                padding-top: 0 !important;
+                padding-bottom: 18px;
                 display: grid;
                 grid-template-columns: repeat(3, minmax(0, 1fr));
                 gap: 8px 6px !important;
                 align-items: start;
-                align-content: space-evenly;
-                min-height: calc(100dvh - 70px);
+                align-content: center;
+                min-height: calc(100dvh - 104px);
             }
             .water-home .phan-he,
             .water-home .ben,
@@ -20025,7 +20031,7 @@
         }
     </script>
     <script src="./mindmap_engine.js"></script>
-    <script src="./desktop_setup.js?v=1798533938263"></script>
+    <script src="./desktop_setup.js?v=1798533979153"></script>
     <script src="./cap-nhat.js"></script>
     <script src="./van-phong-pham/bao.js"></script>
 </body>
