@@ -645,10 +645,7 @@
       await window.vggDesktopBridge.reloadApp();
     };
 
-    const st = await refreshStatus();
-    if (st.storageMode !== 'local' && (!st.hasClientSecret || !st.isAuthenticated || !st.hasSpreadsheetId)) {
-      await openModal();
-    }
+    await refreshStatus();
   };
 
   if (document.readyState === 'loading') {
