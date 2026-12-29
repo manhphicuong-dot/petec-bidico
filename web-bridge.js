@@ -53,6 +53,8 @@ const WEB_RPC = {
       isWeb: true,
       storageMode: 'firebase',
       firebaseConfigured: daCauHinh,
+      hasFirebaseKey: daCauHinh,
+      isAuthenticated: Boolean(currentAuthUser),
       googleSignedIn: Boolean(currentAuthUser),
       googleEmail: currentAuthUser ? currentAuthUser.email : ''
     };

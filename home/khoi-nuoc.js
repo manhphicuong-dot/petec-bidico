@@ -169,3 +169,80 @@ function initKhoiNuoc(luoi) {
   addEventListener('pointermove', chuot, { passive: true }); document.documentElement.addEventListener('pointerleave', nghi);
   return () => { cancelAnimationFrame(raf); cancelAnimationFrame(veRaf); clearTimeout(hen); ro.disconnect(); removeEventListener('pointermove', chuot); document.documentElement.removeEventListener('pointerleave', nghi); };
 }
+
+function prewarmKhoiNuoc(dsPhong) {
+  if (!Array.isArray(dsPhong) || !dsPhong.length) return;
+  if (window.__khoiPrewarmTimer) { clearTimeout(window.__khoiPrewarmTimer); window.__khoiPrewarmTimer = 0; }
+  const CACHE = window.__khoiNuocCache || (window.__khoiNuocCache = new Map());
+  const MAU = {
+    'hanh-chinh': [[206, 146, 52], [236, 182, 92], [255, 240, 206]], 'cong-van': [[74, 134, 202], [110, 170, 232], [212, 238, 255]],
+    'trinh-ky': [[214, 98, 110], [242, 136, 142], [255, 224, 218]], 'thanh-toan': [[58, 146, 156], [92, 184, 190], [212, 248, 244]],
+    'cai-dat': [[112, 118, 194], [150, 158, 226], [230, 234, 255]], 'xi-mang': [[96, 114, 140], [140, 158, 184], [230, 238, 246]],
+    'khong-mau': [[128, 127, 124], [176, 174, 170], [240, 238, 234]], 'giao-viec': [[180, 84, 154], [214, 128, 190], [255, 222, 244]],
+    'xang-dau': [[220, 110, 60], [246, 150, 104], [255, 230, 212]], 'ke-toan': [[70, 150, 94], [114, 190, 134], [220, 248, 226]],
+  };
+  const LE = 4, ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const mep = (w, h, r, i, x, y) => {
+    const X = x - w / 2, Y = y - h / 2, ex = Math.abs(X) - w / 2 + r, ey = Math.abs(Y) - h / 2 + r;
+    const mx = Math.max(ex, 0), my = Math.max(ey, 0), l = Math.hypot(mx, my), g = Math.atan2(Y / h, X / w);
+    const gon = 1.5 + 0.9 * Math.sin(2 * g + i * 1.7) + 0.6 * Math.sin(3 * g + i * 2.9);
+    const d = r - l - Math.min(Math.max(ex, ey), 0) - gon;
+    const n = l > 0 ? [mx / l, my / l] : ex > ey ? [1, 0] : [0, 1];
+    return [d, n[0] * Math.sign(X), n[1] * Math.sign(Y)];
+  };
+  let pIdx = 0, bIdx = 0, wrap = null, items = [];
+  const don = () => { if (wrap) { wrap.remove(); wrap = null; } items = []; };
+  const napPhong = () => {
+    don();
+    while (pIdx < dsPhong.length && !dsPhong[pIdx]) pIdx++;
+    if (pIdx >= dsPhong.length) return false;
+    const p = dsPhong[pIdx++];
+    wrap = document.createElement('div');
+    wrap.className = 'water-home trong';
+    wrap.style.cssText = 'position:fixed;left:-9999px;top:0;width:100vw;height:100vh;visibility:hidden;pointer-events:none;';
+    wrap.innerHTML = `<div class="phong-nuoc"><h1>${p.ten}</h1><div class="luoi-nuoc ${p.kieu}" style="grid-template:${p.luoi}">${p.nut.map((n) => `<button type="button" class="khoi ${n.lop}" data-mau="${n.mau}" style="grid-area:${n.o}"></button>`).join('')}</div></div>`;
+    document.body.appendChild(wrap);
+    items = [...wrap.querySelectorAll('.khoi')].map((el, i) => ({ el, i }));
+    bIdx = 0;
+    return true;
+  };
+  const chayMot = () => {
+    window.__khoiPrewarmTimer = 0;
+    if (window.__khoiPrewarmPause) { don(); return; }
+    if (bIdx >= items.length && !napPhong()) return;
+    const { el, i } = items[bIdx++];
+    const w = el.offsetWidth, h = el.offsetHeight, mau = el.dataset.mau, cKey = `${mau}|${w}|${h}|${i}`;
+    if (w && h && !CACHE.has(cKey) && MAU[mau]) {
+      const r = Math.min(Math.min(w, h) * 0.36, 78), W = Math.round(w + LE * 2), H = Math.round(h + LE * 2), L = Math.min(Math.min(w, h) * 0.46, 120);
+      const [dam, vua, sang] = MAU[mau].map((m) => m.map((v) => v / 255)), toi = dam.map((v) => 0.68 * v ** 2.1 * 0.92 + 0.32 * v);
+      const cv = Array.from({ length: 5 }, () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; });
+      const cx = cv.map((c) => c.getContext('2d')), im = cx.map((c) => c.createImageData(W, H)), D = im.map((m) => m.data);
+      for (let y = 0, p = 0; y < H; y++) for (let x = 0; x < W; x++, p += 4) {
+        const [d, ux, uy] = mep(w, h, r, i, x + 0.5 - LE, y + 0.5 - LE), aa = Math.min(1, Math.max(0, d + 0.5)); if (!aa) continue;
+        const q = 1 - Math.min(1, Math.max(0, d / L)), t = ss(0, 1, Math.sqrt(1 - q * q)), m = ss(0, 0.62, t), s = 0.30 * ss(0.55, 1, t);
+        const vien = 0.42 * Math.exp(-d / 3.9), vanh = ss(1.1, 2.4, d) * (1 - ss(3.3, 5.7, d)) * 0.55;
+        for (let c = 0; c < 3; c++) { let v = dam[c] * 0.9 + (vua[c] - dam[c] * 0.9) * m; v += (sang[c] - v) * s; v += (toi[c] - v) * vien; v += (1 - v) * vanh; D[0][p + c] = v * 255; }
+        const loang = 1 - Math.max(q ** 3, Math.exp(-d / 7)), xam = (D[0][p] + D[0][p + 1] + D[0][p + 2]) / 3;
+        for (let c = 0; c < 3; c++) D[0][p + c] = xam + (D[0][p + c] - xam) * (1 + 0.6 * loang) - 14 * loang;
+        D[0][p + 3] = aa * (1 - (mau === 'khong-mau' ? 0.72 : 0.38) * loang) * 255;
+        const nn = q ** 1.5, trong = 1 - ss(0.93, 1, q);
+        for (let j = 0; j < 4; j++) {
+          const f = nn * (j % 2 ? uy : ux) * (j < 2 ? 1 : -1);
+          const T = 0.80 * ss(0.12, 1, f) * Math.max(0, f) ** 0.6, S = 0.80 * ss(0.18, 0.80, -f) * (1 - 0.55 * ss(0.80, 0.98, nn)), A = T + S; if (A < 0.004) continue;
+          for (let c = 0; c < 3; c++) D[j + 1][p + c] = (toi[c] * T + (sang[c] * 0.45 + 0.55) * S) / A * 255;
+          D[j + 1][p + 3] = A * trong * aa * 255;
+        }
+      }
+      im.forEach((m, j) => cx[j].putImageData(m, 0, 0));
+      const Y = 93.2, w1 = w + 180 - 93.2, h1 = h + 180 - 93.2;
+      const clip = `path(evenodd, "M0 0H${w + 180}V${h + 180}H0Z M${Y + r} ${Y}H${w1 - r}A${r} ${r} 0 0 1 ${w1} ${Y + r}V${h1 - r}A${r} ${r} 0 0 1 ${w1 - r} ${h1}H${Y + r}A${r} ${r} 0 0 1 ${Y} ${h1 - r}V${Y + r}A${r} ${r} 0 0 1 ${Y + r} ${Y}Z")`;
+      const lui = Math.min(17, Math.min(w, h) * 0.085), a = w / 2 - lui, b = h / 2 - lui, cr = Math.max(8, r - lui), P = [];
+      const cung = (x, y, g0) => { for (let j = 0; j <= 16; j++) { const g = g0 + j * Math.PI / 32; P.push([w / 2 + x + cr * Math.cos(g), h / 2 + y + cr * Math.sin(g), Math.cos(g), Math.sin(g)]); } };
+      cung(a - cr, b - cr, 0); cung(cr - a, b - cr, Math.PI / 2); cung(cr - a, cr - b, Math.PI); cung(a - cr, cr - b, -Math.PI / 2); P.push(P[0]);
+      let s = 0; P.forEach((v, j) => { if (j) s += Math.hypot(v[0] - P[j - 1][0], v[1] - P[j - 1][1]); v.s = v[4] = s; });
+      CACHE.set(cKey, { W, H, r, P: P.map((v) => [...v]), dai: s, day: Math.min(6.5, Math.min(w, h) * 0.032), nua: Math.min(0.5 * Math.min(w, h), 96), clip, bg: `rgb(${toi.map((v) => Math.round(v * 0.72 * 255))})`, cv });
+    }
+    window.__khoiPrewarmTimer = setTimeout(chayMot, 16);
+  };
+  window.__khoiPrewarmTimer = setTimeout(chayMot, 260);
+}

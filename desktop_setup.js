@@ -98,7 +98,7 @@
       </div>
 
       <!-- 2. CHỌN CHẾ ĐỘ LÀM VIỆC (CLOUD / LOCAL) -->
-      <div style="margin-bottom:14px;">
+      <div id="vgg-mode-section" style="margin-bottom:14px;">
         <div class="vgg-label" style="margin-bottom:6px;">2. Chế độ làm việc hiện tại</div>
         <div class="vgg-mode-tabs" style="margin-bottom:0;">
           <button type="button" id="vgg-mode-cloud" class="vgg-mode-tab active">
@@ -258,6 +258,16 @@
       try {
         const st = await window.vggDesktopBridge.getStatus();
         lastStatus = st;
+        const isWeb = Boolean(st.isWeb || (window.vggDesktopBridge && window.vggDesktopBridge.isWeb));
+        if (isWeb) {
+          q('#vgg-secret-field').style.display = 'none';
+          q('#vgg-firebase-field').style.display = 'none';
+          q('#vgg-local-folder-field').style.display = 'none';
+          if (q('#vgg-mode-section')) q('#vgg-mode-section').style.display = 'none';
+          if (!st.firebaseConfigured) {
+            q('#vgg-cloud-msg').textContent = 'Bản Web chưa có mã firebaseConfig trong web-config.js.';
+          }
+        }
         if (st.localDataDir) q('#vgg-local-dir').value = st.localDataDir;
 
         q('#vgg-secret-status').innerHTML = st.hasClientSecret
@@ -266,13 +276,13 @@
         q('#vgg-firebase-status').innerHTML = st.hasFirebaseKey
           ? `<span style="color:#16a34a;">✔ Đã nạp Firebase (${st.firebaseProjectId || 'OK'})</span>`
           : '<span style="color:#dc2626;">✖ Chưa chọn file Firebase JSON</span>';
-        q('#vgg-auth-status').innerHTML = st.isAuthenticated
+        q('#vgg-auth-status').innerHTML = (st.isAuthenticated || st.googleSignedIn)
           ? '<span style="color:#16a34a;">✔ Đã đăng nhập Google</span>'
           : '<span style="color:#d97706;">⚠ Chưa đăng nhập Google</span>';
-        q('#vgg-login-btn').style.display = st.isAuthenticated ? 'none' : 'inline-flex';
-        q('#vgg-logout-btn').style.display = st.isAuthenticated ? 'inline-flex' : 'none';
+        q('#vgg-login-btn').style.display = (st.isAuthenticated || st.googleSignedIn) ? 'none' : 'inline-flex';
+        q('#vgg-logout-btn').style.display = (st.isAuthenticated || st.googleSignedIn) ? 'inline-flex' : 'none';
 
-        applyModeUI(st.storageMode || 'cloud');
+        if (!isWeb) applyModeUI(st.storageMode || 'cloud');
         syncHeaderBadge(st.storageMode || 'cloud');
         return st;
       } catch (err) {

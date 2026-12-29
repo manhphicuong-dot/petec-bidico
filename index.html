@@ -15968,6 +15968,21 @@
                         if (typeof _stopLight === 'function') { try { _stopLight(); } catch (_e) {} _stopLight = null; }
                     };
 
+                    const prewarmPhong = () => {
+                        if (typeof window.prewarmKhoiNuoc !== 'function' || typeof window.xemPhong !== 'function') return;
+                        window.__khoiPrewarmPause = false;
+                        const u = currentUser.value || {};
+                        const tenP = String(u.deptName || '').toLowerCase();
+                        const all = ['trong-hanh-chinh', 'trong-xi-mang', 'trong-xang-dau', 'trong-ke-toan', 'trong-du-an'];
+                        const match = tenP.includes('hành chính') || tenP.includes('tổng hợp') ? 'trong-hanh-chinh'
+                            : tenP.includes('xi măng') ? 'trong-xi-mang'
+                            : tenP.includes('xăng dầu') ? 'trong-xang-dau'
+                            : tenP.includes('kế toán') || tenP.includes('tài chính') ? 'trong-ke-toan' : '';
+                        const ordered = match ? [match, ...all.filter((k) => k !== match)] : all;
+                        const ds = ordered.map((k) => window.xemPhong(k, moDuocNut)).filter(Boolean);
+                        window.prewarmKhoiNuoc(ds);
+                    };
+
                     const startHomeEffects = () => {
                         nextTick(() => {
                             if (activePortal.value !== 'home') return;
@@ -15978,6 +15993,7 @@
                             if (typeof window.initRon === 'function' && !nha.querySelector('.ron')) window.initRon(nha);
                             if (typeof window.initNozzle === 'function') _stopNozzle = window.initNozzle(stage);
                             if (typeof window.initLight === 'function') _stopLight = window.initLight(stage);
+                            prewarmPhong();
                         });
                     };
 
@@ -16009,6 +16025,7 @@
 
                     const homeRonHtml = ref('');
                     const openPhongFromHome = (evt, portal) => {
+                        window.__khoiPrewarmPause = true;
                         _lastHomeDropEl = evt && evt.currentTarget ? evt.currentTarget : null;
                         const homeEl = document.querySelector('.water-home:not(.trong)');
                         const ron = homeEl && homeEl.querySelector('.ron');
