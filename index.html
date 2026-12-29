@@ -66,7 +66,7 @@
     <base target="_top">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PETEC BIDICO 3.7.63</title>
+    <title>PETEC BIDICO 3.7.65</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Vue 3 CDN (Cloudflare cdnjs tốc độ cao, ổn định tại VN) -->
@@ -1120,9 +1120,23 @@
             }
             .water-home .orb,
             .water-home .phong .orb {
-                width: 64px;
-                height: 64px;
+                width: 68px;
+                height: 68px;
                 margin: 0 auto;
+                border-radius: 20px;
+                overflow: hidden;
+                box-shadow: 0 6px 14px rgba(20, 24, 34, .22), 0 0 0 1px rgba(255, 255, 255, .38), inset 0 2px 4px rgba(255, 255, 255, .7);
+            }
+            .water-home .orb .bong,
+            .water-home .orb .huong,
+            .water-home .orb .vet {
+                display: none !important;
+            }
+            .water-home .orb img.tron {
+                width: 132% !important;
+                height: 132% !important;
+                max-width: none !important;
+                object-fit: cover;
             }
             .water-home .phan-he .drop:nth-child(1) { grid-column: 1; grid-row: 1; }
             .water-home .phan-he .drop:nth-child(2) { grid-column: 2; grid-row: 1; }

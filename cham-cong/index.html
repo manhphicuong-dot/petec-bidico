@@ -28,6 +28,10 @@ h1{font-size:22px;line-height:1.15}.nho{font-size:13px;color:var(--sub)}
 .buts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .buts button{min-height:34px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:var(--the);font-size:13px;font-weight:600}
 .buts [aria-pressed=true]{background:var(--nhat);border-color:var(--lan);color:var(--lan)}
+.thang-cards{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:10px;margin:12px 0}
+.thang-card{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--the);text-align:left}
+.thang-card[aria-pressed=true]{background:var(--nhat);border-color:var(--lan);color:var(--lan)}
+.thang-card b{display:block;font-size:14px}.thang-card small{font-size:12px;color:var(--sub)}
 .scroll{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:var(--the)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
 th,td{border:1px solid var(--line);padding:4px 3px;text-align:center;min-width:30px;height:36px}
@@ -51,9 +55,9 @@ thead .ten-col{background:light-dark(#f6f7f9,#27272b);z-index:3}
   <button class="phu" id="tai" type="button">Tải lại</button>
   <button class="phu" id="excel" type="button">Chép ra Excel</button>
 </header>
-<div class="bar khung" style="margin-top:12px">
+<div class="thang-cards" id="thangCards" hidden></div>
+<div class="bar khung" id="barTool" style="margin-top:10px">
   <div class="buts" id="buts"></div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center" id="actions"></div>
 </div>
 <p id="loi" class="khung" role="status">Đang tải bảng chấm công…</p>
 <section id="than" class="khung" hidden></section>
@@ -69,37 +73,57 @@ const MA=[['X','X (Đủ công)'],['P','P (Nghỉ phép)'],['CT','CT (Công tác
 const THU=['CN','T2','T3','T4','T5','T6','T7'];
 let S=null,but='CT',hen=0,dirty=false;
 const bao=t=>{$('tb').textContent=t;$('tb').hidden=false;clearTimeout(hen);hen=setTimeout(()=>$('tb').hidden=true,4500)};
-const maO=(nvId,d,dayObj)=>{const a=S.phepAuto?.[nvId]?.[String(d)];if(a)return{v:'P',auto:a};const m=S.bang?.[nvId]?.[String(d)];if(m)return{v:m,auto:null};const x=dayObj||S.ngay?.find(y=>y.d===Number(d));if(x&&!x.nghi&&x.iso<=(S.homNay||''))return{v:'X',auto:null};return{v:'',auto:null}};
-const tinh=(nvId)=>{let cong=0,phep=0,le=0,kp=0;for(const x of S.ngay){if(x.nghi)continue;const {v}=maO(nvId,x.d,x);if(v==='X'||v==='CT')cong+=1;else if(v==='P')phep+=1;else if(v==='L')le+=1;else if(v==='KP')kp+=1}return{cong,phep,le,kp,luong:cong+phep+le}};
-function ve(){
- if(!S)return;
- $('sub').textContent=`${S.tenP} • Hệ thống tự chấm công X theo ngày (T2–T6), tự trừ phép P khi có đơn duyệt`;
- $('thang').value=S.thang;
- $('phong').hidden=S.cacPhong.length<2;
- $('phong').innerHTML=S.cacPhong.map(x=>`<option value="${E(x.p)}"${x.p===S.p?' selected':''}>${E(x.ten)}</option>`).join('');
- const sua=S.toi.coQuyenSua,chot=S.tt==='chot';
- $('buts').hidden=!sua;
- $('buts').innerHTML=sua?'<span class="nho" style="margin-right:4px">Trưởng phòng điều chỉnh ngoại lệ:</span>'+MA.map(([k,t])=>`<button type="button" data-but="${k}" aria-pressed="${but===k}">${t}</button>`).join(''):'';
- let act='';
- if(sua&&dirty)act=`<button type="button" class="phu" id="luu">Lưu điều chỉnh *</button>`;
- if(S.toi.coQuyenChot){act+=(act?' ':'')+(chot?'<button type="button" class="phu" id="moLai">Mở khóa sửa</button>':'<button type="button" class="chinh" id="chot">Xác nhận &amp; gửi Phòng Nhân sự</button>')}
- $('actions').innerHTML=act;
- const stHtml=chot?`<p class="bao">Đã xác nhận &amp; đẩy sang Phòng Nhân sự bởi <b>${E(S.chotBoi)}</b> (${E(S.chotLuc)}).</p>`:'';
- const nsBar=S.trangThaiCacPhong?.length>1?`<div class="buts" style="margin-bottom:10px"><span class="nho" style="margin-right:4px">Các phòng:</span>${S.trangThaiCacPhong.map(x=>`<button type="button" data-pick-p="${E(x.p)}" aria-pressed="${x.p===S.p}">${E(x.ten)} — ${x.tt==='chot'?'Đã gửi NS':'Chưa gửi'}</button>`).join('')}</div>`:'';
+const maOBang=(bg,nvId,d,dayObj)=>{const a=bg.phepAuto?.[nvId]?.[String(d)];if(a)return{v:'P',auto:a};const m=bg.bang?.[nvId]?.[String(d)];if(m)return{v:m,auto:null};const x=dayObj||S.ngay?.find(y=>y.d===Number(d));if(x&&!x.nghi&&x.iso<=(S.homNay||''))return{v:'X',auto:null};return{v:'',auto:null}};
+const maO=(nvId,d,dayObj)=>maOBang(S,nvId,d,dayObj);
+const tinhBang=(bg,nvId)=>{let cong=0,phep=0,le=0,kp=0;for(const x of S.ngay){if(x.nghi)continue;const {v}=maOBang(bg,nvId,x.d,x);if(v==='X'||v==='CT')cong+=1;else if(v==='P')phep+=1;else if(v==='L')le+=1;else if(v==='KP')kp+=1}return{cong,phep,le,kp,luong:cong+phep+le}};
+const tinh=(nvId)=>tinhBang(S,nvId);
+const veBangHtml=(bg,sua)=>{
+ const chot=bg.tt==='chot';
  const hdDays=S.ngay.map(x=>`<th class="${x.nghi?'wknd':''}">${x.d}<br><small>${THU[x.thu]}</small></th>`).join('');
- const rows=S.nv.map(n=>{
-  const t=tinh(n.id);
+ const rows=(bg.nv||[]).map(n=>{
+  const t=tinhBang(bg,n.id);
   const cells=S.ngay.map(x=>{
    if(x.nghi)return `<td class="wknd" title="Nghỉ cuối tuần"></td>`;
-   const {v,auto}=maO(n.id,x.d,x);
+   const {v,auto}=maOBang(bg,n.id,x.d,x);
    const cls=v?'c-'+v:'';
    const title=auto?`Đơn xin nghỉ phép đã duyệt${auto.ma?' (Mã '+auto.ma+')':''}${auto.lyDo?': '+auto.lyDo:''}`:'';
    return `<td class="${cls}${auto?' auto-p':''}" title="${E(title)}">${sua?`<button type="button" class="cell-btn" data-nv="${E(n.id)}" data-d="${x.d}">${E(v)}</button>`:E(v)}</td>`;
   }).join('');
   return `<tr><th class="ten-col" scope="row">${E(n.ten)}<br><small class="nho">${E(n.chuc)}</small></th>${cells}<td class="sum-col">${t.cong}</td><td class="sum-col">${t.phep}</td><td class="sum-col">${t.le}</td><td class="sum-col">${t.kp}</td><td class="sum-col">${t.luong}</td></tr>`;
  }).join('');
+ const stHtml=chot?`<p class="bao">Đã xác nhận bởi <b>${E(bg.chotBoi)}</b> (${E(bg.chotLuc)}).</p>`:'<p class="nho" style="margin-bottom:8px">Đang chấm công tự động theo ngày (T2–T6).</p>';
+ return `${stHtml}<div class="scroll"><table><thead><tr><th class="ten-col">Nhân viên</th>${hdDays}<th class="sum-col">Công</th><th class="sum-col">Phép</th><th class="sum-col">Lễ</th><th class="sum-col">KP</th><th class="sum-col">Tổng</th></tr></thead><tbody>${rows||'<tr><td colspan="36">Chưa có nhân viên trong phòng này.</td></tr>'}</tbody></table></div>`;
+};
+const fmtThang=th=>{const [y,m]=String(th||'').split('-');return m&&y?`Tháng ${m}/${y}`:th};
+function ve(){
+ if(!S)return;
+ $('sub').textContent=S.toi.xemTatCa?`Phòng Nhân sự tổng hợp • Tự động chấm X (T2–T6), tự trừ P khi có đơn nghỉ phép duyệt`:`${S.tenP} • Hệ thống tự chấm công X theo ngày (T2–T6), tự trừ phép P khi có đơn duyệt`;
+ $('thang').value=S.thang;
+ $('phong').hidden=true;
+ $('thangCards').hidden=false;
+ $('thangCards').innerHTML=[['Tháng này',S.thangNay],['Tháng trước',S.thangTruoc]].map(([nhan,th])=>`<button type="button" class="thang-card" data-th="${E(th)}" aria-pressed="${S.thang===th}"><b>${nhan}</b><small>${fmtThang(th)}</small></button>`).join('');
+ const sua=S.toi.coQuyenSua,chot=S.tt==='chot';
+ $('barTool').hidden=!sua;
+ $('buts').innerHTML=sua?'<span class="nho" style="margin-right:4px">Điều chỉnh ngoại lệ:</span>'+MA.map(([k,t])=>`<button type="button" data-but="${k}" aria-pressed="${but===k}">${t}</button>`).join(''):'';
+ const nutCard=(laToi)=>{
+  if(!laToi)return '';
+  let a='';
+  if(sua&&dirty)a+=`<button type="button" class="phu" id="luu">Lưu điều chỉnh *</button>`;
+  if(S.toi.coQuyenChot){
+   if(chot)a+=`<button type="button" class="phu" id="moLai">Mở khóa sửa</button>`;
+   else if(S.duocXacNhan)a+=`<button type="button" class="chinh" id="chot">Xác nhận</button>`;
+  }
+  return a;
+ };
  $('than').hidden=false;
- $('than').innerHTML=`${nsBar}${stHtml}<div class="scroll"><table><thead><tr><th class="ten-col">Nhân viên</th>${hdDays}<th class="sum-col">Công</th><th class="sum-col">Phép</th><th class="sum-col">Lễ</th><th class="sum-col">KP</th><th class="sum-col">Tổng</th></tr></thead><tbody>${rows||'<tr><td colspan="36">Chưa có nhân viên trong phòng này.</td></tr>'}</tbody></table></div>`;
+ if(S.cacBangDocLap?.length){
+  $('than').innerHTML=S.cacBangDocLap.map(bg=>{
+   const laPhongToi=bg.p===S.p;
+   return `<div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line)"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><h2 style="font-size:17px">${E(bg.tenP)} — ${fmtThang(S.thang)}</h2><div style="display:flex;gap:8px;align-items:center">${nutCard(laPhongToi)}<button type="button" class="phu" data-excel-p="${E(bg.p)}">Chép ra Excel</button></div></div>${veBangHtml(bg,laPhongToi&&sua)}</div>`;
+  }).join('');
+ }else{
+  $('than').innerHTML=`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><h2 style="font-size:17px">${E(S.tenP)} — ${fmtThang(S.thang)}</h2><div style="display:flex;gap:8px;align-items:center">${nutCard(true)}</div></div>${veBangHtml(S,sua)}`;
+ }
 }
 async function tai(th,ph){$('tai').disabled=true;try{S=await goi('layChamCong',th||$('thang').value,ph||$('phong').value);dirty=false;$('loi').hidden=true;ve()}catch(e){$('loi').hidden=false;$('loi').textContent='Chưa tải được: '+e.message}$('tai').disabled=false}
 $('tai').onclick=()=>tai();
@@ -113,6 +137,8 @@ $('excel').onclick=()=>{
  bao('Đã chép bảng chấm công. Mở Excel và bấm Ctrl + V.');
 };
 document.addEventListener('click',async e=>{
+ const thc=e.target.closest('[data-th]');if(thc){tai(thc.dataset.th);return}
+ const ex=e.target.closest('[data-excel-p]');if(ex){const bg=S.cacBangDocLap?.find(x=>x.p===ex.dataset.excelP)||S;const h=['Nhân viên','Chức vụ',...S.ngay.map(x=>`${x.d}/${S.thang.slice(5)}`),'Công','Phép','Lễ','KP','Tổng'];const r=(bg.nv||[]).map(n=>{const t=tinhBang(bg,n.id);return [n.ten,n.chuc,...S.ngay.map(x=>x.nghi?'':maOBang(bg,n.id,x.d,x).v),t.cong,t.phep,t.le,t.kp,t.luong]});const v=document.createElement('textarea');v.value=[h,...r].map(x=>x.join('\t')).join('\n');v.style.cssText='position:fixed;top:0;opacity:0';document.body.append(v);v.select();document.execCommand('copy');v.remove();bao(`Đã chép bảng chấm công ${bg.tenP}. Mở Excel và bấm Ctrl + V.`);return}
  const pk=e.target.closest('[data-pick-p]');if(pk){tai($('thang').value,pk.dataset.pickP);return}
  const b=e.target.closest('[data-but]');if(b){but=b.dataset.but;ve();return}
  const c=e.target.closest('.cell-btn');

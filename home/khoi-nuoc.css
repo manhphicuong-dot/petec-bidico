@@ -1,9 +1,9 @@
 /* Màn hình các phòng: giọt nước dáng khối, xếp lưới 4 cột x 3 hàng (hàng chia đôi được: khối .nho cao bằng nửa khối thường), nút thường nằm trong .phong-nuoc, mạch cắt ron chạy đúng vào khe giữa các khối */
-.phong-nuoc { --khe: clamp(14px, 2.9vh, 26px); --khe-ron: 44px; --cao: min(100vh - 168px, 820px); --o: calc((var(--cao) - var(--khe) - var(--khe-ron)) / 3); --nua: calc((var(--o) - var(--khe)) / 2); position: relative; min-height: 100vh; overflow: clip; display: flex; flex-direction: column; align-items: center; }
+.phong-nuoc { --khe: clamp(13px, 2.6vh, 23px); --khe-ron: 40px; --cao: min((100vh - 168px) * .9, 738px); --o: calc((var(--cao) - var(--khe) - var(--khe-ron)) / 3); --nua: calc((var(--o) - var(--khe)) / 2); position: relative; min-height: 100vh; overflow: clip; display: flex; flex-direction: column; align-items: center; }
 .phong-nuoc h1 { margin: 24px 0 0; padding: 0 170px; min-height: 62px; font: 800 clamp(21px, 3.1vh, 29px)/1.25 'Inter Dam', 'Inter', "Segoe UI", sans-serif; letter-spacing: -.012em; text-align: center; text-wrap: balance; color: var(--chu); text-shadow: var(--khac); }
-.luoi-nuoc { position: relative; width: min(100% - 72px, var(--cao) * 1.86); height: var(--cao); margin: 20px 0 32px; display: grid; }
+.luoi-nuoc { position: relative; width: min((100% - 72px) * .9, var(--cao) * 1.86); height: var(--cao); margin: 20px 0 32px; display: grid; }
 /* khe thường giữa hai khối cùng một phiến bê tông */
-.khoi { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; min-width: 0; padding: clamp(22px, 4vh, 36px) clamp(26px, 4.6vh, 42px) clamp(20px, 3.9vh, 36px); border: 0; background: none; text-align: left; color: #17191d; font: 800 clamp(16px, 2.35vh, 21px)/1.25 'Inter Dam', 'Inter', "Segoe UI", sans-serif; letter-spacing: -.012em; cursor: default; user-select: none; }
+.khoi { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; min-width: 0; padding: clamp(20px, 3.6vh, 32px) clamp(23px, 4.1vh, 38px) clamp(18px, 3.5vh, 32px); border: 0; background: none; text-align: left; color: #17191d; font: 800 clamp(14.5px, 2.1vh, 19px)/1.25 'Inter Dam', 'Inter', "Segoe UI", sans-serif; letter-spacing: -.012em; cursor: default; user-select: none; }
 .khoi.trai { margin-right: calc(var(--khe) / 2); }
 .khoi.phai { margin-left: calc(var(--khe) / 2); }
 .khoi > * { position: relative; }
@@ -15,13 +15,13 @@
 :root[data-theme=dark] .khoi::before { content: ""; position: absolute; inset: 4px; border-radius: inherit; background: rgba(255, 255, 255, .34); }   /* nền tối: lót sáng nhẹ để màu nước không bị xỉn */
 .khoi > .vet { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #fff; pointer-events: none; z-index: 3; }
 .vet path:nth-child(1) { opacity: .2; } .vet path:nth-child(2) { opacity: .38; } .vet path:nth-child(3) { opacity: .72; }
-.khoi .hinh { position: relative; z-index: 1; flex: none; width: clamp(36px, 6.4vh, 58px); aspect-ratio: 1; margin: 0 0 0 -3px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 3px rgba(20, 40, 80, .4)); }
+.khoi .hinh { position: relative; z-index: 1; flex: none; width: clamp(32px, 5.8vh, 52px); aspect-ratio: 1; margin: 0 0 0 -3px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 3px rgba(20, 40, 80, .4)); }
 .khoi b { position: relative; z-index: 1; white-space: pre-line; text-wrap: balance; font-weight: 800; text-shadow: 0 1px 1px rgba(255, 255, 255, .35); }
-.khoi.to { padding: clamp(26px, 5vh, 46px); font-size: clamp(26px, 4.7vh, 42px); line-height: 1.12; letter-spacing: -.022em; }
-.khoi.to .hinh { width: min(68%, 26vh); margin: 0 0 0 -4%; stroke-width: 1; }
-.khoi.nho { flex-direction: row; justify-content: flex-start; align-items: center; gap: clamp(10px, 1.8vh, 16px); padding: 0 clamp(14px, 2.4vh, 24px); }
-.khoi.nho .hinh { width: clamp(28px, 4.9vh, 44px); margin: 0; }
-.khoi.rong { font-size: clamp(19px, 3vh, 26px); }
+.khoi.to { padding: clamp(23px, 4.5vh, 41px); font-size: clamp(23.5px, 4.2vh, 38px); line-height: 1.12; letter-spacing: -.022em; }
+.khoi.to .hinh { width: min(68%, 23.5vh); margin: 0 0 0 -4%; stroke-width: 1; }
+.khoi.nho { flex-direction: row; justify-content: flex-start; align-items: center; gap: clamp(9px, 1.6vh, 14px); padding: 0 clamp(13px, 2.2vh, 22px); }
+.khoi.nho .hinh { width: clamp(25px, 4.4vh, 40px); margin: 0; }
+.khoi.rong { font-size: clamp(17px, 2.7vh, 23.5px); }
 .khoi:focus-visible { outline: 3px solid #f2a900; outline-offset: 6px; border-radius: 60px; }
 /* mạch cắt ron: một dọc, một ngang, nằm giữa khe lớn */
 .luoi-nuoc .mach { position: absolute; z-index: -1; pointer-events: none; }
