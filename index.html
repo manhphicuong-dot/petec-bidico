@@ -8,8 +8,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="PETEC BIDICO">
     <meta name="theme-color" content="#7c1c47">
-    <script src="./web-config.js?v=1798535965099"></script>
-    <script type="module" src="./web-bridge.js?v=1798535965099"></script>
+    <script src="./web-config.js?v=1798538750407"></script>
+    <script type="module" src="./web-bridge.js?v=1798538750407"></script>
     <script src="./muon-tra.js"></script>
     <script src="./home/hinh.js"></script>
     <script src="./home/nhap-anh.js"></script>
@@ -27,9 +27,9 @@
     <script src="./home/voi.js"></script>
     <script src="./home/lan-giot.js"></script>
     <script src="./home/anh-sang.js"></script>
-    <script src="./home/khoi-nuoc.js?v=1798535965099"></script>
+    <script src="./home/khoi-nuoc.js?v=1798538750407"></script>
     <script src="./home/phong.js"></script>
-    <link rel="stylesheet" href="./home/khoi-nuoc.css?v=1798535965099">
+    <link rel="stylesheet" href="./home/khoi-nuoc.css?v=1798538750407">
     <script>
         (function () {
             if (!window.vggDesktopBridge || !window.vggDesktopBridge.callRpc) return;
@@ -66,7 +66,7 @@
     <base target="_top">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PETEC BIDICO 3.7.71</title>
+    <title>PETEC BIDICO 3.7.74</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Vue 3 CDN (Cloudflare cdnjs tốc độ cao, ổn định tại VN) -->
@@ -449,6 +449,17 @@
         }
         .water-home header {
             justify-content: space-between;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 30;
+            width: 100%;
+        }
+        .water-home .brand {
+            min-width: 0;
+            flex-shrink: 1;
+        }
+        .water-home .actions {
+            flex-shrink: 0;
         }
         .water-home .logo {   /* chỗ đậu của bình xăng có logo */
             width: 76px;
@@ -1107,8 +1118,32 @@
             .water-home {
                 padding: 10px 10px calc(86px + env(safe-area-inset-bottom, 0px)) !important;
             }
+            .water-home header {
+                gap: 8px;
+                padding-bottom: 6px;
+            }
+            .water-home .logo {
+                width: 52px;
+                height: 36px;
+            }
+            .water-home .actions {
+                gap: 8px;
+                max-width: calc(100% - 60px);
+            }
+            .water-home .pill {
+                height: 36px;
+                padding: 0 12px;
+                font-size: 13px;
+                max-width: 165px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .water-user-popover {
+                top: 44px;
+                width: min(310px, calc(100vw - 24px));
+            }
             .water-home main {
-                flex: 1;
+                flex: 1 0 auto;
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -1554,43 +1589,14 @@
             </div>
         </template>
 
-        <!-- ==================== CHECK GIÁ VÉ (MÁY BAY, TÀU XE, KHÁCH SẠN) ==================== -->
-        <div v-else-if="activePortal === 'check-gia-ve'" class="water-home trong min-h-screen flex flex-col items-center justify-center p-6">
-            <div class="ron" aria-hidden="true" v-html="homeRonHtml"></div>
+        <!-- ==================== CHECK GIÁ VÉ (3 BÓNG NƯỚC VUÔNG) ==================== -->
+        <div v-else-if="activePortal === 'check-gia-ve'" class="water-home trong h-screen overflow-hidden">
+            <div v-if="!phong" class="ron" aria-hidden="true" v-html="homeRonHtml"></div>
             <div class="vung-cum goc"><button type="button" class="vung tron" data-hinh="trang-chu" data-a="#8c8b88" data-b="#b3b1ad" data-c="#eceae6" title="Về trang chủ" aria-label="Về trang chủ" @click="veTrangChu"><span class="orb"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 3 10.6v9.9a.9.9 0 0 0 .9.9h5.6v-6.2h5v6.2h5.6a.9.9 0 0 0 .9-.9v-9.9L12 3.2Z"/></svg></span></button><button type="button" class="vung tron" data-hinh="trang-chu" data-a="#8c8b88" data-b="#b3b1ad" data-c="#eceae6" title="Quay lại" aria-label="Quay lại" @click="quayLai"><span class="orb"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 7.4V4.4L3.2 9l6.2 4.6v-3h4.8a2.6 2.6 0 0 1 0 5.2h-3.7a1.6 1.6 0 0 0 0 3.2h3.7a5.8 5.8 0 0 0 0-11.6H9.4Z"/></svg></span></button></div>
-            <div class="relative z-10 w-full max-w-4xl space-y-6">
-                <h1 class="text-center text-2xl sm:text-3xl font-extrabold tracking-tight" style="color:var(--chu);text-shadow:var(--khac)">Check giá vé &amp; Đặt chỗ công tác</h1>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                    <button type="button" @click="activePortal = 've-may-bay'"
-                        class="group text-left p-6 rounded-3xl bg-white/90 hover:bg-white border border-amber-200/80 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer space-y-4">
-                        <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">
-                            <i class="fa-solid fa-plane-departure"></i>
-                        </div>
-                        <div>
-                            <div class="text-lg font-extrabold text-slate-800">Tra vé máy bay</div>
-                            <p class="text-xs text-slate-500 mt-1">So sánh giá vé nội địa, quốc tế các hãng hàng không</p>
-                        </div>
-                    </button>
-                    <button type="button" @click="activePortal = 'tra-tau-xe'"
-                        class="group text-left p-6 rounded-3xl bg-white/90 hover:bg-white border border-emerald-200/80 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer space-y-4">
-                        <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">
-                            <i class="fa-solid fa-train"></i>
-                        </div>
-                        <div>
-                            <div class="text-lg font-extrabold text-slate-800">Tra vé tàu - xe</div>
-                            <p class="text-xs text-slate-500 mt-1">Tra cứu tuyến đường sắt, xe khách liên tỉnh</p>
-                        </div>
-                    </button>
-                    <button type="button" @click="activePortal = 'tra-khach-san'"
-                        class="group text-left p-6 rounded-3xl bg-white/90 hover:bg-white border border-pink-200/80 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer space-y-4">
-                        <div class="w-14 h-14 rounded-2xl bg-pink-100 text-pink-700 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">
-                            <i class="fa-solid fa-bed"></i>
-                        </div>
-                        <div>
-                            <div class="text-lg font-extrabold text-slate-800">Tra khách sạn</div>
-                            <p class="text-xs text-slate-500 mt-1">Tìm phòng nghỉ, khách sạn khu vực công tác</p>
-                        </div>
-                    </button>
+            <div v-if="checkGiaVeUi" class="phong-nuoc">
+                <h1>{{ checkGiaVeUi.ten }}</h1>
+                <div class="luoi-nuoc" :class="checkGiaVeUi.kieu" :key="checkGiaVeUi.khoa" :style="{ gridTemplate: checkGiaVeUi.luoi }">
+                    <button v-for="n in checkGiaVeUi.nut" :key="n.o" type="button" class="khoi" :class="n.lop" :data-o="n.o" :data-mau="n.mau" :style="{ gridArea: n.o }" @click="moNutPhong(n)"><svg class="hinh" viewBox="0 0 24 24" aria-hidden="true" v-html="n.hinh"></svg><b>{{ n.ten }}</b></button>
                 </div>
             </div>
         </div>
@@ -1613,15 +1619,22 @@
             </section>
         </template>
 
-        <!-- ==================== BỐN PHÒNG VÀ TRANG TRỐNG DỰ ÁN ==================== -->
+        <!-- ==================== BỐN PHÒNG VÀ DỰ ÁN ==================== -->
         <div v-else-if="activePortal.startsWith('trong-')" class="water-home trong h-screen overflow-hidden" :class="activePortal">
-            <div class="ron" aria-hidden="true" v-html="homeRonHtml"></div>
+            <div v-if="!phong && !duAnUi" class="ron" aria-hidden="true" v-html="homeRonHtml"></div>
             <div class="vung-cum goc"><button type="button" class="vung tron" data-hinh="trang-chu" data-a="#8c8b88" data-b="#b3b1ad" data-c="#eceae6" title="Về trang chủ" aria-label="Về trang chủ" @click="veTrangChu"><span class="orb"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 3 10.6v9.9a.9.9 0 0 0 .9.9h5.6v-6.2h5v6.2h5.6a.9.9 0 0 0 .9-.9v-9.9L12 3.2Z"/></svg></span></button><button type="button" class="vung tron" data-hinh="trang-chu" data-a="#8c8b88" data-b="#b3b1ad" data-c="#eceae6" title="Quay lại" aria-label="Quay lại" @click="quayLai"><span class="orb"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 7.4V4.4L3.2 9l6.2 4.6v-3h4.8a2.6 2.6 0 0 1 0 5.2h-3.7a1.6 1.6 0 0 0 0 3.2h3.7a5.8 5.8 0 0 0 0-11.6H9.4Z"/></svg></span></button></div>
-            <div v-if="phong" class="phong-nuoc">   <!-- nút, chữ và cách xếp nằm trong home/phong.js -->
+            <div v-if="duAnUi" class="phong-nuoc">
+                <h1>{{ duAnUi.ten }}</h1>
+                <div class="luoi-nuoc" :class="duAnUi.kieu" :key="duAnUi.khoa" :style="{ gridTemplate: duAnUi.luoi }">
+                    <i class="mach doc"></i><i class="mach ngang"></i>
+                    <button v-for="n in duAnUi.nut" :key="n.o" type="button" class="khoi" :class="n.lop" :data-o="n.o" :data-mau="n.mau" :style="{ gridArea: n.o }" @click="moNutPhong(n)"><svg class="hinh" viewBox="0 0 24 24" aria-hidden="true" v-html="n.hinh"></svg><b>{{ n.ten }}</b></button>
+                </div>
+            </div>
+            <div v-else-if="phong" class="phong-nuoc">   <!-- nút, chữ và cách xếp nằm trong home/phong.js -->
                 <h1>{{ phong.ten }}</h1>
                 <div class="luoi-nuoc" :class="phong.kieu" :key="phong.khoa" :style="{ gridTemplate: phong.luoi }">
                     <i class="mach doc"></i><i class="mach ngang"></i><i class="mach ngang tren"></i>
-                    <button v-for="n in phong.nut" :key="n.o" type="button" class="khoi" :class="n.lop" :data-o="n.o" :data-mau="n.mau" :aria-disabled="(n.mo && !n.kin && (n.o !== 'lct' || thongBaoMoiNhatPhong)) ? null : 'true'" :aria-label="n.ten ? null : n.kin ? 'Chức năng nội bộ' : (n.o === 'lct' ? 'Thông báo' : 'Nút trống')" :style="{ gridArea: n.o }" @click="moNutPhong(n)"><svg class="hinh" viewBox="0 0 24 24" aria-hidden="true" v-html="n.hinh"></svg><template v-if="n.o === 'lct' && thongBaoMoiNhatPhong"><div class="tb-preview"><span v-if="thongBaoMoiNhatPhong.phamVi !== 'ALL'" class="tb-badge">{{ FLOW_DEPTS.find(d => d.key === thongBaoMoiNhatPhong.phamVi)?.short || 'Phòng' }}</span><div v-if="thongBaoMoiNhatPhong.tieuDe" class="tb-title">{{ thongBaoMoiNhatPhong.tieuDe }}</div><div class="tb-body">{{ thongBaoMoiNhatPhong.noiDung }}</div><div class="tb-meta">Phòng TC - HC - TH · {{ fmtThongBaoTime(thongBaoMoiNhatPhong.taoLuc) }}</div></div></template><template v-else-if="n.o === 'lich' && !n.kin && n.mo === 'sn'"><div class="sn-preview"><div class="sn-head">Sinh nhật tháng {{ new Date().getMonth() + 1 }}</div><div v-if="sinhNhatTrongThang.length" class="sn-list"><span v-for="sn in sinhNhatTrongThang.slice(0, 6)" :key="sn.name">{{ sn.ngay }} — {{ sn.name }}</span><span v-if="sinhNhatTrongThang.length > 6">+{{ sinhNhatTrongThang.length - 6 }} người</span></div><div v-else class="sn-empty">Chưa có nhân sự sinh nhật tháng này</div></div></template><b v-else>{{ n.ten }}</b><svg v-if="!n.chung" class="rieng-phong" viewBox="0 0 24 24" role="img" aria-label="Nội bộ phòng"><path d="M6.500 10.500h11A1.500 1.500 0 0119 12v7a1.500 1.500 0 01-1.500 1.500h-11A1.500 1.500 0 015 19v-7a1.500 1.500 0 011.500-1.500zM8 10.500V8a4 4 0 018 0v2.500"/></svg></button>
+                    <button v-for="n in phong.nut" :key="n.o" type="button" class="khoi" :class="n.lop" :data-o="n.o" :data-mau="n.mau" :aria-disabled="(n.mo && !n.kin && n.o !== 'lct') ? null : 'true'" :aria-label="n.ten ? null : n.kin ? 'Chức năng nội bộ' : (n.o === 'lct' ? 'Thông báo' : 'Nút trống')" :style="{ gridArea: n.o }" @click="moNutPhong(n)"><span v-if="n.hinhDs && n.hinhDs.length" class="hinh-hang" aria-hidden="true"><svg v-for="(hd, hi) in n.hinhDs" :key="hi" class="hinh" viewBox="0 0 24 24" v-html="hd"></svg></span><svg v-else class="hinh" viewBox="0 0 24 24" aria-hidden="true" v-html="n.hinh"></svg><template v-if="n.o === 'lct' && thongBaoMoiNhatPhong"><div class="tb-preview"><div v-if="thongBaoMoiNhatPhong.tieuDe" class="tb-title">{{ thongBaoMoiNhatPhong.tieuDe }}</div><div class="tb-body">{{ thongBaoMoiNhatPhong.noiDung }}</div><div class="tb-meta">{{ fmtThongBaoTime(thongBaoMoiNhatPhong.taoLuc) }}</div></div></template><template v-else-if="n.o === 'lich' && !n.kin && n.mo === 'sn'"><div class="sn-preview"><div class="sn-head">Sinh nhật tháng {{ new Date().getMonth() + 1 }}</div><div v-if="sinhNhatTrongThang.length" class="sn-list"><span v-for="sn in sinhNhatTrongThang.slice(0, 6)" :key="sn.name">{{ sn.ngay }} — {{ sn.name }}</span><span v-if="sinhNhatTrongThang.length > 6">+{{ sinhNhatTrongThang.length - 6 }} người</span></div><div v-else class="sn-empty">Chưa có nhân sự sinh nhật tháng này</div></div></template><b v-else>{{ n.ten }}</b><svg v-if="!n.chung" class="rieng-phong" viewBox="0 0 24 24" role="img" aria-label="Nội bộ phòng"><path d="M6.500 10.500h11A1.500 1.500 0 0119 12v7a1.500 1.500 0 01-1.500 1.500h-11A1.500 1.500 0 015 19v-7a1.500 1.500 0 011.500-1.500zM8 10.500V8a4 4 0 018 0v2.500"/></svg></button>
                 </div>
             </div>
         </div>
@@ -5801,6 +5814,7 @@
                                         <select v-model="step.cap" @change="onFlowCapChange(step)"
                                             class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 min-w-[210px]">
                                             <option value="tp_gui">Trưởng phòng của người gửi</option>
+                                            <option value="tp_hcns">Trưởng phòng Nhân sự (Đặc cách)</option>
                                             <option value="bod">Ban Tổng Giám Đốc (Cấp 0–2)</option>
                                             <option value="tp">Trưởng phòng (Cấp 3)</option>
                                             <option value="pp">Phó phòng (Cấp 4)</option>
@@ -5809,11 +5823,11 @@
                                         <select v-if="step.cap !== 'tp_gui'" v-model="step.userId"
                                             class="flex-1 min-w-[220px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-800">
                                             <option value="">-- Bất kỳ ai thuộc cấp này --</option>
-                                            <option v-for="emp in employeesByCap(step.cap)" :key="emp.email || emp.name" :value="emp.email || emp.name">
+                                            <option v-for="emp in employeesByCap(step.cap)" :key="empFlowKey(emp)" :value="empFlowKey(emp)">
                                                 {{ emp.name }} — {{ emp.role || 'Nhân sự' }}{{ emp.department ? ', ' + emp.department : '' }}
                                             </option>
                                         </select>
-                                        <span v-else class="flex-1 text-xs text-slate-500 italic">Tự động gửi tới Trưởng/Phó phòng của người tạo đơn</span>
+                                        <span v-else class="flex-1 text-xs text-slate-500 italic">Tự động gửi tới Trưởng phòng của người tạo đơn</span>
                                         <div class="flex items-center gap-1 shrink-0">
                                             <button type="button" :disabled="sIdx === 0" @click="moveFlowStep(activeFlowKey, activeFlowDept, sIdx, -1)" class="px-2 py-1 rounded border border-slate-300 bg-white text-xs disabled:opacity-40 cursor-pointer">↑</button>
                                             <button type="button" :disabled="sIdx === ((approvalFlows[activeFlowKey] && approvalFlows[activeFlowKey][activeFlowDept]) || []).length - 1" @click="moveFlowStep(activeFlowKey, activeFlowDept, sIdx, 1)" class="px-2 py-1 rounded border border-slate-300 bg-white text-xs disabled:opacity-40 cursor-pointer">↓</button>
@@ -5824,6 +5838,29 @@
                                         class="px-3.5 py-2 rounded-lg border border-dashed border-sky-400 text-sky-700 hover:bg-sky-50 text-xs font-bold cursor-pointer">
                                         + Thêm luồng duyệt
                                     </button>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                                            <i class="fa-solid fa-diagram-project text-indigo-600"></i> PHÂN QUYỀN SETUP DỰ ÁN (PHÒNG NHÂN SỰ)
+                                        </h3>
+                                        <p class="text-xs text-slate-500 mt-0.5">Chỉ nhân sự Phòng Nhân sự được chọn ở đây mới có quyền vào Setup Dự án để cấp quyền Người duyệt dự án.</p>
+                                    </div>
+                                    <button type="button" @click="saveApprovalFlowsUI"
+                                        class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">
+                                        Lưu phân quyền Dự án
+                                    </button>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                                    <label v-for="emp in employeesByCap('custom').filter(e => laPhongHCNS(e))" :key="'ps-' + empFlowKey(emp)"
+                                        class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50/70 hover:bg-indigo-50/50 text-xs cursor-pointer">
+                                        <input type="checkbox" :value="empFlowKey(emp)" v-model="projectSetupManagers" class="rounded border-slate-300 text-indigo-600">
+                                        <span class="font-semibold text-slate-800 truncate">{{ emp.name }}</span>
+                                        <span class="text-[11px] text-slate-400 truncate">{{ emp.role }}</span>
+                                    </label>
                                 </div>
                             </div>
 
@@ -7054,6 +7091,194 @@
         </main>
         </div>
 
+        <!-- Modal Quản Lý & Setup Dự Án -->
+        <div v-if="duAnModal.isOpen"
+            class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[154] flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col border border-slate-200 overflow-hidden">
+                <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-diagram-project text-indigo-600"></i> Quản lý Dự án
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Tạo dự án, đăng ký tự tham gia, cấp quyền người duyệt và setup nhân sự tham gia.</p>
+                    </div>
+                    <button type="button" @click="duAnModal.isOpen = false" class="w-8 h-8 rounded-lg hover:bg-slate-200/70 text-slate-500 cursor-pointer flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="px-5 pt-3 border-b border-slate-100 flex flex-wrap gap-2 bg-white">
+                    <button v-for="[tKey, tLabel] in [['tao','Tạo dự án'],['thamgia','Nhận tự tham gia'],['duyet','Người duyệt & Dự án'],['setup','Setup dự án']]" :key="tKey" type="button"
+                        @click="duAnModal.tab = tKey"
+                        :class="duAnModal.tab === tKey ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'"
+                        class="px-3.5 py-1.5 mb-2.5 rounded-lg border text-xs font-bold cursor-pointer">{{ tLabel }}</button>
+                </div>
+
+                <div class="p-5 overflow-y-auto flex-1 space-y-4">
+                    <div v-if="duAnModal.loading" class="text-center py-10 text-xs text-slate-500">Đang tải dữ liệu dự án...</div>
+
+                    <!-- TAB 1: TẠO DỰ ÁN -->
+                    <div v-else-if="duAnModal.tab === 'tao'" class="space-y-3.5 max-w-2xl">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Tên dự án *</label>
+                                <input v-model="duAnForm.ten" type="text" placeholder="Ví dụ: Dự án Kho xăng dầu mở rộng..."
+                                    class="w-full h-9 px-3 rounded-lg border border-slate-300 text-xs text-slate-800">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Mã dự án (tự sinh nếu trống)</label>
+                                <input v-model="duAnForm.ma" type="text" placeholder="DA-2026-001"
+                                    class="w-full h-9 px-3 rounded-lg border border-slate-300 text-xs font-mono uppercase text-slate-800">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Mô tả / Nội dung dự án</label>
+                            <textarea v-model="duAnForm.moTa" rows="3" placeholder="Mục tiêu, phạm vi công việc..."
+                                class="w-full p-2.5 rounded-lg border border-slate-300 text-xs text-slate-800"></textarea>
+                        </div>
+                        <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                            <input type="checkbox" v-model="duAnForm.choTuThamGia" class="rounded border-slate-300 text-indigo-600">
+                            Cho phép nhân viên đăng ký Nhận tự tham gia dự án này
+                        </label>
+                        <div v-if="duAnState.duocCapDuyet" class="p-3 rounded-xl border border-indigo-200 bg-indigo-50/50 space-y-2">
+                            <div class="text-xs font-bold text-indigo-800">Cấp quyền Người duyệt dự án (quyền Setup HCNS)</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-40 overflow-y-auto">
+                                <label v-for="n in duAnState.nguoi" :key="'da-c-d-' + (n.ma || n.id)" class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                                    <input type="checkbox" :value="n.ma || n.id" v-model="duAnForm.nguoiDuyet" class="rounded border-slate-300 text-indigo-600">
+                                    <span class="truncate">{{ n.ten }} — {{ n.chuc }}</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div v-else class="text-[11px] text-slate-500 italic">Sau khi tạo, nhân sự được phân quyền Setup của Phòng Nhân sự sẽ cấp Người duyệt cho dự án này.</div>
+                        <div>
+                            <button type="button" :disabled="duAnModal.saving" @click="taoDuAnUI"
+                                class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer disabled:opacity-50">
+                                {{ duAnModal.saving ? 'Đang tạo...' : 'Tạo dự án' }}
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: NHẬN TỰ THAM GIA -->
+                    <div v-else-if="duAnModal.tab === 'thamgia'" class="space-y-3">
+                        <div v-if="!duAnState.ds.filter(d => d.choTuThamGia !== false).length" class="text-center py-8 text-xs text-slate-400">
+                            Hiện chưa có dự án nào mở nhận tự tham gia.
+                        </div>
+                        <div v-for="da in duAnState.ds.filter(d => d.choTuThamGia !== false)" :key="'tg-' + da.id"
+                            class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-3">
+                            <div class="space-y-1 flex-1 min-w-[240px]">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-mono font-bold">{{ da.ma }}</span>
+                                    <span class="text-sm font-bold text-slate-800">{{ da.ten }}</span>
+                                </div>
+                                <div v-if="da.moTa" class="text-xs text-slate-600">{{ da.moTa }}</div>
+                                <div class="text-[11px] text-slate-500">Người duyệt: {{ tenNguoiList(da.nguoiDuyet) || 'Chưa cấp' }} · Thành viên: {{ (da.thanhVien || []).length }}</div>
+                            </div>
+                            <div>
+                                <span v-if="da.laThanhVien" class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Đã tham gia</span>
+                                <span v-else-if="da.daXinThamGia" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">Chờ người duyệt</span>
+                                <button v-else type="button" @click="tuThamGiaDuAnUI(da.id)"
+                                    class="px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">
+                                    Nhận tự tham gia
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: NGƯỜI DUYỆT & DỰ ÁN -->
+                    <div v-else-if="duAnModal.tab === 'duyet'" class="space-y-3">
+                        <div v-if="!duAnState.ds.length" class="text-center py-8 text-xs text-slate-400">Chưa có dự án nào.</div>
+                        <div v-for="da in duAnState.ds" :key="'dv-' + da.id" class="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-mono font-bold">{{ da.ma }}</span>
+                                    <span class="text-sm font-bold text-slate-800">{{ da.ten }}</span>
+                                </div>
+                                <span class="text-[11px] text-slate-400">Tạo bởi: {{ da.taoTen }}</span>
+                            </div>
+                            <div v-if="da.moTa" class="text-xs text-slate-600">{{ da.moTa }}</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                                    <span class="font-bold text-slate-700">Người duyệt:</span> {{ tenNguoiList(da.nguoiDuyet) || 'Chưa có (chờ Setup HCNS cấp)' }}
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                                    <span class="font-bold text-slate-700">Nhân sự tham gia ({{ (da.thanhVien || []).length }}):</span> {{ tenNguoiList(da.thanhVien) || 'Chưa có' }}
+                                </div>
+                            </div>
+                            <div v-if="da.laNguoiDuyet && da.yeuCauThamGia && da.yeuCauThamGia.length" class="p-3 rounded-lg bg-amber-50 border border-amber-200 space-y-2">
+                                <div class="text-xs font-bold text-amber-900">Yêu cầu tự tham gia chờ bạn duyệt ({{ da.yeuCauThamGia.length }}):</div>
+                                <div v-for="yc in da.yeuCauThamGia" :key="yc.key || yc.id" class="flex items-center justify-between gap-2 text-xs bg-white p-2 rounded border border-amber-100">
+                                    <span><b>{{ yc.ten }}</b> {{ yc.tenP ? '· ' + yc.tenP : '' }}</span>
+                                    <div class="flex gap-1.5">
+                                        <button type="button" @click="duyetThamGiaUI(da.id, yc.key || yc.id, true)" class="px-2.5 py-1 rounded bg-emerald-600 text-white font-bold cursor-pointer">Duyệt</button>
+                                        <button type="button" @click="duyetThamGiaUI(da.id, yc.key || yc.id, false)" class="px-2.5 py-1 rounded bg-rose-100 text-rose-700 font-bold cursor-pointer">Từ chối</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: SETUP DỰ ÁN (PHÂN QUYỀN 2 TẦNG) -->
+                    <div v-else-if="duAnModal.tab === 'setup'" class="space-y-4">
+                        <div v-if="!duAnState.ds.length" class="text-center py-8 text-xs text-slate-400">Chưa có dự án nào để setup.</div>
+                        <template v-else>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Chọn dự án cần Setup</label>
+                                <select v-model="duAnSetupId" @change="chonDuAnSetup" class="w-full h-9 px-3 rounded-lg border border-slate-300 text-xs font-semibold text-slate-800">
+                                    <option v-for="da in duAnState.ds" :key="'st-' + da.id" :value="da.id">{{ da.ma }} — {{ da.ten }}</option>
+                                </select>
+                            </div>
+
+                            <div v-if="duAnDangSetup" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                <!-- TẦNG 1: CẤP QUYỀN NGƯỜI DUYỆT (CHỈ SETUP HCNS) -->
+                                <div class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/40 space-y-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <h4 class="text-xs font-bold text-indigo-900 uppercase">1. Cấp quyền Người duyệt</h4>
+                                        <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-bold">Chỉ Setup Phòng Nhân sự</span>
+                                    </div>
+                                    <div v-if="!duAnState.duocCapDuyet" class="p-3 rounded-lg bg-white border border-slate-200 text-xs text-slate-500 italic">
+                                        Bạn không nằm trong danh sách Setup của Phòng Nhân sự (cài đặt tại <b>Cài đặt → Luồng Phê Duyệt → Phân quyền Setup Dự án</b>), nên không có quyền cấp Người duyệt.
+                                    </div>
+                                    <template v-else>
+                                        <div class="max-h-56 overflow-y-auto space-y-1.5 bg-white p-2.5 rounded-lg border border-indigo-100">
+                                            <label v-for="n in duAnState.nguoi" :key="'nd-' + (n.ma || n.id)" class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                                                <input type="checkbox" :value="n.ma || n.id" v-model="duAnSetupDuyet" class="rounded border-slate-300 text-indigo-600">
+                                                <span class="truncate">{{ n.ten }} — {{ n.chuc }}{{ n.tenP ? ', ' + n.tenP : '' }}</span>
+                                            </label>
+                                        </div>
+                                        <button type="button" @click="luuNguoiDuyetDuAnUI" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">
+                                            Lưu Người duyệt dự án
+                                        </button>
+                                    </template>
+                                </div>
+
+                                <!-- TẦNG 2: SETUP NHÂN SỰ THAM GIA (CHỈ NGƯỜI DUYỆT DỰ ÁN) -->
+                                <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <h4 class="text-xs font-bold text-emerald-900 uppercase">2. Setup Nhân sự tham gia</h4>
+                                        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Chỉ Người duyệt dự án</span>
+                                    </div>
+                                    <div v-if="!duAnDangSetup.laNguoiDuyet" class="p-3 rounded-lg bg-white border border-slate-200 text-xs text-slate-500 italic">
+                                        Chỉ <b>Người được duyệt dự án này</b> mới được quyền setup và chọn nhân sự tham gia dự án.
+                                    </div>
+                                    <template v-else>
+                                        <div class="max-h-56 overflow-y-auto space-y-1.5 bg-white p-2.5 rounded-lg border border-emerald-100">
+                                            <label v-for="n in duAnState.nguoi" :key="'tv-' + (n.ma || n.id)" class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                                                <input type="checkbox" :value="n.ma || n.id" v-model="duAnSetupThanhVien" class="rounded border-slate-300 text-emerald-600">
+                                                <span class="truncate">{{ n.ten }} — {{ n.chuc }}{{ n.tenP ? ', ' + n.tenP : '' }}</span>
+                                            </label>
+                                        </div>
+                                        <button type="button" @click="luuNhanSuDuAnUI" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
+                                            Lưu Nhân sự tham gia
+                                        </button>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Modal Sinh Nhật Nhân Viên Trong Tháng (Nội bộ HCNS) -->
         <div v-if="sinhNhatModal"
             class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[154] flex items-center justify-center p-4">
@@ -7145,7 +7370,7 @@
                                         :class="tb.phamVi === 'ALL' ? 'bg-sky-100 text-sky-800' : 'bg-amber-100 text-amber-800'">
                                         {{ tb.phamVi === 'ALL' ? 'Thông báo chung (Tất cả phòng)' : tb.tenPhamVi }}
                                     </span>
-                                    <span class="text-[11px] text-slate-400">Phòng TC - HC - TH · {{ fmtThongBaoTime(tb.taoLuc) }}</span>
+                                    <span class="text-[11px] text-slate-400">{{ fmtThongBaoTime(tb.taoLuc) }}</span>
                                 </div>
                                 <button v-if="thongBaoCoQuyen" type="button" @click="xoaThongBaoUI(tb.id)"
                                     class="px-2 py-1 rounded border border-rose-200 text-rose-600 hover:bg-rose-50 text-[11px] font-semibold cursor-pointer">Xóa</button>
@@ -14172,6 +14397,7 @@
                                             }
                                         }
                                     }
+                                    projectSetupManagers.value = Array.isArray(res.projectSetupManagers) ? [...res.projectSetupManagers] : [];
                                     if (!formDoc.value.luuY) {
                                         const firstEmpName = (res.employeesFull && res.employeesFull.length > 0)
                                             ? res.employeesFull[0].name
@@ -14225,7 +14451,8 @@
                                 usedStaffCodes: usedStaffCodes.value,
                                 companyName: (companyName.value || '').trim(),
                                 companyInfo: { ...(companyInfoForm.value || {}) },
-                                approvalFlows: JSON.parse(JSON.stringify(approvalFlows.value || {}))
+                                approvalFlows: JSON.parse(JSON.stringify(approvalFlows.value || {})),
+                                projectSetupManagers: [...(projectSetupManagers.value || [])]
                             };
                             await callAppScript('saveSettingsData', payload);
                             await fetchSettingsData();
@@ -14251,6 +14478,7 @@
                     });
                     const activeFlowKey = ref('nghiPhep');
                     const activeFlowDept = ref('HCNS');
+                    const projectSetupManagers = ref([]);
                     const approvalFlows = ref({
                         nghiPhep: mkDeptFlows(),
                         thanhToan: mkDeptFlows(),
@@ -14258,27 +14486,48 @@
                     });
                     const flowStepSummary = (fk, dk) => {
                         const arr = (approvalFlows.value[fk] && approvalFlows.value[fk][dk]) || [];
-                        const capTen = { tp_gui: 'TP gửi', bod: 'BGĐ', tp: 'Trưởng phòng', pp: 'Phó phòng', custom: 'Chỉ định' };
+                        const capTen = { tp_gui: 'TP gửi', tp_hcns: 'TP Nhân sự', bod: 'BGĐ', tp: 'Trưởng phòng', pp: 'Phó phòng', custom: 'Chỉ định' };
                         return arr.map((s, i) => {
                             if (s.userId) {
-                                const emp = (settingsRows.value.employees || []).find(e => (e.email || e.name) === s.userId);
+                                const pool = employeesByCap(s.cap);
+                                const emp = pool.find(e => empFlowKey(e) === s.userId)
+                                    || pool.find(e => e.email === s.userId || e.name === s.userId)
+                                    || (settingsRows.value.employees || []).find(e => empFlowKey(e) === s.userId || e.name === s.userId || e.email === s.userId);
                                 return `C${i + 1}: ${emp ? emp.name : s.userId}`;
                             }
                             return `C${i + 1}: ${capTen[s.cap] || s.cap}`;
                         }).join(' → ');
+                    };
+                    const empFlowKey = (e) => {
+                        if (!e) return '';
+                        return String(e.staffCode || e.name || e.email || '').trim();
+                    };
+                    const laPhongHCNS = (e) => {
+                        const s = `${e?.deptCode || ''} ${e?.department || ''}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+                        return /hanh chinh|nhan su|tong hop|tchc|hcns/.test(s);
                     };
                     const employeesByCap = (cap) => {
                         const list = settingsRows.value.employees || [];
                         return list.filter(e => {
                             if (!e || !e.name) return false;
                             const lv = Number(e.level);
+                            if (cap === 'tp_hcns') return lv === 3 && laPhongHCNS(e);
                             if (cap === 'bod') return !isNaN(lv) && lv >= 0 && lv <= 2;
                             if (cap === 'tp') return lv === 3;
                             if (cap === 'pp') return lv === 4;
                             return true;
                         });
                     };
-                    const onFlowCapChange = (step) => { if (step) step.userId = ''; };
+                    const onFlowCapChange = (step) => {
+                        if (!step) return;
+                        if (step.cap === 'tp_hcns') {
+                            const ds = employeesByCap('tp_hcns');
+                            const tp = ds[0] || (settingsRows.value.employees || []).find(e => e && laPhongHCNS(e) && Number(e.level) <= 4);
+                            step.userId = tp ? empFlowKey(tp) : '';
+                        } else {
+                            step.userId = '';
+                        }
+                    };
                     const addFlowStep = (key, dept) => {
                         if (!approvalFlows.value[key]) approvalFlows.value[key] = mkDeptFlows();
                         if (!approvalFlows.value[key][dept]) approvalFlows.value[key][dept] = [];
@@ -16482,6 +16731,8 @@
                     });
                     const moDuocNut = (n) => n.chung || moDuocNoiBo.value || (n.mo === 'cd' && canDo('canSettings'));   // Cài đặt có quyền riêng, ai được cấp thì ở phòng nào cũng mở được
                     const phong = computed(() => !activePortal.value.startsWith('trong-') ? null : window.xemPhong(activePortal.value, moDuocNut));
+                    const duAnUi = computed(() => activePortal.value === 'trong-du-an' && typeof window.xemDuAn === 'function' ? window.xemDuAn() : null);
+                    const checkGiaVeUi = computed(() => activePortal.value === 'check-gia-ve' && typeof window.xemCheckGiaVe === 'function' ? window.xemCheckGiaVe() : null);
                     const thongBaoModal = ref({ isOpen: false, loading: false, saving: false, phamVi: 'ALL', tieuDe: '', noiDung: '' });
                     const thongBaoTatCaMoiNhat = ref({});
                     const thongBaoDsPhong = ref([]);
@@ -16581,16 +16832,89 @@
                         return kq.sort((a, b) => a.day - b.day || a.name.localeCompare(b.name, 'vi'));
                     });
 
+                    const duAnModal = ref({ isOpen: false, tab: 'tao', loading: false, saving: false });
+                    const duAnState = ref({ duocCapDuyet: false, nguoi: [], ds: [] });
+                    const duAnForm = ref({ ten: '', ma: '', moTa: '', choTuThamGia: true, nguoiDuyet: [] });
+                    const duAnSetupId = ref('');
+                    const duAnSetupDuyet = ref([]);
+                    const duAnSetupThanhVien = ref([]);
+                    const duAnDangSetup = computed(() => (duAnState.value.ds || []).find(d => d.id === duAnSetupId.value) || null);
+                    const tenNguoiList = (keys) => {
+                        const list = duAnState.value.nguoi || [];
+                        return (Array.isArray(keys) ? keys : []).map(k => {
+                            const f = list.find(n => (n.ma && n.ma === k) || n.id === k || n.ten === k);
+                            return f ? f.ten : k;
+                        }).join(', ');
+                    };
+                    const chonDuAnSetup = () => {
+                        const d = duAnDangSetup.value;
+                        duAnSetupDuyet.value = d && Array.isArray(d.nguoiDuyet) ? [...d.nguoiDuyet] : [];
+                        duAnSetupThanhVien.value = d && Array.isArray(d.thanhVien) ? [...d.thanhVien] : [];
+                    };
+                    const taiDuAnUI = async () => {
+                        const res = await window.vggDesktopBridge.callRpc('layDuAn', []);
+                        if (res) {
+                            duAnState.value = res;
+                            if (!duAnSetupId.value && res.ds && res.ds.length) duAnSetupId.value = res.ds[0].id;
+                            chonDuAnSetup();
+                        }
+                    };
+                    const moDuAnModal = async (tab) => {
+                        duAnModal.value = { isOpen: true, tab: tab || 'tao', loading: true, saving: false };
+                        try { await taiDuAnUI(); } catch (_e) {}
+                        duAnModal.value.loading = false;
+                    };
+                    const taoDuAnUI = async () => {
+                        if (!String(duAnForm.value.ten || '').trim()) { showAlert('Hãy nhập tên dự án.', 'Thiếu Thông Tin', 'warning'); return; }
+                        duAnModal.value.saving = true;
+                        try {
+                            const res = await window.vggDesktopBridge.callRpc('duAnLam', [{ viec: 'tao', ...duAnForm.value }]);
+                            if (res) duAnState.value = res;
+                            duAnForm.value = { ten: '', ma: '', moTa: '', choTuThamGia: true, nguoiDuyet: [] };
+                            if (res && res.ds && res.ds.length) { duAnSetupId.value = res.ds[0].id; chonDuAnSetup(); }
+                            duAnModal.value.tab = 'duyet';
+                            showToast('Đã tạo dự án!');
+                        } catch (e) { showAlert(String(e?.message || e), 'Lỗi', 'error'); }
+                        duAnModal.value.saving = false;
+                    };
+                    const tuThamGiaDuAnUI = async (id) => {
+                        try {
+                            const res = await window.vggDesktopBridge.callRpc('duAnLam', [{ viec: 'tuThamGia', id }]);
+                            if (res) duAnState.value = res;
+                            showToast('Đã gửi đăng ký tham gia!');
+                        } catch (e) { showAlert(String(e?.message || e), 'Lỗi', 'error'); }
+                    };
+                    const duyetThamGiaUI = async (id, key, chapNhan) => {
+                        try {
+                            const res = await window.vggDesktopBridge.callRpc('duAnLam', [{ viec: 'duyetThamGia', id, key, chapNhan }]);
+                            if (res) { duAnState.value = res; chonDuAnSetup(); }
+                        } catch (e) { showAlert(String(e?.message || e), 'Lỗi', 'error'); }
+                    };
+                    const luuNguoiDuyetDuAnUI = async () => {
+                        try {
+                            const res = await window.vggDesktopBridge.callRpc('duAnLam', [{ viec: 'capNguoiDuyet', id: duAnSetupId.value, nguoiDuyet: duAnSetupDuyet.value }]);
+                            if (res) { duAnState.value = res; chonDuAnSetup(); }
+                            showToast('Đã lưu Người duyệt dự án!');
+                        } catch (e) { showAlert(String(e?.message || e), 'Lỗi', 'error'); }
+                    };
+                    const luuNhanSuDuAnUI = async () => {
+                        try {
+                            const res = await window.vggDesktopBridge.callRpc('duAnLam', [{ viec: 'setupNhanSu', id: duAnSetupId.value, thanhVien: duAnSetupThanhVien.value }]);
+                            if (res) { duAnState.value = res; chonDuAnSetup(); }
+                            showToast('Đã lưu Nhân sự tham gia!');
+                        } catch (e) { showAlert(String(e?.message || e), 'Lỗi', 'error'); }
+                    };
+
                     const chamCongPhong = ref('');
                     const moNutPhong = (n) => {
                         if (n.kin) { showAlert('Chức năng này chỉ dành cho người trong phòng.', 'Nội bộ ' + phong.value.ten, 'info'); return; }
-                        if (n.mo === 'tb') moThongBaoModal(); else if (n.mo === 'sn') sinhNhatModal.value = true; else if (n.mo === 'htb') { if (thongBaoMoiNhatPhong.value) moThongBaoModal(); } else if (n.mo === 'check-ve') activePortal.value = 'check-gia-ve'; else if (n.mo === 've') activePortal.value = 've-may-bay'; else if (n.mo === 'ks') activePortal.value = 'tra-khach-san'; else if (n.mo === 'tau') activePortal.value = 'tra-tau-xe'; else if (n.mo === 'vpp') activePortal.value = 'van-phong-pham'; else if (n.mo === 'phep') activePortal.value = 'nghi-phep'; else if (n.mo === 'cong') { chamCongPhong.value = activePortal.value; activePortal.value = 'cham-cong'; } else if (n.mo === 'cd') moCaiDat();
+                        if (n.mo === 'da-tao') moDuAnModal('tao'); else if (n.mo === 'da-thamgia') moDuAnModal('thamgia'); else if (n.mo === 'da-duyet') moDuAnModal('duyet'); else if (n.mo === 'da-setup') moDuAnModal('setup'); else if (n.mo === 'tb') moThongBaoModal(); else if (n.mo === 'sn') sinhNhatModal.value = true; else if (n.mo === 'check-ve') activePortal.value = 'check-gia-ve'; else if (n.mo === 've') activePortal.value = 've-may-bay'; else if (n.mo === 'ks') activePortal.value = 'tra-khach-san'; else if (n.mo === 'tau') activePortal.value = 'tra-tau-xe'; else if (n.mo === 'vpp') activePortal.value = 'van-phong-pham'; else if (n.mo === 'phep') activePortal.value = 'nghi-phep'; else if (n.mo === 'cong') { chamCongPhong.value = activePortal.value; activePortal.value = 'cham-cong'; } else if (n.mo === 'cd') moCaiDat();
                     };
                     let _dungKhoi = null;   // ánh sáng theo chuột của các khối nước trong phòng
-                    watch(() => phong.value && phong.value.khoa, (v) => {
+                    watch(() => (phong.value && phong.value.khoa) || (duAnUi.value && duAnUi.value.khoa) || (checkGiaVeUi.value && checkGiaVeUi.value.khoa), (v) => {
                         if (_dungKhoi) { _dungKhoi(); _dungKhoi = null; }
                         if (v) {
-                            taiThongBao();
+                            if (phong.value) taiThongBao();
                             nextTick(() => { const l = document.querySelector('.luoi-nuoc'); if (l && typeof window.initKhoiNuoc === 'function') _dungKhoi = window.initKhoiNuoc(l); });
                         }
                     });
@@ -20101,7 +20425,7 @@
                         setupCropView, startCornerDrag, onCropPointerMove, onCropPointerUp, reAutoDetectCorners, resetFullCorners, rotateCropSource, retakeCurrentCrop,
                         saveCropAndContinue, saveCropAndReview, continueScanning, goToReviewStep, editReviewPage, deleteReviewPage, movePage, rotateReviewPage, generateAndApplyPdf,
                         homeRealAdmin, homeTestRoleEmail, homeTestUsers, changeTestRole,
-                        activePortal, khungMo, hienKhung, luotKhung, mucKhung, baoKhung, khungVe, khungDiLai, khungVpp, luotVpp, khungNghiPhep, luotNghiPhep, khungChamCong, luotChamCong, chamCongPhong, sinhNhatModal, sinhNhatTrongThang, thongBaoModal, thongBaoDsPhong, thongBaoCoQuyen, thongBaoMoiNhatPhong, taiThongBao, moThongBaoModal, guiThongBaoUI, xoaThongBaoUI, fmtThongBaoTime, khungPheDuyet, mucDuyet, moPheDuyet, soChoDuyet, goHomePortal, quayLai, veTrangChu, moCaiDat, phong, moNutPhong, khoaNha, khungGiaoViec, gocLuat, nutDongGoc, dongGocLuat, taiGocLuat, hoiGoogle, choGoogle, nutDongGoogle, danhDauGoogle, luiGoogle, taiLaiGoogle, googleRaNgoai, dongGoogle, homeTheme, toggleHomeTheme, reduceEffects, toggleReduceEffects, showHomeUserMenu, homeSearchQuery, handleHomeSearchEnter, openFromHomeDrop, openPhongFromHome, homeRonHtml, khungLuat, openDeptDocsFromHome, filterDocDept, approvalSubTab, qrDisplayModal, hienMa, openProposalQrModal, qrVerifyCodeInput, qrVerifyResult, qrCameraActive, qrVideoRef, startQrCamera, stopQrCamera, handleQrImageFile, verifyQrCodeUI, formatMoneyVND, activeTab, nhapSubTab, danhsachSubTab, thumucSubTab, loading, loadingMessage, loadingAI, isAIExtracted, externalJsonInput, copyExternalAIPrompt, importExternalAIJson,
+                        activePortal, khungMo, hienKhung, luotKhung, mucKhung, baoKhung, khungVe, khungDiLai, khungVpp, luotVpp, khungNghiPhep, luotNghiPhep, khungChamCong, luotChamCong, chamCongPhong, duAnUi, duAnModal, duAnState, duAnForm, duAnSetupId, duAnSetupDuyet, duAnSetupThanhVien, duAnDangSetup, tenNguoiList, chonDuAnSetup, taoDuAnUI, tuThamGiaDuAnUI, duyetThamGiaUI, luuNguoiDuyetDuAnUI, luuNhanSuDuAnUI, sinhNhatModal, sinhNhatTrongThang, thongBaoModal, thongBaoDsPhong, thongBaoCoQuyen, thongBaoMoiNhatPhong, taiThongBao, moThongBaoModal, guiThongBaoUI, xoaThongBaoUI, fmtThongBaoTime, khungPheDuyet, mucDuyet, moPheDuyet, soChoDuyet, goHomePortal, quayLai, veTrangChu, moCaiDat, phong, checkGiaVeUi, moNutPhong, khoaNha, khungGiaoViec, gocLuat, nutDongGoc, dongGocLuat, taiGocLuat, hoiGoogle, choGoogle, nutDongGoogle, danhDauGoogle, luiGoogle, taiLaiGoogle, googleRaNgoai, dongGoogle, homeTheme, toggleHomeTheme, reduceEffects, toggleReduceEffects, showHomeUserMenu, homeSearchQuery, handleHomeSearchEnter, openFromHomeDrop, openPhongFromHome, homeRonHtml, khungLuat, openDeptDocsFromHome, filterDocDept, approvalSubTab, qrDisplayModal, hienMa, openProposalQrModal, qrVerifyCodeInput, qrVerifyResult, qrCameraActive, qrVideoRef, startQrCamera, stopQrCamera, handleQrImageFile, verifyQrCodeUI, formatMoneyVND, activeTab, nhapSubTab, danhsachSubTab, thumucSubTab, loading, loadingMessage, loadingAI, isAIExtracted, externalJsonInput, copyExternalAIPrompt, importExternalAIJson,
                         currentDateFormatted, userGreeting, recentDocuments, handleSignOut,
                         documents, handoverLogs, folders, folderHierarchy, settingsData, settingsRows, skuPreview, savedDocSku,
                         formDoc, attachMode, isDocumentSaved, moveModal, fileInput,
@@ -20112,7 +20436,7 @@
                         toggleFolder, expandAllFolders, collapseAllFolders, getAllDescendantFolderCodes, renameFolderUI, deleteFolderUI, deleteDocumentUI, getDocumentsForFolder, getDocumentsForFolderRecursive, openDocumentFile, copyToClipboard, openExternalAi, showMindMapColorPicker, mindMapColorPresets, applyMindMapNodeColor, applyMindMapCustomColor, mindMapViewMode, backToMindMapsList, openedMindMapTabs, activeMindMapTabId, activeMindMapTabObj, mindMapCanvasRef, savedMindMaps, loadingSavedMindMaps, savingMindMap, mindMapSearchQuery, mindMapCreateModal, filteredSavedMindMaps, countMindMapNodes, formatMindMapTime, fetchSavedMindMaps, createBlankMindMap, openCreateAiMindMapModal, submitCreateAiMindMap, openSavedMindMap, saveActiveMindMap, renameSavedMindMap, deleteSavedMindMap, deleteActiveSavedMindMap, selectMindMapTab, closeMindMapTab, openMindMapFromAiText, openMindMapFromFullConversation, setMindMapLayout, mindMapZoomIn, mindMapZoomOut, mindMapFit, mindMapUndo, mindMapRedo, mindMapAddChild, mindMapDeleteNode, exportMindMapJson, exportMindMapPng, mainNavRef, onNavMouseDown, onNavMouseMove, onNavMouseUp, onNavWheel, openedFileTabs, activeFileTabId, splitFileTabId, activeFileTabObj, splitFileTabObj, openInAppFileTab, closeFileTab, downloadFileTab, escapeHtmlText, formatAiMessageHtml, handleAiRichTextClick,
                         openMoveDocumentModal, openMoveFolderModal, confirmMove, uploadToFolder,
                         saveSettingsData, fetchSettingsData,
-                        settingsActiveSubTab, settingSubTab, ganCapNhat, ganVpp, companyName, companyNameInput, companyInfoForm, companyMismatchWarning, saveCompanyName, FLOW_DEPTS, activeFlowKey, activeFlowDept, approvalFlows, flowStepSummary, employeesByCap, onFlowCapChange, addFlowStep, removeFlowStep, moveFlowStep, saveApprovalFlowsUI, saveCompanyInfo, copyCompanyInfo, openCloudLocalSetup, newEmployee, newOfflineLoc,
+                        settingsActiveSubTab, settingSubTab, ganCapNhat, ganVpp, companyName, companyNameInput, companyInfoForm, companyMismatchWarning, saveCompanyName, FLOW_DEPTS, activeFlowKey, activeFlowDept, projectSetupManagers, approvalFlows, flowStepSummary, empFlowKey, laPhongHCNS, employeesByCap, onFlowCapChange, addFlowStep, removeFlowStep, moveFlowStep, saveApprovalFlowsUI, saveCompanyInfo, copyCompanyInfo, openCloudLocalSetup, newEmployee, newOfflineLoc,
                         departmentsList, positionsCatalog, usedStaffCodes, deptForm, positionForm, resetDeptForm, editDepartmentRow, saveDepartmentUI, deleteDepartmentRow, resetPositionForm, editPositionRow, savePositionUI, deletePositionRow, getPositionsForDept, getEmployeesInDept, getUserPermForEmployee, resetNewEmployeeForm, editEmployeeRow, onNewEmployeeDeptChange, onNewEmployeeRoleChange,
                         addNewEmployee, renameEmployee, addNewOfflineLoc, renameOfflineLoc, removeEmployee, removeOfflineLoc, addNewOfflineLocFromForm,
                         expandedEmployee, getDocsForEmployee, expandedOfflineLoc, getDocsForOfflineLoc, getOfflineLocStats,
@@ -20154,7 +20478,7 @@
         }
     </script>
     <script src="./mindmap_engine.js"></script>
-    <script src="./desktop_setup.js?v=1798535965099"></script>
+    <script src="./desktop_setup.js?v=1798538750407"></script>
     <script src="./cap-nhat.js"></script>
     <script src="./van-phong-pham/bao.js"></script>
 </body>

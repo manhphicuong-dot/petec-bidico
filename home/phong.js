@@ -25,7 +25,7 @@
     tb: '<path d="M4 10v4h3l8 4.500v-13L7 10zM7 14l1.300 5h2.200l-1-3.600M18 9.500a3.600 3.600 0 010 5"/>',
     td: '<circle cx="9.500" cy="8.300" r="3.300"/><path d="M3.500 19c0-3.500 2.600-5.800 6-5.800 1.700 0 3.200.6 4.300 1.600M18 13.500v6M15 16.500h6"/>',
   };
-  const nut = (o, ten, mau, hinh, chung, mo) => ({ o, ten, mau, hinh: H[hinh] || '', chung: !!chung, mo });
+  const nut = (o, ten, mau, hinh, chung, mo) => ({ o, ten, mau, hinh: H[hinh] || '', chung: !!chung, mo, ...(mo === 'check-ve' ? { hinhDs: [H.ve, H.tau, H.ks] } : {}) });
 
   // Kiểu xếp. Cột 1, 2 bên trái mạch bê tông, cột 3, 4 bên phải. Chữ đứng trước dấu hai chấm là cỡ khối: to, rong, vua, nho (cao bằng nửa), dung1 và dung2 (hai nửa chẻ dọc của cột 1, 3), dung3 và dung4 (của cột 2, 4); sau là cột bắt đầu
   const N = 'var(--nua)', K = 'var(--khe)', R = 'var(--khe-ron)', O = 'var(--o)', COT = ' / 1fr 1fr var(--khe-ron) 1fr 1fr',
@@ -34,8 +34,8 @@
     'trong-hanh-chinh': {
       ten: 'Phòng Tổ chức - Hành chính - Tổng hợp', nhan: /hanh chinh|tong hop|tchc/,
       nut: [
-        nut('lct', '', 'khong-mau', '', 1, 'htb'), nut('ks', '', 'khong-mau', '', 1), nut('tau', '', 'khong-mau', '', 1),
-        nut('ve', 'Check giá vé', 'hanh-chinh', 'check_ve', 1, 'check-ve'), nut('ctp', 'Công tác phí', 'xi-mang', 'ctp'), nut('lich', 'Sinh nhật trong tháng', 'cong-van', 'sn', 0, 'sn'),
+        nut('lct', '', 'xi-mang', '', 1, 'htb'), nut('ks', '', 'khong-mau', '', 1), nut('tau', '', 'khong-mau', '', 1),
+        nut('ve', 'Check giá vé', 'hanh-chinh', 've', 1, 'check-ve'), nut('ctp', 'Công tác phí', 'xi-mang', 'ctp'), nut('lich', 'Sinh nhật trong tháng', 'cong-van', 'sn', 0, 'sn'),
         nut('xe', 'Đăng ký xe', 'thanh-toan', 'xe', 1), nut('phep', 'Nghỉ phép', 'trinh-ky', 'phep', 1, 'phep'), nut('su', 'Hồ sơ nhân sự', 'giao-viec', 'su'), nut('cong', 'Chấm công', 'thanh-toan', 'cong', 1, 'cong'),
         nut('t1', '', 'khong-mau', ''), nut('t2', '', 'khong-mau', ''),   // t1 đến t5 là nút trống, đặt tên sau
         nut('vpp', 'Văn phòng phẩm', 'ke-toan', 'vpp', 1, 'vpp'), nut('sua', 'Báo sửa chữa', 'xang-dau', 'sua', 1), nut('cd', 'Cài đặt', 'cai-dat', 'cd', 0, 'cd'),
@@ -68,4 +68,27 @@
     const nut = p.nut.map((n) => { const [co, cot] = p.du.co[n.o].split(':'); return { ...n, ...(moDuoc(n) ? null : { ten: '', hinh: '', mau: 'khong-mau', kin: true }), lop: co + (cot ? (cot % 2 ? ' trai' : ' phai') : '') }; });
     return { ten: p.ten, luoi: p.du.luoi, kieu: p.du.kieu || '', nut, khoa: ma + nut.map((n) => (n.kin ? 1 : 0)).join('') };   // khoa đổi thì vẽ lại cả lưới
   };
+  window.xemCheckGiaVe = () => ({
+    ten: 'Check giá vé',
+    kieu: 'ba',
+    luoi: '"ve tau ks" var(--o) / 1fr 1fr 1fr',
+    khoa: 'check-gia-ve-3',
+    nut: [
+      { ...nut('ve', 'Tra vé máy bay', 'hanh-chinh', 've', 1, 've'), lop: 'vua' },
+      { ...nut('tau', 'Tra vé tàu - xe', 'ke-toan', 'tau', 1, 'tau'), lop: 'vua' },
+      { ...nut('ks', 'Tra khách sạn', 'giao-viec', 'ks', 1, 'ks'), lop: 'vua' },
+    ],
+  });
+  window.xemDuAn = () => ({
+    ten: 'Dự Án',
+    kieu: 'duan',
+    luoi: '"tao thamgia" var(--o) ". ." var(--khe-ron) "duyet setup" var(--o) / 1fr 1fr',
+    khoa: 'du-an-4',
+    nut: [
+      { ...nut('tao', 'Tạo dự án', 'hanh-chinh', 'td', 1, 'da-tao'), lop: 'vua' },
+      { ...nut('thamgia', 'Nhận tự tham gia', 'cong-van', 'su', 1, 'da-thamgia'), lop: 'vua' },
+      { ...nut('duyet', 'Người duyệt & Dự án', 'trinh-ky', 'bh', 1, 'da-duyet'), lop: 'vua' },
+      { ...nut('setup', 'Setup dự án', 'cai-dat', 'cd', 1, 'da-setup'), lop: 'vua' },
+    ],
+  });
 })();

@@ -2,6 +2,9 @@
 .phong-nuoc { --khe: clamp(13px, 2.6vh, 23px); --khe-ron: 40px; --cao: min((100vh - 168px) * .9, 738px); --o: calc((var(--cao) - var(--khe) - var(--khe-ron)) / 3); --nua: calc((var(--o) - var(--khe)) / 2); position: relative; min-height: 100vh; overflow: clip; display: flex; flex-direction: column; align-items: center; }
 .phong-nuoc h1 { margin: 24px 0 0; padding: 0 170px; min-height: 62px; font: 800 clamp(21px, 3.1vh, 29px)/1.25 'Inter Dam', 'Inter', "Segoe UI", sans-serif; letter-spacing: -.012em; text-align: center; text-wrap: balance; color: var(--chu); text-shadow: var(--khac); }
 .luoi-nuoc { position: relative; width: min((100% - 72px) * .9, var(--cao) * 1.86); height: var(--cao); margin: 20px 0 32px; display: grid; }
+.luoi-nuoc.ba { width: min((100% - 72px) * .9, 960px); height: var(--o); margin-top: clamp(32px, 8vh, 80px); gap: clamp(18px, 3vw, 32px); }
+.luoi-nuoc.duan { width: min((100% - 72px) * .9, 860px); height: calc(var(--o) * 2 + var(--khe-ron)); margin-top: clamp(24px, 5vh, 52px); column-gap: var(--khe-ron); }
+.luoi-nuoc.duan .mach.ngang { top: 50%; }
 /* khe thường giữa hai khối cùng một phiến bê tông */
 .khoi { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; min-width: 0; padding: clamp(20px, 3.6vh, 32px) clamp(23px, 4.1vh, 38px) clamp(18px, 3.5vh, 32px); border: 0; background: none; text-align: left; color: #17191d; font: 800 clamp(14.5px, 2.1vh, 19px)/1.25 'Inter Dam', 'Inter', "Segoe UI", sans-serif; letter-spacing: -.012em; cursor: default; user-select: none; }
 .khoi.trai { margin-right: calc(var(--khe) / 2); }
@@ -28,6 +31,8 @@
 .khoi[data-o="lct"] .tb-preview .tb-meta { margin-top: auto; font-size: clamp(11px, 1.4vh, 12.5px); font-weight: 700; color: var(--chu); text-shadow: var(--khac); opacity: .78; }
 .khoi.nho { flex-direction: row; justify-content: flex-start; align-items: center; gap: clamp(9px, 1.6vh, 14px); padding: 0 clamp(13px, 2.2vh, 22px); }
 .khoi.nho .hinh { width: clamp(25px, 4.4vh, 40px); margin: 0; }
+.khoi.nho .hinh-hang { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: clamp(5px, 0.9vh, 9px); flex: none; }
+.khoi.nho .hinh-hang .hinh { width: clamp(19px, 3.1vh, 27px); }
 .khoi.rong { font-size: clamp(17px, 2.7vh, 23.5px); }
 .khoi[data-o="lich"] { gap: 8px; }
 .khoi[data-o="lich"] .sn-preview { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; gap: 4px; text-align: left; }
