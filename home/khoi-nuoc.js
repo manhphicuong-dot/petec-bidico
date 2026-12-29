@@ -107,7 +107,7 @@ function initKhoiNuoc(luoi) {
     let best = 0, gan = 9; for (let j = 0; j < 96; j++) { const g = j / 96 * o.dai, p = tai(o, g), e = Math.abs(quay(Math.atan2((p[1] - o.h / 2) / o.h, (p[0] - o.w / 2) / o.w) - o.a)); if (e < gan) { gan = e; best = g; } }
     o.dich = best; if (o.giua == null) o.giua = best;
     vet(o);
-    const l = o.len * 24; o.bong.style.translate = `${(-c * l).toFixed(1)}px ${(-s * l).toFixed(1)}px`;
+    const l = o.len * 10; o.bong.style.translate = `${(-c * l).toFixed(1)}px ${(-s * l).toFixed(1)}px`;
   }
   function vet(o) {
     const cong = (day) => {
@@ -150,12 +150,12 @@ function initKhoiNuoc(luoi) {
   const nghi = () => { khoi.forEach((o) => { o.to = NHA; o.lenTo = 1; }); ngam = false; di(); };
   const nghieng = (e) => {
     if (lang.matches || e.gamma == null || e.beta == null) return;
-    const gx = Math.max(-22, Math.min(22, e.gamma)) / 22;
-    const gy = Math.max(-22, Math.min(22, (e.beta - 38))) / 22;
+    const gx = Math.max(-38, Math.min(38, e.gamma)) / 38;
+    const gy = Math.max(-38, Math.min(38, (e.beta - 40))) / 38;
     const mag = Math.min(1, Math.hypot(gx, gy));
-    if (mag < 0.04) return;
+    if (mag < 0.12) return;
     const g = Math.atan2(-gy, -gx);
-    khoi.forEach((o) => { o.to = g; o.lenTo = 0.9 + 0.75 * mag; });
+    khoi.forEach((o) => { o.to = g; o.lenTo = 0.75 + 0.45 * mag; });
     ngam = false;
     di();
   };
