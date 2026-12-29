@@ -32,7 +32,7 @@
     'trong-hanh-chinh': {
       ten: 'Phòng Tổ chức - Hành chính - Tổng hợp', nhan: /hanh chinh|tong hop|tchc/,
       nut: [
-        nut('lct', 'Lịch\ncông tác', 'cai-dat', 'lct'), nut('ks', 'Tra khách sạn', 'giao-viec', 'ks', 1, 'ks'), nut('tau', 'Tra vé tàu - xe', 'ke-toan', 'tau', 1, 'tau'),
+        nut('lct', '', 'khong-mau', ''), nut('ks', 'Tra khách sạn', 'giao-viec', 'ks', 1, 'ks'), nut('tau', 'Tra vé tàu - xe', 'ke-toan', 'tau', 1, 'tau'),
         nut('ve', 'Tra vé máy bay', 'hanh-chinh', 've', 1, 've'), nut('ctp', 'Công tác phí', 'xi-mang', 'ctp'), nut('lich', 'Lịch họp và phòng họp', 'cong-van', 'lich', 1),
         nut('xe', 'Đăng ký xe', 'thanh-toan', 'xe', 1), nut('phep', 'Nghỉ phép', 'trinh-ky', 'phep', 1, 'phep'), nut('su', 'Hồ sơ nhân sự', 'giao-viec', 'su'), nut('cong', 'Chấm công', 'thanh-toan', 'cong', 1, 'cong'),
         nut('t1', '', 'khong-mau', ''), nut('t2', '', 'khong-mau', ''),   // t1 đến t5 là nút trống, đặt tên sau
