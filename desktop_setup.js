@@ -158,6 +158,7 @@
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" id="vgg-migrate-fb-btn" class="vgg-btn" style="display:none;background:#dc2626;color:#fff;white-space:nowrap;">🔥 Đồng Bộ Lên Firebase</button>
+                <button type="button" id="vgg-sync-luat-fb-btn" class="vgg-btn" style="background:#b91c1c;color:#fff;white-space:nowrap;">📚 Chép Luật Drive → Firebase</button>
                 <button type="button" id="vgg-fb-to-local-btn" class="vgg-btn vgg-btn-dark" style="white-space:nowrap;">💾 Tải Firebase Về Máy</button>
               </div>
             </div>
@@ -422,6 +423,35 @@
         if (unsub) unsub();
         btn.disabled = false;
         btn.style.opacity = '1';
+      }
+    };
+
+    q('#vgg-sync-luat-fb-btn').onclick = async () => {
+      const btn = q('#vgg-sync-luat-fb-btn');
+      const wrap = q('#vgg-fb-sync-progress-wrap');
+      const bar = q('#vgg-fb-sync-bar');
+      const statusEl = q('#vgg-fb-sync-status');
+      const msg = q('#vgg-cloud-msg');
+      msg.textContent = '';
+      if (!lastStatus.hasFirebaseKey || !lastStatus.isAuthenticated) {
+        msg.style.color = '#dc2626';
+        msg.textContent = 'Cần đăng nhập Google trước khi chép file JSON Luật từ Drive sang Firebase.';
+        return;
+      }
+      btn.disabled = true; btn.style.opacity = '0.6';
+      wrap.style.display = 'block'; bar.style.width = '30%';
+      statusEl.textContent = 'Đang đọc các file JSON Luật từ Google Drive và chép sang Firebase...';
+      try {
+        const res = await window.api.luatDongBoFirebase();
+        bar.style.width = '100%';
+        statusEl.textContent = `Hoàn tất! Đã đồng bộ ${(res && res.count) || 0} văn bản Luật sang Firebase.`;
+        msg.style.color = '#16a34a';
+        msg.textContent = 'Đã chép kho Luật sang Firebase thành công!';
+      } catch (e) {
+        msg.style.color = '#dc2626';
+        msg.textContent = (e && e.message) || 'Lỗi chép kho Luật sang Firebase.';
+      } finally {
+        btn.disabled = false; btn.style.opacity = '1';
       }
     };
 
