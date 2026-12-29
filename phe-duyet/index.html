@@ -66,7 +66,7 @@ dialog::backdrop{background:rgba(20,20,24,.5)}dialog h2{margin:0;font-size:21px}
 #lui{display:none;margin-bottom:10px}
 @media(max-width:860px){#lui{display:block}.hai{grid-template-columns:minmax(0,1fr)}.hai.mo .ds,.hai:not(.mo) .ct{display:none}.qt{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){header{margin:54px 0 0}}
-@media(max-width:520px){main{padding:12px 16px}.doi{grid-template-columns:minmax(0,1fr)}.tab button{flex:1 1 40%;padding:0 8px}}
+@media(max-width:520px){main{padding:12px 16px calc(96px + env(safe-area-inset-bottom, 0px))}.doi{grid-template-columns:minmax(0,1fr)}.tab button{flex:1 1 40%;padding:0 8px}}
 </style></head><body>
 <main>
 <header class="khung"><div class="ten"><h1 id="tieu"></h1><p id="ai"></p></div><div class="tab" role="tablist" id="tab"></div>
