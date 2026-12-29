@@ -8,8 +8,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="PETEC BIDICO">
     <meta name="theme-color" content="#7c1c47">
-    <script src="./web-config.js?v=1798533730798"></script>
-    <script type="module" src="./web-bridge.js?v=1798533730798"></script>
+    <script src="./web-config.js?v=1798533938263"></script>
+    <script type="module" src="./web-bridge.js?v=1798533938263"></script>
     <script src="./muon-tra.js"></script>
     <script src="./home/hinh.js"></script>
     <script src="./home/nhap-anh.js"></script>
@@ -27,9 +27,9 @@
     <script src="./home/voi.js"></script>
     <script src="./home/lan-giot.js"></script>
     <script src="./home/anh-sang.js"></script>
-    <script src="./home/khoi-nuoc.js?v=1798533730798"></script>
+    <script src="./home/khoi-nuoc.js?v=1798533938263"></script>
     <script src="./home/phong.js"></script>
-    <link rel="stylesheet" href="./home/khoi-nuoc.css?v=1798533730798">
+    <link rel="stylesheet" href="./home/khoi-nuoc.css?v=1798533938263">
     <script>
         (function () {
             if (!window.vggDesktopBridge || !window.vggDesktopBridge.callRpc) return;
@@ -1127,10 +1127,11 @@
                 position: relative;
                 display: flex;
                 flex-direction: column;
-                justify-content: space-between;
-                align-items: flex-start;
-                text-align: left;
-                padding: 12px 11px 11px;
+                justify-content: center;
+                align-items: center;
+                gap: 7px;
+                text-align: center;
+                padding: 10px 8px;
                 border-radius: 26px;
                 background: none;
                 overflow: visible;
@@ -1153,21 +1154,28 @@
             .water-home .drop > .vet path:nth-child(1) { opacity: .2; }
             .water-home .drop > .vet path:nth-child(2) { opacity: .38; }
             .water-home .drop > .vet path:nth-child(3) { opacity: .72; }
-            .water-home .drop > strong { position: relative; z-index: 1; color: #17191d; text-shadow: 0 1px 1px rgba(255, 255, 255, .35); }
+            .water-home .drop > strong {
+                position: relative;
+                z-index: 1;
+                width: 100%;
+                text-align: center;
+                color: #17191d;
+                text-shadow: 0 1px 1px rgba(255, 255, 255, .35);
+            }
             .water-home .orb,
             .water-home .phong .orb {
                 position: relative;
                 z-index: 1;
-                width: 24px !important;
-                height: 24px !important;
-                margin: 0 !important;
+                width: 26px !important;
+                height: 26px !important;
+                margin: 0 auto !important;
                 border-radius: 0;
                 box-shadow: none;
                 background: none !important;
                 overflow: visible;
                 display: flex;
                 align-items: center;
-                justify-content: flex-start;
+                justify-content: center;
             }
             .water-home .orb .bong,
             .water-home .orb .huong,
@@ -1177,10 +1185,24 @@
                 display: none !important;
             }
             .water-home .orb .icon {
-                width: 22px !important;
-                height: 22px !important;
+                width: 24px !important;
+                height: 24px !important;
                 stroke: #fff;
                 filter: drop-shadow(0 1px 3px rgba(20, 40, 80, .4));
+            }
+            .water-home .drop strong,
+            .water-home .phan-he .drop strong,
+            .water-home .phong .drop strong,
+            .water-home .ben .drop strong,
+            .water-home .ben .drop + .drop strong,
+            .water-home .ben .drop[data-hinh=luat] strong {
+                left: 0 !important;
+                font-size: 12.5px !important;
+                line-height: 1.2 !important;
+                font-weight: 700 !important;
+                letter-spacing: 0 !important;
+                margin: 0 !important;
+                display: block;
             }
             .water-home .phan-he .drop:nth-child(1) { grid-column: 1; grid-row: 1; }
             .water-home .phan-he .drop:nth-child(2) { grid-column: 2; grid-row: 1; }
@@ -1193,19 +1215,6 @@
             .water-home .phong .drop:nth-child(3)   { grid-column: 1; grid-row: 5; }
             .water-home .phan-he .drop:nth-child(4) { grid-column: 2; grid-row: 5; }
             .water-home .phong .drop:nth-child(4)   { grid-column: 3; grid-row: 5; }
-            .water-home .ben .drop strong,
-            .water-home .ben .drop + .drop strong,
-            .water-home .ben .drop[data-hinh=luat] strong {
-                left: 0 !important;
-                font-size: 11px;
-                letter-spacing: 0;
-            }
-            .water-home .drop strong {
-                font-size: 11px;
-                line-height: 1.15;
-                margin-top: 2px;
-                display: block;
-            }
             .water-home .drop small,
             .water-home .brand b {
                 display: none;
@@ -1569,7 +1578,7 @@
                 <h1>{{ phong.ten }}</h1>
                 <div class="luoi-nuoc" :class="phong.kieu" :key="phong.khoa" :style="{ gridTemplate: phong.luoi }">
                     <i class="mach doc"></i><i class="mach ngang"></i><i class="mach ngang tren"></i>
-                    <button v-for="n in phong.nut" :key="n.o" type="button" class="khoi" :class="n.lop" :data-o="n.o" :data-mau="n.mau" :aria-disabled="n.mo && !n.kin ? null : 'true'" :aria-label="n.ten ? null : n.kin ? 'Chức năng nội bộ' : 'Nút trống'" :style="{ gridArea: n.o }" @click="moNutPhong(n)"><svg class="hinh" viewBox="0 0 24 24" aria-hidden="true" v-html="n.hinh"></svg><b>{{ n.ten }}</b><svg v-if="!n.chung" class="rieng-phong" viewBox="0 0 24 24" role="img" aria-label="Nội bộ phòng"><path d="M6.500 10.500h11A1.500 1.500 0 0119 12v7a1.500 1.500 0 01-1.500 1.500h-11A1.500 1.500 0 015 19v-7a1.500 1.500 0 011.500-1.500zM8 10.500V8a4 4 0 018 0v2.500"/></svg></button>
+                    <button v-for="n in phong.nut" :key="n.o" type="button" class="khoi" :class="n.lop" :data-o="n.o" :data-mau="n.mau" :aria-disabled="n.mo && !n.kin ? null : 'true'" :aria-label="n.ten ? null : n.kin ? 'Chức năng nội bộ' : 'Nút trống'" :style="{ gridArea: n.o }" @click="moNutPhong(n)"><svg class="hinh" viewBox="0 0 24 24" aria-hidden="true" v-html="n.hinh"></svg><template v-if="n.o === 'tb' && thongBaoMoiNhatPhong"><div class="tb-preview"><span class="tb-badge">{{ thongBaoMoiNhatPhong.phamVi === 'ALL' ? 'Thông báo chung' : ('Thông báo ' + (FLOW_DEPTS.find(d => d.key === thongBaoMoiNhatPhong.phamVi)?.short || 'Phòng')) }}</span><div class="tb-title">{{ thongBaoMoiNhatPhong.tieuDe || 'Thông báo từ HCNS' }}</div><div class="tb-body">{{ thongBaoMoiNhatPhong.noiDung }}</div><div class="tb-meta">{{ thongBaoMoiNhatPhong.taoTen }} · {{ fmtThongBaoTime(thongBaoMoiNhatPhong.taoLuc) }}</div></div></template><b v-else>{{ n.ten }}</b><svg v-if="!n.chung" class="rieng-phong" viewBox="0 0 24 24" role="img" aria-label="Nội bộ phòng"><path d="M6.500 10.500h11A1.500 1.500 0 0119 12v7a1.500 1.500 0 01-1.500 1.500h-11A1.500 1.500 0 015 19v-7a1.500 1.500 0 011.500-1.500zM8 10.500V8a4 4 0 018 0v2.500"/></svg></button>
                 </div>
             </div>
         </div>
@@ -5745,7 +5754,7 @@
                                 <div class="space-y-2.5 pt-1">
                                     <div v-for="(step, sIdx) in ((approvalFlows[activeFlowKey] && approvalFlows[activeFlowKey][activeFlowDept]) || [])" :key="sIdx"
                                         class="flex flex-wrap items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70">
-                                        <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold shrink-0">Luồng {{ sIdx + 1 }}</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold shrink-0">Cấp {{ sIdx + 1 }}</span>
                                         <select v-model="step.cap" @change="onFlowCapChange(step)"
                                             class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 min-w-[210px]">
                                             <option value="tp_gui">Trưởng phòng của người gửi</option>
@@ -6995,6 +7004,82 @@
             </transition>
             </div>
         </main>
+        </div>
+
+        <!-- Modal Thông Báo Chung & Thông Báo Phòng Ban -->
+        <div v-if="thongBaoModal.isOpen"
+            class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[154] flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[88vh] flex flex-col border border-slate-200 overflow-hidden">
+                <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-bullhorn text-sky-600"></i> Thông báo — {{ phong ? phong.ten : 'Toàn công ty' }}
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Hiển thị Thông báo chung (tất cả phòng) và Thông báo riêng của phòng này.</p>
+                    </div>
+                    <button type="button" @click="thongBaoModal.isOpen = false" class="w-8 h-8 rounded-lg hover:bg-slate-200/70 text-slate-500 cursor-pointer flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="p-5 overflow-y-auto space-y-4 flex-1">
+                    <!-- Form đăng thông báo (HCNS / Admin / BGĐ) -->
+                    <div v-if="thongBaoCoQuyen" class="p-4 rounded-xl border border-sky-200 bg-sky-50/50 space-y-3">
+                        <div class="text-xs font-bold text-sky-800 uppercase tracking-wide flex items-center gap-1.5">
+                            <i class="fa-solid fa-paper-plane"></i> Đăng thông báo mới (HCNS)
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Phạm vi áp dụng</label>
+                                <select v-model="thongBaoModal.phamVi" class="w-full h-9 px-3 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800">
+                                    <option value="ALL">Thông báo chung (Tất cả các phòng ban)</option>
+                                    <option v-for="dp in FLOW_DEPTS" :key="dp.key" :value="dp.key">Chỉ {{ dp.label }}</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Tiêu đề ngắn (tùy chọn)</label>
+                                <input v-model="thongBaoModal.tieuDe" type="text" placeholder="Ví dụ: Lịch nghỉ lễ / Nhắc nộp hồ sơ..."
+                                    class="w-full h-9 px-3 rounded-lg border border-slate-300 bg-white text-xs text-slate-800">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Nội dung thông báo *</label>
+                            <textarea v-model="thongBaoModal.noiDung" rows="3" placeholder="Nhập nội dung thông báo gửi đến phòng ban..."
+                                class="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-800"></textarea>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="button" :disabled="thongBaoModal.saving" @click="guiThongBaoUI"
+                                class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-1.5 disabled:opacity-50 cursor-pointer">
+                                <i class="fa-solid fa-paper-plane"></i> {{ thongBaoModal.saving ? 'Đang gửi...' : 'Gửi thông báo' }}
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Danh sách thông báo -->
+                    <div v-if="thongBaoModal.loading" class="text-center py-8 text-xs text-slate-500">Đang tải thông báo...</div>
+                    <div v-else-if="!thongBaoDsPhong.length" class="text-center py-10 text-xs text-slate-400">
+                        Chưa có thông báo nào cho phòng này.
+                    </div>
+                    <div v-else class="space-y-3">
+                        <div v-for="tb in thongBaoDsPhong" :key="tb.id"
+                            class="p-4 rounded-xl border border-slate-200 bg-white shadow-xs space-y-2">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold"
+                                        :class="tb.phamVi === 'ALL' ? 'bg-sky-100 text-sky-800' : 'bg-amber-100 text-amber-800'">
+                                        {{ tb.phamVi === 'ALL' ? 'Thông báo chung (Tất cả phòng)' : tb.tenPhamVi }}
+                                    </span>
+                                    <span class="text-[11px] text-slate-400">{{ fmtThongBaoTime(tb.taoLuc) }} · {{ tb.taoTen }}</span>
+                                </div>
+                                <button v-if="thongBaoCoQuyen" type="button" @click="xoaThongBaoUI(tb.id)"
+                                    class="px-2 py-1 rounded border border-rose-200 text-rose-600 hover:bg-rose-50 text-[11px] font-semibold cursor-pointer">Xóa</button>
+                            </div>
+                            <div v-if="tb.tieuDe" class="text-sm font-bold text-slate-800">{{ tb.tieuDe }}</div>
+                            <div class="text-xs text-slate-700 whitespace-pre-line leading-relaxed">{{ tb.noiDung }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- Modal Hiển Thị Mã QR Duyệt Online -->
@@ -14099,9 +14184,9 @@
                         return arr.map((s, i) => {
                             if (s.userId) {
                                 const emp = (settingsRows.value.employees || []).find(e => (e.email || e.name) === s.userId);
-                                return `L${i + 1}: ${emp ? emp.name : s.userId}`;
+                                return `C${i + 1}: ${emp ? emp.name : s.userId}`;
                             }
-                            return `L${i + 1}: ${capTen[s.cap] || s.cap}`;
+                            return `C${i + 1}: ${capTen[s.cap] || s.cap}`;
                         }).join(' → ');
                     };
                     const employeesByCap = (cap) => {
@@ -16312,15 +16397,91 @@
                     });
                     const moDuocNut = (n) => n.chung || moDuocNoiBo.value || (n.mo === 'cd' && canDo('canSettings'));   // Cài đặt có quyền riêng, ai được cấp thì ở phòng nào cũng mở được
                     const phong = computed(() => !activePortal.value.startsWith('trong-') ? null : window.xemPhong(activePortal.value, moDuocNut));
+                    const thongBaoModal = ref({ isOpen: false, loading: false, saving: false, phamVi: 'ALL', tieuDe: '', noiDung: '' });
+                    const thongBaoTatCaMoiNhat = ref({});
+                    const thongBaoDsPhong = ref([]);
+                    const thongBaoCoQuyen = ref(false);
+                    const portalToDeptKey = (p) => ({ 'trong-hanh-chinh': 'HCNS', 'trong-xi-mang': 'XM', 'trong-xang-dau': 'XD', 'trong-ke-toan': 'TCKT' }[p] || 'HCNS');
+                    const thongBaoMoiNhatPhong = computed(() => {
+                        if (!activePortal.value.startsWith('trong-')) return null;
+                        const k = portalToDeptKey(activePortal.value);
+                        return (thongBaoTatCaMoiNhat.value && thongBaoTatCaMoiNhat.value[k]) || null;
+                    });
+                    const fmtThongBaoTime = (iso) => {
+                        if (!iso) return '';
+                        const d = new Date(iso);
+                        if (isNaN(d.getTime())) return '';
+                        return d.toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+                    };
+                    const taiThongBao = async (portalOrKey) => {
+                        try {
+                            const k = portalOrKey || (activePortal.value.startsWith('trong-') ? portalToDeptKey(activePortal.value) : 'ALL');
+                            const res = await window.vggDesktopBridge.callRpc('layThongBao', [k]);
+                            if (res) {
+                                thongBaoCoQuyen.value = !!res.coQuyenDang;
+                                thongBaoDsPhong.value = Array.isArray(res.ds) ? res.ds : [];
+                                if (res.tatCaMoiNhat) thongBaoTatCaMoiNhat.value = res.tatCaMoiNhat;
+                            }
+                        } catch (_e) {}
+                    };
+                    const moThongBaoModal = async () => {
+                        const k = activePortal.value.startsWith('trong-') ? portalToDeptKey(activePortal.value) : 'ALL';
+                        thongBaoModal.value = { isOpen: true, loading: true, saving: false, phamVi: 'ALL', tieuDe: '', noiDung: '' };
+                        await taiThongBao(k);
+                        thongBaoModal.value.loading = false;
+                    };
+                    const guiThongBaoUI = async () => {
+                        if (!String(thongBaoModal.value.noiDung || '').trim()) {
+                            showAlert('Vui lòng nhập nội dung thông báo.', 'Thiếu Thông Tin', 'warning');
+                            return;
+                        }
+                        thongBaoModal.value.saving = true;
+                        try {
+                            const k = activePortal.value.startsWith('trong-') ? portalToDeptKey(activePortal.value) : 'ALL';
+                            const res = await window.vggDesktopBridge.callRpc('thongBaoLam', [{
+                                viec: 'gui',
+                                phamVi: thongBaoModal.value.phamVi,
+                                tieuDe: thongBaoModal.value.tieuDe,
+                                noiDung: thongBaoModal.value.noiDung,
+                                phongXem: k
+                            }]);
+                            if (res) {
+                                thongBaoDsPhong.value = Array.isArray(res.ds) ? res.ds : [];
+                                if (res.tatCaMoiNhat) thongBaoTatCaMoiNhat.value = res.tatCaMoiNhat;
+                            }
+                            thongBaoModal.value.tieuDe = '';
+                            thongBaoModal.value.noiDung = '';
+                            showToast('Đã gửi thông báo!');
+                        } catch (e) {
+                            showAlert(String(e && e.message ? e.message : e), 'Lỗi', 'error');
+                        }
+                        thongBaoModal.value.saving = false;
+                    };
+                    const xoaThongBaoUI = async (id) => {
+                        try {
+                            const k = activePortal.value.startsWith('trong-') ? portalToDeptKey(activePortal.value) : 'ALL';
+                            const res = await window.vggDesktopBridge.callRpc('thongBaoLam', [{ viec: 'xoa', id, phongXem: k }]);
+                            if (res) {
+                                thongBaoDsPhong.value = Array.isArray(res.ds) ? res.ds : [];
+                                if (res.tatCaMoiNhat) thongBaoTatCaMoiNhat.value = res.tatCaMoiNhat;
+                            }
+                        } catch (e) {
+                            showAlert(String(e && e.message ? e.message : e), 'Lỗi', 'error');
+                        }
+                    };
+
                     const chamCongPhong = ref('');
                     const moNutPhong = (n) => {
                         if (n.kin) { showAlert('Chức năng này chỉ dành cho người trong phòng.', 'Nội bộ ' + phong.value.ten, 'info'); return; }
-                        if (n.mo === 've') activePortal.value = 've-may-bay'; else if (n.mo === 'ks') activePortal.value = 'tra-khach-san'; else if (n.mo === 'tau') activePortal.value = 'tra-tau-xe'; else if (n.mo === 'vpp') activePortal.value = 'van-phong-pham'; else if (n.mo === 'phep') activePortal.value = 'nghi-phep'; else if (n.mo === 'cong') { chamCongPhong.value = activePortal.value; activePortal.value = 'cham-cong'; } else if (n.mo === 'cd') moCaiDat();
+                        if (n.mo === 'tb') moThongBaoModal(); else if (n.mo === 've') activePortal.value = 've-may-bay'; else if (n.mo === 'ks') activePortal.value = 'tra-khach-san'; else if (n.mo === 'tau') activePortal.value = 'tra-tau-xe'; else if (n.mo === 'vpp') activePortal.value = 'van-phong-pham'; else if (n.mo === 'phep') activePortal.value = 'nghi-phep'; else if (n.mo === 'cong') { chamCongPhong.value = activePortal.value; activePortal.value = 'cham-cong'; } else if (n.mo === 'cd') moCaiDat();
                     };
                     let _dungKhoi = null;   // ánh sáng theo chuột của các khối nước trong phòng
                     watch(() => phong.value && phong.value.khoa, (v) => {
                         if (_dungKhoi) { _dungKhoi(); _dungKhoi = null; }
-                        if (v) nextTick(() => { const l = document.querySelector('.luoi-nuoc'); if (l && typeof window.initKhoiNuoc === 'function') _dungKhoi = window.initKhoiNuoc(l); });
+                        if (v) {
+                            taiThongBao();
+                            nextTick(() => { const l = document.querySelector('.luoi-nuoc'); if (l && typeof window.initKhoiNuoc === 'function') _dungKhoi = window.initKhoiNuoc(l); });
+                        }
                     });
 
                     const homeRonHtml = ref('');
@@ -19811,7 +19972,7 @@
                         setupCropView, startCornerDrag, onCropPointerMove, onCropPointerUp, reAutoDetectCorners, resetFullCorners, rotateCropSource, retakeCurrentCrop,
                         saveCropAndContinue, saveCropAndReview, continueScanning, goToReviewStep, editReviewPage, deleteReviewPage, movePage, rotateReviewPage, generateAndApplyPdf,
                         homeRealAdmin, homeTestRoleEmail, homeTestUsers, changeTestRole,
-                        activePortal, khungMo, hienKhung, luotKhung, mucKhung, baoKhung, khungVe, khungDiLai, khungVpp, luotVpp, khungNghiPhep, luotNghiPhep, khungChamCong, luotChamCong, chamCongPhong, khungPheDuyet, mucDuyet, moPheDuyet, soChoDuyet, goHomePortal, quayLai, veTrangChu, moCaiDat, phong, moNutPhong, khoaNha, khungGiaoViec, gocLuat, nutDongGoc, dongGocLuat, taiGocLuat, hoiGoogle, choGoogle, nutDongGoogle, danhDauGoogle, luiGoogle, taiLaiGoogle, googleRaNgoai, dongGoogle, homeTheme, toggleHomeTheme, reduceEffects, toggleReduceEffects, showHomeUserMenu, homeSearchQuery, handleHomeSearchEnter, openFromHomeDrop, openPhongFromHome, homeRonHtml, khungLuat, openDeptDocsFromHome, filterDocDept, approvalSubTab, qrDisplayModal, hienMa, openProposalQrModal, qrVerifyCodeInput, qrVerifyResult, qrCameraActive, qrVideoRef, startQrCamera, stopQrCamera, handleQrImageFile, verifyQrCodeUI, formatMoneyVND, activeTab, nhapSubTab, danhsachSubTab, thumucSubTab, loading, loadingMessage, loadingAI, isAIExtracted, externalJsonInput, copyExternalAIPrompt, importExternalAIJson,
+                        activePortal, khungMo, hienKhung, luotKhung, mucKhung, baoKhung, khungVe, khungDiLai, khungVpp, luotVpp, khungNghiPhep, luotNghiPhep, khungChamCong, luotChamCong, chamCongPhong, thongBaoModal, thongBaoDsPhong, thongBaoCoQuyen, thongBaoMoiNhatPhong, taiThongBao, moThongBaoModal, guiThongBaoUI, xoaThongBaoUI, fmtThongBaoTime, khungPheDuyet, mucDuyet, moPheDuyet, soChoDuyet, goHomePortal, quayLai, veTrangChu, moCaiDat, phong, moNutPhong, khoaNha, khungGiaoViec, gocLuat, nutDongGoc, dongGocLuat, taiGocLuat, hoiGoogle, choGoogle, nutDongGoogle, danhDauGoogle, luiGoogle, taiLaiGoogle, googleRaNgoai, dongGoogle, homeTheme, toggleHomeTheme, reduceEffects, toggleReduceEffects, showHomeUserMenu, homeSearchQuery, handleHomeSearchEnter, openFromHomeDrop, openPhongFromHome, homeRonHtml, khungLuat, openDeptDocsFromHome, filterDocDept, approvalSubTab, qrDisplayModal, hienMa, openProposalQrModal, qrVerifyCodeInput, qrVerifyResult, qrCameraActive, qrVideoRef, startQrCamera, stopQrCamera, handleQrImageFile, verifyQrCodeUI, formatMoneyVND, activeTab, nhapSubTab, danhsachSubTab, thumucSubTab, loading, loadingMessage, loadingAI, isAIExtracted, externalJsonInput, copyExternalAIPrompt, importExternalAIJson,
                         currentDateFormatted, userGreeting, recentDocuments, handleSignOut,
                         documents, handoverLogs, folders, folderHierarchy, settingsData, settingsRows, skuPreview, savedDocSku,
                         formDoc, attachMode, isDocumentSaved, moveModal, fileInput,
@@ -19864,7 +20025,7 @@
         }
     </script>
     <script src="./mindmap_engine.js"></script>
-    <script src="./desktop_setup.js?v=1798533730798"></script>
+    <script src="./desktop_setup.js?v=1798533938263"></script>
     <script src="./cap-nhat.js"></script>
     <script src="./van-phong-pham/bao.js"></script>
 </body>

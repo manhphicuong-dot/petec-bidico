@@ -150,26 +150,34 @@ function initKhoiNuoc(luoi) {
   const nghi = () => { khoi.forEach((o) => { o.to = NHA; o.lenTo = 1; }); ngam = false; di(); };
   const nghieng = (e) => {
     if (lang.matches || e.gamma == null || e.beta == null) return;
-    const gx = Math.max(-35, Math.min(35, e.gamma)) / 35;
-    const gy = Math.max(-35, Math.min(35, (e.beta - 35))) / 35;
-    if (Math.hypot(gx, gy) < 0.08) return;
+    const gx = Math.max(-22, Math.min(22, e.gamma)) / 22;
+    const gy = Math.max(-22, Math.min(22, (e.beta - 38))) / 22;
+    const mag = Math.min(1, Math.hypot(gx, gy));
+    if (mag < 0.04) return;
     const g = Math.atan2(-gy, -gx);
-    khoi.forEach((o) => { o.to = g; o.lenTo = 1.25; });
+    khoi.forEach((o) => { o.to = g; o.lenTo = 0.9 + 0.75 * mag; });
     ngam = false;
     di();
   };
   let daXinNghieng = false;
   const xinNghieng = () => {
     if (daXinNghieng) return;
-    daXinNghieng = true;
     if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-      DeviceOrientationEvent.requestPermission().then((st) => { if (st === 'granted') addEventListener('deviceorientation', nghieng, { passive: true }); }).catch(() => {});
+      DeviceOrientationEvent.requestPermission().then((st) => {
+        if (st === 'granted') {
+          daXinNghieng = true;
+          addEventListener('deviceorientation', nghieng, { passive: true });
+          removeEventListener('touchend', xinNghieng);
+          removeEventListener('click', xinNghieng);
+        }
+      }).catch(() => {});
     }
   };
   if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission !== 'function') {
     addEventListener('deviceorientation', nghieng, { passive: true });
   } else if (typeof DeviceOrientationEvent !== 'undefined') {
-    addEventListener('pointerdown', xinNghieng, { passive: true, once: true });
+    addEventListener('touchend', xinNghieng, { passive: true });
+    addEventListener('click', xinNghieng, { passive: true });
   }
   let veRaf = 0;
   const veDan = () => {
@@ -194,7 +202,7 @@ function initKhoiNuoc(luoi) {
   let hen = 0; const veHet = () => { clearTimeout(hen); hen = setTimeout(veDan, khoi[0].P ? 90 : 0); };
   const ro = new ResizeObserver(veHet); ro.observe(luoi);
   addEventListener('pointermove', chuot, { passive: true }); document.documentElement.addEventListener('pointerleave', nghi);
-  return () => { cancelAnimationFrame(raf); cancelAnimationFrame(veRaf); clearTimeout(hen); ro.disconnect(); removeEventListener('pointermove', chuot); removeEventListener('deviceorientation', nghieng); removeEventListener('pointerdown', xinNghieng); document.documentElement.removeEventListener('pointerleave', nghi); };
+  return () => { cancelAnimationFrame(raf); cancelAnimationFrame(veRaf); clearTimeout(hen); ro.disconnect(); removeEventListener('pointermove', chuot); removeEventListener('deviceorientation', nghieng); removeEventListener('touchend', xinNghieng); removeEventListener('click', xinNghieng); document.documentElement.removeEventListener('pointerleave', nghi); };
 }
 
 function prewarmKhoiNuoc(dsPhong) {
