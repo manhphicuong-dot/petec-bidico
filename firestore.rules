@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function daDangNhap() {
+      return request.auth != null && request.auth.token.email != null;
+    }
+    function laNhanVien() {
+      return daDangNhap() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.token.email.lower()));
+    }
+
+    // Chỉ nhân viên có email trong danh sách Nhân sự (collection `users`) mới được đọc/ghi dữ liệu
+    match /{document=**} {
+      allow read, write: if laNhanVien();
+    }
+  }
+}

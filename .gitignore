@@ -1,0 +1,11 @@
+# Tuyệt đối không đưa file chìa khóa bảo mật hoặc file cài đặt lên GitHub
+*firebase*admin*.json
+*service-account*.json
+*client_secret*.json
+.env
+.env.*
+*.exe
+*.dmg
+*.zip
+node_modules/
+dist/

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Đơn xin nghỉ phép PETEC BIDICO</title>
+<script>document.documentElement.dataset.theme=new URLSearchParams(location.search).get("nen")==="dark"?"dark":"light"</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../luat/chu/chu.css">
+<style>
+:root{color-scheme:light;
+--ink:light-dark(#22262d,#f0efed);--sub:light-dark(#474d57,#c3c1bd);
+--khung:light-dark(rgba(255,255,255,.78),rgba(34,34,37,.84));--the:light-dark(#fff,#323236);
+--line:light-dark(rgba(70,70,76,.16),rgba(255,255,255,.14));--vien:light-dark(rgba(70,70,76,.32),rgba(255,255,255,.24));
+--tim:light-dark(#8b2252,#f48fb1);--nut:#8b2252;--nhat:light-dark(#f8eaf0,#4a2535);
+--do:light-dark(#b3261e,#ff9c92);--xanh:light-dark(#1a7a3c,#7fd498);--gdocs:#1a73e8;
+--nen:url(../assets/home/be-tong-trong-sang.jpg);--san:light-dark(#d6d4d0,#2b2b2d)}
+:root[data-theme=dark]{color-scheme:dark;--nen:url(../assets/home/be-tong-trong-toi.jpg)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif;background:var(--san) var(--nen) center/cover fixed;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
+h1,h2,h3,p{margin:0}
+main{max-width:1420px;margin:auto;padding:16px 20px 36px}
+.khung{background:var(--khung);border:1px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.12));border-radius:16px;box-shadow:0 8px 24px rgba(30,30,34,.16);padding:14px 18px}
+header{margin-left:136px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}header>div:first-child{flex:1 1 260px}
+h1{font-size:22px;line-height:1.15}.nho{font-size:13.5px;color:var(--sub)}
+.tab{display:flex;gap:4px;padding:4px;border-radius:12px;background:light-dark(rgba(255,255,255,.55),rgba(24,24,27,.6))}
+.tab button{min-height:40px;padding:0 14px;border:0;border-radius:9px;background:none;font-weight:600}
+.tab [aria-selected=true]{background:var(--the);color:var(--tim);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.chinh,.phu,.docs{min-height:40px;padding:0 16px;border-radius:10px;font-weight:600}
+.chinh{border:0;background:var(--nut);color:#fff}.chinh:not(:disabled):hover{background:#6f1940}
+.docs{border:0;background:var(--gdocs);color:#fff}.docs:not(:disabled):hover{background:#1557b0}
+.phu{border:1px solid var(--vien);background:var(--the);font-weight:500}.phu:not(:disabled):hover{border-color:var(--tim)}
+.loc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+.o{min-height:40px;width:100%;padding:0 12px;border:1px solid var(--vien);border-radius:11px;background:var(--the);font-size:15px}
+textarea.o{padding:8px 12px;min-height:68px;resize:vertical}
+#tim{flex:1 1 260px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:11px;background:var(--the);font-weight:500}
+.chips [aria-pressed=true]{background:var(--nhat);border-color:var(--tim);color:var(--tim);font-weight:600}
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.col{background:var(--khung);border:1px solid light-dark(rgba(255,255,255,.88),rgba(255,255,255,.1));border-radius:16px;box-shadow:0 6px 20px rgba(30,30,34,.1);padding:14px;min-height:340px}
+.col-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}.col-h b{font-size:15px}
+.col-s{font-size:12.5px;color:var(--sub);margin-bottom:12px}
+.card{background:var(--the);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer}
+.card+.card{margin-top:10px}.card:hover{border-color:var(--tim)}
+.card b{display:block;font-size:14.5px;margin-bottom:4px}.card p{font-size:12.5px;color:var(--sub);line-height:1.45}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:600;margin-top:6px}
+.badge.tra{background:#fee2e2;color:#991b1b}.badge.duyet{background:#dcfce7;color:#166534}
+.trong{padding:36px 8px;text-align:center;color:var(--sub);font-size:13.5px}
+dialog{width:min(1260px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:18px;border:0;border-radius:18px;background:light-dark(#f4f3f1,#242428);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(20,20,24,.55)}
+.dlg-g{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:16px;align-items:start}
+.dlg-g.chi-in{grid-template-columns:minmax(0,1fr)}
+.fp{background:var(--the);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.fp label{display:block;margin-top:10px;font-weight:600;font-size:13px}.fp label .o{margin-top:4px;font-weight:400}
+.o[readonly],.o:disabled{background:light-dark(#f1f0ee,#1f1f24);color:var(--sub);cursor:default}
+.cal-btn:disabled{display:none}
+.xem-info{display:grid;gap:8px;margin-top:8px;font-size:14px}
+.xem-info div{padding:8px 10px;border-radius:10px;background:light-dark(#f6f5f3,#1e1e23);border:1px solid var(--line)}
+.xem-info b{display:block;font-size:12px;color:var(--sub);margin-bottom:2px}
+.date-wrap{position:relative;display:flex;align-items:center;margin-top:4px}
+.fp label .date-wrap .o{margin-top:0;padding-right:38px}
+.cal-btn{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:8px;background:transparent;display:grid;place-items:center;font-size:16px;padding:0}
+.cal-btn:not(:disabled):hover{background:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.1))}
+.cal-hd{position:absolute;right:0;bottom:0;width:36px;height:36px;opacity:0;pointer-events:none;border:0;padding:0}
+.hai{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.a4-wrap{overflow:auto;max-height:78vh;padding:4px}
+.a4{width:210mm;min-height:297mm;margin:auto;background:#fff;color:#000;padding:18mm 18mm 18mm 24mm;box-shadow:0 6px 24px rgba(0,0,0,.18);font-family:"Times New Roman",Times,serif;font-size:13pt;line-height:1.48}
+.a4-hd{display:grid;grid-template-columns:44% 56%;text-align:center;font-size:12pt;line-height:1.3}
+.a4-hd b{text-transform:uppercase}.a4-tt{text-align:center;font-size:16pt;font-weight:700;margin:20px 0 12px}
+.a4-kg{display:flex;gap:8px;margin-bottom:14px;padding-left:28px}.a4-kg u{font-weight:700;white-space:nowrap}
+.a4-bd p{margin:0 0 6px;text-indent:28px;text-align:justify}.a4-bd .sub{text-indent:0;padding-left:44px}
+.a4-dt{text-align:right;font-style:italic;margin:12px 0 8px}
+.a4-sg{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:11.5pt;margin-top:6px;gap:8px;align-items:stretch}
+.a4-sg>div{display:flex;flex-direction:column;align-items:center}
+.sg-t{font-weight:700;text-transform:uppercase;min-height:3.9em;display:flex;align-items:flex-start;justify-content:center;line-height:1.3}
+.sg-sp{height:76px;width:100%}
+.sg-lk{display:inline-flex;flex-direction:column;align-items:center;gap:2px;font-family:"Segoe UI",sans-serif;font-size:8pt;color:#333;border-top:1px dashed #bbb;padding-top:4px;line-height:1.25}
+.sg-lk .k{font-family:Consolas,monospace;font-weight:700;font-size:8.5pt;color:#111}
+.sg-lk .ng{font-weight:600;font-size:8.5pt;color:#111}
+.sg-lk svg{width:44px;height:44px;display:block;flex:none;border:1px solid #ddd;padding:1px;background:#fff}
+#tb{position:fixed;left:50%;bottom:20px;translate:-50% 0;padding:10px 18px;border-radius:12px;background:#22262d;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.4);z-index:20}
+@media(max-width:1024px){.kanban{grid-template-columns:repeat(2,minmax(0,1fr))}.dlg-g{grid-template-columns:1fr}}
+@media(max-width:600px){header{margin-left:0;margin-top:54px}.kanban{grid-template-columns:1fr}.a4{width:100%;min-height:auto;padding:14px;font-size:11pt}.a4-sg{font-size:9.5pt}}
+@media print{
+  body>*:not(dialog){display:none!important}
+  dialog{position:static;width:100%;max-height:none;padding:0;background:#fff;box-shadow:none;overflow:visible}
+  .fp,.dlg-top{display:none!important}.dlg-g{display:block}.a4-wrap{max-height:none;overflow:visible;padding:0}
+  .a4{box-shadow:none;margin:0;width:100%;min-height:auto;padding:12mm 15mm 12mm 20mm}
+}
+</style></head><body>
+<main>
+<header class="khung">
+  <div><h1>Đơn xin nghỉ phép</h1><p class="nho" id="sub"></p></div>
+  <div class="tab" role="tablist"><button type="button" id="tBang" aria-selected="true">Bảng đơn</button><button type="button" id="tTong" aria-selected="false">Tổng quan</button></div>
+  <button class="phu" id="tai" type="button">Tải lại</button>
+  <button class="chinh" id="tao" type="button">Tạo đơn nghỉ phép</button>
+</header>
+<div class="loc-bar"><input class="o" id="tim" type="search" placeholder="Tìm tên nhân viên, phòng ban, lý do"><div class="chips" id="loc"></div></div>
+<p id="loi" class="khung" role="status">Đang tải…</p>
+<section id="bang" class="kanban" hidden></section>
+<section id="tong" class="khung" hidden></section>
+</main>
+<dialog id="dlg"><div class="dlg-top" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px"><b id="dlgTitle" style="font-size:16px">Đơn xin nghỉ phép</b><div style="display:flex;gap:8px;align-items:center"><span id="dlgInNut" hidden style="display:inline-flex;gap:8px"><button type="button" class="chinh" data-act="pdf">Xuất PDF</button><button type="button" class="phu" data-act="in">In</button></span><button type="button" class="phu" id="dongDlg">Đóng</button></div></div><div class="dlg-g" id="dlgG"><div class="fp" id="fp"></div><div class="a4-wrap" id="a4"></div></div></dialog>
+<div id="tb" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const cho=new Map();let soGoi=0;
+const goi=(ten,...ds)=>new Promise((ok,hong)=>{cho.set(++soGoi,{ok,hong});parent.postMessage({np:'goi',so:soGoi,ten,ds},'*')});
+addEventListener('message',e=>{if(e.source!==parent||e.data?.np!=='tra')return;const c=cho.get(e.data.so);if(!c)return;cho.delete(e.data.so);e.data.loi?c.hong(new Error(e.data.loi)):c.ok(e.data.kq)});
+let S=null,view='bang',loc='all',tim='',hen,cur=null,curSua=false;
+const bao=t=>{$('tb').textContent=t;$('tb').hidden=false;clearTimeout(hen);hen=setTimeout(()=>$('tb').hidden=true,4800)};
+const fmtD=iso=>{if(!iso)return '';const s=String(iso).trim();if(/^\d{2}\/\d{2}\/\d{4}$/.test(s))return s;const [y,m,d]=s.split('-');return d&&m&&y?`${d}/${m}/${y}`:s};
+const parseVN=s=>{const t=String(s||'').trim();if(/^\d{4}-\d{2}-\d{2}$/.test(t))return t;const m=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(!m)return'';const d=+m[1],th=+m[2],y=+m[3];if(th<1||th>12||d<1||d>31)return'';const dt=new Date(Date.UTC(y,th-1,d));if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==th-1||dt.getUTCDate()!==d)return'';return `${y}-${String(th).padStart(2,'0')}-${String(d).padStart(2,'0')}`};
+const autoSlash=el=>{const v=el.value.replace(/\D/g,'').slice(0,8);el.value=v.length>4?v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4):v.length>2?v.slice(0,2)+'/'+v.slice(2):v};
+const demNgayLam=(tuIso,denIso)=>{if(!tuIso||!denIso||denIso<tuIso)return 0;let c=0;const a=new Date(tuIso+'T00:00:00Z'),b=new Date(denIso+'T00:00:00Z');for(let d=new Date(a);d<=b;d.setUTCDate(d.getUTCDate()+1)){const w=d.getUTCDay();if(w!==0&&w!==6)c++}return c};
+const fmtN=v=>{const n=Number(v)||1;return Number.isInteger(n)&&n<10?'0'+n:String(n).replace('.',',')};
+const fmtMa6=m=>{const s=String(m||'').replace(/\D/g,'');return s.length===8?s.replace(/^(\d{4})(\d{4})$/,'$1 $2'):s.length===6?s.replace(/^(\d{3})(\d{3})$/,'$1 $2'):s.replace(/(\d{4})(?=\d)/g,'$1 ').trim()};
+const tenPhong=p=>{let s=String(p||'').trim();if(!s)return'';if(s===s.toUpperCase())s=s.toLowerCase().replace(/(^|-\s*|\/\s*)(\p{L})/gu,(_,a,b)=>a+b.toUpperCase()).replace(/^(phòng|ban|chi nhánh|tổ|bộ phận)\s+(\p{L})/iu,(_,a,b)=>a[0].toUpperCase()+a.slice(1).toLowerCase()+' '+b.toUpperCase());if(!/^(phòng|ban|chi nhánh|tổ|bộ phận)\b/i.test(s))s='Phòng '+s;return s};
+const qrSvg=ma=>{const s=String(ma||'').replace(/\D/g,'');if(!s)return'';if(typeof parent.qrcode==='function'){const q=parent.qrcode(0,'M');q.addData(s);q.make();return q.createSvgTag({cellSize:3,margin:2})}return''};
+function ve(){
+ if(!S)return;
+ $('sub').textContent=`${S.toi.ten}, ${S.toi.chuc}${S.toi.tenP?', '+S.toi.tenP:''}`;
+ $('loc').innerHTML=[['all','Tất cả'],['mine','Đơn của tôi'],['wait','Chờ tôi duyệt'],['ret','Bị trả lại']].map(([k,t])=>`<button type="button" data-loc="${k}" aria-pressed="${k===loc}">${t}</button>`).join('');
+ const q=tim.toLowerCase(),ds=S.ds.filter(x=>{
+  if(q&&!`${x.ten} ${x.phong} ${x.lyDo}`.toLowerCase().includes(q))return false;
+  if(loc==='mine')return x.taoBoi===S.toi.id||x.ten===S.toi.ten;
+  if(loc==='wait')return (x.tt==='cho_tp'&&(S.toi.admin||S.toi.lanhDao||x.phong===S.toi.tenP))||(x.tt==='cho_bgd'&&(S.toi.admin||S.toi.lanhDao));
+  if(loc==='ret')return x.tt==='tra';
+  return true;
+ });
+ const cols=[
+  {t:'Mới tạo / Trả lại',s:'Chờ người viết đẩy duyệt',f:x=>x.tt==='nhap'||x.tt==='tra'},
+  {t:'Chờ Trưởng phòng duyệt',s:'Đẩy qua mẫu duyệt của phòng',f:x=>x.tt==='cho_tp'},
+  {t:'Chờ Ban Tổng giám đốc',s:'Trưởng phòng duyệt, đẩy cấp trên',f:x=>x.tt==='cho_bgd'},
+  {t:'Đã duyệt',s:'Có khóa chữ và QR, sẵn sàng in',f:x=>x.tt==='da_duyet'}
+ ];
+ $('bang').hidden=view!=='bang';$('tong').hidden=view!=='tong';
+ $('bang').innerHTML=cols.map(c=>{const l=ds.filter(c.f);return `<div class="col"><div class="col-h"><b>${c.t}</b><span>${l.length}</span></div><div class="col-s">${c.s}</div>${l.length?l.map(x=>`<div class="card" data-id="${E(x.id)}"><b>Xin nghỉ ${fmtN(x.soNgay)} ngày — ${E(x.ten)}</b><p>${E(x.phong)}<br>Từ ${fmtD(x.tuNgay)} đến ${fmtD(x.denNgay)}<br>Lý do: ${E(x.lyDo)}</p>${x.tt==='tra'?'<span class="badge tra">Bị trả lại</span>':''}${x.tt==='da_duyet'&&x.bgdDuyet?'<span class="badge duyet">Mã: '+E(x.bgdDuyet.ma)+'</span>':''}</div>`).join(''):'<div class="trong">Không có đơn nào</div>'}</div>`}).join('');
+ if(view==='tong')$('tong').innerHTML=`<h2>Tổng hợp đơn xin nghỉ phép (${ds.length} đơn)</h2>`+(ds.map(x=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><b>${E(x.ten)}</b> — ${E(x.phong)} • ${fmtN(x.soNgay)} ngày (${fmtD(x.tuNgay)} → ${fmtD(x.denNgay)}) • <b>${E(x.tt)}</b></div>`).join('')||'<p class="trong">Chưa có đơn nào.</p>');
+}
+function moDon(d){
+ cur=JSON.parse(JSON.stringify(d));
+ const daDuyet=cur.tt==='da_duyet';
+ const laCuaToi=!cur.id||cur.taoBoi===S.toi.id||cur.ten===S.toi.ten;
+ const sua=!daDuyet&&(cur.tt==='nhap'||cur.tt==='tra')&&laCuaToi,tp=cur.tt==='cho_tp'&&(S.toi.admin||S.toi.lanhDao||cur.phong===S.toi.tenP),bgd=cur.tt==='cho_bgd'&&(S.toi.admin||S.toi.lanhDao);
+ curSua=sua;
+ $('dlgTitle').textContent=daDuyet?'Đơn xin nghỉ phép — Đã duyệt':'Đơn xin nghỉ phép';
+ $('dlgInNut').hidden=!daDuyet;
+ $('fp').hidden=daDuyet;
+ $('dlgG').classList.toggle('chi-in',daDuyet);
+ if(!daDuyet){
+  let nut='';
+  if(sua)nut=`<button type="button" class="phu" style="color:var(--do)" data-act="xoa">Xóa</button><button type="button" class="chinh" data-act="gui">Đẩy duyệt</button>`;
+  else if(tp)nut=`<button type="button" class="phu" data-act="traTp">Trả lại</button><button type="button" class="chinh" data-act="duyetTp">Duyệt &amp; đẩy cấp trên</button>`;
+  else if(bgd)nut=`<button type="button" class="phu" data-act="traBgd">Trả lại</button><button type="button" class="chinh" data-act="duyetBgd">Duyệt hoàn tất</button>`;
+  const oNgay=(id,pk,val)=>`<div class="date-wrap"><input class="o" id="${id}" type="text" inputmode="numeric" maxlength="10" placeholder="dd/mm/yyyy" value="${E(fmtD(val))}"><button type="button" class="cal-btn" data-cal="${pk}" title="Chọn ngày trên lịch">📅</button><input type="date" class="cal-hd" id="${pk}" value="${E(val||'')}" tabindex="-1" aria-hidden="true"></div>`;
+  const formSua=`<label>Tôi tên là<input class="o" id="fTen" value="${E(cur.ten)}" readonly></label><label>Phòng ban<input class="o" id="fPhong" value="${E(cur.phong)}" readonly></label><div class="hai"><label>Từ ngày${oNgay('fTu','pkTu',cur.tuNgay)}</label><label>Đến hết ngày${oNgay('fDen','pkDen',cur.denNgay)}</label></div><div class="hai"><label>Số ngày nghỉ<input class="o" id="fSo" type="number" min="0.5" step="0.5" value="${E(cur.soNgay)}"></label><label>Địa điểm nghỉ phép<input class="o" id="fDia" value="${E(cur.diaDiem)}"></label></div><label>Lý do xin nghỉ<textarea class="o" id="fLy">${E(cur.lyDo)}</textarea></label><div class="hai"><label>Địa danh ký<input class="o" id="fDanh" value="${E(cur.diaDanh)}"></label><label>Ngày viết đơn${oNgay('fNgayKy','pkNgayKy',cur.ngayKy)}</label></div>`;
+  const formXem=`<div class="xem-info"><div><b>Người viết đơn</b>${E(cur.ten)}</div><div><b>Phòng ban</b>${E(tenPhong(cur.phong))}</div><div><b>Thời gian nghỉ</b>Từ ${E(fmtD(cur.tuNgay))} đến hết ${E(fmtD(cur.denNgay))} — ${E(fmtN(cur.soNgay))} ngày</div><div><b>Địa điểm nghỉ phép</b>${E(cur.diaDiem)}</div><div><b>Lý do xin nghỉ</b>${E(cur.lyDo)}</div><div><b>Địa danh &amp; ngày viết đơn</b>${E(cur.diaDanh)}, ${E(fmtD(cur.ngayKy))}</div></div>`;
+  $('fp').innerHTML=`<h3>${sua?'Thông tin đơn':'Xem đơn xin nghỉ phép'}</h3>${cur.tt==='tra'&&cur.lyDoTra?`<p class="badge tra" style="display:block;margin:6px 0">${E(cur.lyDoTra)}</p>`:''}${sua?formSua:formXem}<div class="nut">${nut}</div><div class="nut" style="border-top:1px solid var(--line);padding-top:12px"><button type="button" class="docs" data-act="docs">Xuất Google Docs</button><button type="button" class="phu" data-act="in">Xuất PDF / In</button></div>`;
+ }
+ veA4();$('dlg').showModal();parent.postMessage({np:'khoa',mo:true},'*');
+}
+$('dlg').addEventListener('close',()=>parent.postMessage({np:'khoa',mo:false},'*'));
+$('dongDlg').onclick=()=>$('dlg').close();
+function veA4(){
+ const d=cur,so=fmtN(d.soNgay),ph=tenPhong(d.phong),[ky,km,kd]=String(d.ngayKy||'2026-12-28').split('-');
+ const lk=info=>{if(!info)return'<div style="font-size:8.5pt;color:#888;font-family:\'Segoe UI\',sans-serif">Chưa duyệt</div>';const m=String(info.ma||info.khoa||'').replace(/\D/g,'');return `<div class="sg-lk">${qrSvg(m)}<span class="k">${E(fmtMa6(m))}</span><span>${E(info.luc)}</span><span class="ng">${E(info.ten)}</span></div>`};
+ $('a4').innerHTML=`<div class="a4"><div class="a4-hd"><div><b>CÔNG TY CỔ PHẦN PETEC<br>BÌNH ĐỊNH</b><div>-----o0o-----</div></div><div><b>CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><br><b>Độc lập - Tự do - Hạnh phúc</b><div>-------o0o-------</div></div></div><div class="a4-tt">ĐƠN XIN NGHỈ PHÉP</div><div class="a4-kg"><u>Kính gửi:</u><div><div>- Ban Lãnh đạo Công ty Cổ phần Petec Bình Định;</div><div>- ${E(ph)}.</div></div></div><div class="a4-bd"><p>Tên tôi là: ${E(d.ten)}</p><p>Hiện đang công tác tại ${E(ph)}.</p><p>Nay tôi viết đơn này xin nghỉ phép ${E(so)} ngày.</p><p>Lý do xin nghỉ: ${E(String(d.lyDo||'').replace(/\.+$/,''))}.</p><p>Kính mong Ban Tổng giám đốc Công ty, ${E(ph)} xem xét và giải quyết cho tôi được nghỉ phép ${E(so)} ngày.</p><p>Thời gian và địa điểm nghỉ phép:</p><p class="sub">- Thời gian: Từ ngày ${E(fmtD(d.tuNgay))} đến hết ngày ${E(fmtD(d.denNgay))}.</p><p class="sub">- Địa điểm: ${E(String(d.diaDiem||'').replace(/\.+$/,''))}.</p><p>Trong thời gian nghỉ phép mọi công việc của tôi, tôi sẽ cố gắng thu xếp hoàn thành. Đảm bảo không ảnh hưởng đến tiến độ công việc của Phòng, của Công ty.</p><p>Kính mong sự quan tâm xem xét và giải quyết của Công ty.</p><p>Xin chân thành cảm ơn!</p></div><div class="a4-dt">${E(d.diaDanh||'Gia Lai')}, ngày ${E(kd)} tháng ${E(km)} năm ${E(ky)}</div><div class="a4-sg"><div><div class="sg-t">BAN TỔNG GIÁM ĐỐC</div><div class="sg-sp"></div>${lk(d.bgdDuyet)}</div><div><div class="sg-t">${E(ph)}</div><div class="sg-sp"></div>${lk(d.tpDuyet)}</div><div><div class="sg-t">NGƯỜI VIẾT ĐƠN</div><div class="sg-sp"></div><b>${E(d.ten)}</b></div></div></div>`;
+}
+function docForm(){if(!cur||!curSua)return;cur.ten=$('fTen').value;cur.phong=$('fPhong').value;cur.tuNgay=parseVN($('fTu').value)||cur.tuNgay;cur.denNgay=parseVN($('fDen').value)||cur.denNgay;cur.soNgay=$('fSo').value;cur.diaDiem=$('fDia').value;cur.lyDo=$('fLy').value;cur.diaDanh=$('fDanh').value;cur.ngayKy=parseVN($('fNgayKy').value)||cur.ngayKy;veA4()}
+async function tai(){$('tai').disabled=true;try{S=await goi('layNghiPhep');$('loi').hidden=true;ve()}catch(e){$('loi').hidden=false;$('loi').textContent='Chưa tải được: '+e.message}$('tai').disabled=false}
+$('tai').onclick=tai;
+$('tBang').onclick=()=>{view='bang';$('tBang').setAttribute('aria-selected','true');$('tTong').setAttribute('aria-selected','false');ve()};
+$('tTong').onclick=()=>{view='tong';$('tBang').setAttribute('aria-selected','false');$('tTong').setAttribute('aria-selected','true');ve()};
+$('tim').oninput=e=>{tim=e.target.value;ve()};
+$('tao').onclick=()=>{if(!S)return;const nay=new Date().toISOString().slice(0,10);moDon({id:'',ten:S.toi.ten,phong:S.toi.tenP||'Phòng Tổ chức - Hành chính - Tổng hợp',tuNgay:nay,denNgay:nay,soNgay:demNgayLam(nay,nay)||1,lyDo:'việc cá nhân',diaDiem:'Gia Lai',diaDanh:'Gia Lai',ngayKy:nay,tt:'nhap'})};
+document.addEventListener('click',async e=>{
+ const cal=e.target.closest('[data-cal]');if(cal){const pk=$(cal.dataset.cal);if(pk){try{pk.showPicker()}catch{pk.focus();pk.click()}}return}
+ const l=e.target.closest('[data-loc]');if(l){loc=l.dataset.loc;ve();return}
+ const c=e.target.closest('.card[data-id]');if(c){const x=S.ds.find(y=>y.id===c.dataset.id);if(x)moDon(x);return}
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const act=b.dataset.act;
+ if(act==='in'){window.print();return}
+ if(act==='pdf'){b.disabled=true;bao('Đang tạo PDF chống chỉnh sửa…');try{const h=`<!doctype html><html><head><meta charset="utf-8"><style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#000}.a4{width:794px;min-height:1123px;margin:0;background:#fff;color:#000;padding:18mm 18mm 18mm 24mm;font-family:"Times New Roman",Times,serif;font-size:13pt;line-height:1.48}.a4-hd{display:grid;grid-template-columns:44% 56%;text-align:center;font-size:12pt;line-height:1.3}.a4-hd b{text-transform:uppercase}.a4-tt{text-align:center;font-size:16pt;font-weight:700;margin:20px 0 12px}.a4-kg{display:flex;gap:8px;margin-bottom:14px;padding-left:28px}.a4-kg u{font-weight:700;white-space:nowrap}.a4-bd p{margin:0 0 6px;text-indent:28px;text-align:justify}.a4-bd .sub{text-indent:0;padding-left:44px}.a4-dt{text-align:right;font-style:italic;margin:12px 0 8px}.a4-sg{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:11.5pt;margin-top:6px;gap:8px;align-items:stretch}.a4-sg>div{display:flex;flex-direction:column;align-items:center}.sg-t{font-weight:700;text-transform:uppercase;min-height:3.9em;display:flex;align-items:flex-start;justify-content:center;line-height:1.3}.sg-sp{height:76px;width:100%}.sg-lk{display:inline-flex;flex-direction:column;align-items:center;gap:2px;font-family:"Segoe UI",sans-serif;font-size:8pt;color:#333;border-top:1px dashed #bbb;padding-top:4px;line-height:1.25}.sg-lk .k{font-family:Consolas,monospace;font-weight:700;font-size:8.5pt;color:#111}.sg-lk .ng{font-weight:600;font-size:8.5pt;color:#111}.sg-lk svg{width:44px;height:44px;display:block;flex:none;border:1px solid #ddd;padding:1px;background:#fff}</style></head><body>${$('a4').innerHTML}</body></html>`;const kq=await goi('nghiPhepXuatPdf',h,cur.ten);if(kq&&!kq.canceled)bao('Đã xuất PDF chống chỉnh sửa')}catch(err){bao(err.message)}b.disabled=false;return}
+ if(act==='docs'){b.disabled=true;bao('Đang tạo Google Docs…');try{docForm();const kq=await goi('nghiPhepXuatDocs',cur);if(kq&&kq.url)window.open(kq.url,'_blank');bao('Đã tạo Google Docs: '+kq.name)}catch(err){bao(err.message)}b.disabled=false;return}
+ if(act==='xoa'&&!cur.id){$('dlg').close();return}
+ let ly='';if(act==='traTp'||act==='traBgd'){ly=prompt('Nhập lý do trả lại:');if(ly===null)return}
+ b.disabled=true;try{docForm();S=await goi('nghiPhepLam',{viec:act,ly,...cur});$('dlg').close();ve();if(S.loiNhan)bao(S.loiNhan)}catch(err){bao(err.message)}b.disabled=false;
+});
+document.addEventListener('change',e=>{
+ const mapPk={pkTu:'fTu',pkDen:'fDen',pkNgayKy:'fNgayKy'};
+ if(mapPk[e.target.id]){const inp=$(mapPk[e.target.id]);if(inp&&e.target.value)inp.value=fmtD(e.target.value);if(e.target.id!=='pkNgayKy'){const t=parseVN($('fTu').value),d=parseVN($('fDen').value);if(t&&d&&d>=t)$('fSo').value=demNgayLam(t,d)}docForm();return}
+ if(e.target.id==='fTu'||e.target.id==='fDen'||e.target.id==='fNgayKy'){const iso=parseVN(e.target.value);const pkId=e.target.id==='fTu'?'pkTu':e.target.id==='fDen'?'pkDen':'pkNgayKy';if(iso&&$(pkId))$(pkId).value=iso;if(e.target.id!=='fNgayKy'){const t=parseVN($('fTu').value),d=parseVN($('fDen').value);if(t&&d&&d>=t)$('fSo').value=demNgayLam(t,d)}docForm();return}
+ if($('fp').contains(e.target))docForm();
+});
+document.addEventListener('input',e=>{if(e.target.id==='fTu'||e.target.id==='fDen'||e.target.id==='fNgayKy'){autoSlash(e.target);if(e.target.id!=='fNgayKy'){const t=parseVN($('fTu').value),d=parseVN($('fDen').value);if(t&&d&&d>=t)$('fSo').value=demNgayLam(t,d)}}if($('fp').contains(e.target))docForm()});
+tai();
+}
+</script></body></html>

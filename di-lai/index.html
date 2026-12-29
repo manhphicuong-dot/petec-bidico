@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Tra khách sạn, vé tàu xe</title>
+<script>{const p=new URLSearchParams(location.search);document.documentElement.dataset.theme=p.get("nen")==="dark"?"dark":"light";document.documentElement.dataset.trang=p.get("trang")==="tra-tau-xe"?"tau":"ks"}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../luat/chu/chu.css">
+<style>
+:root{color-scheme:light dark;
+--ink:light-dark(#22262d,#f0efed);--sub:light-dark(#474d57,#c3c1bd);
+--khung:light-dark(rgba(255,255,255,.8),rgba(34,34,37,.84));--line:light-dark(#aaa69f,#6b696c);--o:light-dark(#fff,#29292c);
+--chu:light-dark(#7a4d08,#f0c275);--nut:#85540a;--nhat:light-dark(#fbeed5,#4a3817);--san:light-dark(#d6d4d0,#2b2b2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--chu);outline-offset:2px}
+#tren{padding:14px 20px 10px}
+.khung{background:var(--khung);border:1px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.12));border-radius:16px;padding:14px 18px}
+#tren>.khung{margin-left:154px}
+.dau{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-bottom:12px}
+h1{margin:0;flex:none;font-size:24px;line-height:1.15}
+.kieu{display:flex;gap:4px}
+#loai{margin-left:auto}
+.kieu label{position:relative;display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--o);cursor:pointer}
+.kieu input{position:absolute;opacity:0}
+.kieu label:has(:checked){background:var(--nhat);border-color:var(--chu);color:var(--chu);font-weight:600}
+.kieu label:has(:focus-visible){outline:3px solid var(--chu);outline-offset:2px}
+form{display:flex;flex-wrap:wrap;align-items:end;gap:10px}
+.o{flex:1 1 150px;display:grid;gap:4px;font-size:14px;color:var(--sub)}
+.o select,.o input{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--o);color:var(--ink);font-size:16px}
+#doi{flex:none;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--o)}
+#doi svg{display:block;margin:auto}
+#xem{flex:none;height:44px;padding:0 24px;border:0;border-radius:12px;background:var(--nut);color:#fff;font-weight:600}
+#loi{margin:10px 0 0;color:light-dark(#b3261e,#ff9c92);font-weight:500}
+#nhac{margin:10px 0 0;color:var(--chu);font-weight:500}
+#luot{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+#luot button{min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:12px;background:var(--o);text-align:left}
+#luot [aria-pressed=true]{background:var(--nhat);border-color:var(--chu);color:var(--chu);font-weight:600}
+#lenh{display:flex;gap:10px}
+#nhap{margin-top:12px}
+#lenh input{flex:1;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--o);font-size:16px}
+#xem[disabled]{opacity:.7}
+#hang{display:flex;flex-wrap:wrap;gap:6px}
+.hang{display:grid;place-items:center;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.hang:hover{border-color:var(--chu)}
+.hang{background:var(--o);font-weight:600}
+.o.rong{flex-grow:2}
+#tom{margin-left:auto;font-weight:600;color:var(--chu)}
+#dong{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--o)}
+@media(max-width:700px){#tren{padding:10px}#tren>.khung{margin:54px 0 0;padding:12px}.o{flex-basis:100%}#lenh{flex-wrap:wrap}#lenh input{flex-basis:100%}#xem{flex:1}.kieu,#luot,#tom{margin-left:0}}
+[data-trang=ks] .tau,[data-trang=tau] .ks{display:none!important}
+</style></head><body>
+<!-- Một trang nhập cho hai màn hình: ?trang=tra-khach-san hoặc ?trang=tra-tau-xe. Phần của riêng màn hình nào mang lớp ks hoặc tau -->
+<div id="tren"><div class="khung">
+<div class="dau">
+  <h1><span class="ks">Tra khách sạn</span><span class="tau">Tra vé tàu, xe</span></h1>
+  <div id="hang" role="group" aria-label="Mở trang bán vé, đặt phòng"><button type="button" class="hang ks" data-hang="booking">Booking.com</button><button type="button" class="hang ks" data-hang="agoda">Agoda</button><button type="button" class="hang ks" data-hang="traveloka">Traveloka</button><button type="button" class="hang tau" data-hang="dsvn">Đường sắt Việt Nam</button><button type="button" class="hang tau" data-hang="vexere">Vexere</button><button type="button" class="hang tau" data-hang="futa">Phương Trang</button></div>
+  <div id="tom" class="ks" role="status" hidden></div>
+  <div id="loai" class="kieu tau" role="radiogroup" aria-label="Đi bằng gì"><label><input type="radio" name="loai" id="ltau" value="tau">Tàu hỏa</label><label><input type="radio" name="loai" id="lxe" value="xe" checked>Xe khách</label></div>
+  <div id="luot" class="tau" role="group" aria-label="Lượt đi, lượt về" style="margin-left:0" hidden></div>
+  <div id="chieu" class="kieu tau" role="radiogroup" aria-label="Kiểu chuyến"><label><input type="radio" name="kieu" id="mot" value="mot" checked>Một chiều</label><label><input type="radio" name="kieu" id="hai" value="hai">Khứ hồi</label></div>
+ </div>
+<form id="lenh"><input id="cau" maxlength="300" autocomplete="off" aria-label="Câu lệnh tra giá"><button id="xem" form="nhap">Xem giá</button><button type="button" id="dong" aria-label="Xóa kết quả, chọn lại" title="Xóa kết quả, chọn lại" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form>
+<form id="nhap" novalidate>
+ <label class="o rong ks">Nơi ở<input id="noi" list="tp" maxlength="100" autocomplete="off" placeholder="Thành phố, hoặc: gần chợ Đà Lạt"></label><datalist id="tp"></datalist>
+ <label class="o ks">Hạng sao<select id="sao"><option value="">Tất cả</option><option value="3">3 sao</option><option value="4">4 sao</option><option value="5">5 sao</option><option value="2">2 sao</option></select></label>
+ <label class="o tau">Nơi đi<select id="di"></select></label>
+ <button type="button" id="doi" class="tau" aria-label="Đổi nơi đi và nơi đến"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></button>
+ <label class="o tau">Nơi đến<select id="den"></select></label>
+ <label class="o"><span><span class="ks">Nhận phòng</span><span class="tau">Ngày đi</span> <b id="chudi"></b></span><input type="date" id="ngaydi"></label>
+ <label class="o" id="ove"><span><span class="ks">Trả phòng</span><span class="tau">Ngày về</span> <b id="chuve"></b></span><input type="date" id="ngayve"></label>
+</form>
+<p id="loi" role="alert" hidden></p>
+<p id="nhac" role="status" hidden></p>
+</div></div>
+<!--THU-->
+<script src="../ve-may-bay/duong-link.js"></script>
+<script src="../ve-may-bay/doc-cau.js"></script>
+<script src="noi.js"></script>
+<script>
+{
+const gui=d=>parent.postMessage(d,'*');
+const $=i=>document.getElementById(i),L=window.DiLai,{TEN}=L,KS=document.documentElement.dataset.trang==='ks',KHOA=KS?'petec-tra-khach-san':'petec-tra-tau-xe';
+document.title=KS?'Tra khách sạn':'Tra vé tàu, xe';
+$('cau').placeholder=KS?'Gõ câu lệnh, ví dụ: khách sạn 4 sao Đà Nẵng thứ 3 tuần sau 2 đêm':'Gõ câu lệnh, ví dụ: vé tàu Quy Nhơn đi Sài Gòn thứ 3 tuần sau';
+const isoNgay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const iso=n=>{const d=new Date();d.setDate(d.getDate()+n);return isoNgay(d)};
+const cong=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return isoNgay(new Date(y,m-1,d+n))};
+const ngayChu=s=>{const[y,m,d]=s.split('-').map(Number);return['CN','T2','T3','T4','T5','T6','T7'][new Date(y,m-1,d).getDay()]+' '+d+'/'+m};
+let nho={};try{nho=JSON.parse(localStorage.getItem(KHOA))||{}}catch{}
+const loi=t=>{$('loi').textContent=t;$('loi').hidden=!t;if(t)nhac('')},nhac=t=>{$('nhac').textContent=t;$('nhac').hidden=!t};
+const tauHoa=()=>$('ltau').checked,hai=()=>$('hai').checked;
+// Tàu hỏa thì chỉ liệt kê tỉnh có ga
+const DS=Object.keys(TEN).sort((a,b)=>TEN[a].localeCompare(TEN[b],'vi'));
+const lietKe=()=>{for(const i of['di','den']){const cu=$(i).value;$(i).innerHTML=DS.filter(m=>!tauHoa()||L.coGa(m)).map(m=>`<option value="${m}">${TEN[m]}</option>`).join('');$(i).value=cu;if(!$(i).value)$(i).value=i==='di'?'8':'29'}};
+const kieu=()=>{$('ove').hidden=!KS&&!hai();for(const[a,b]of[['ngaydi','chudi'],['ngayve','chuve']])$(b).textContent=$(a).value?ngayChu($(a).value):'';
+ if(KS&&$('ngaydi').value&&$('ngayve').value>$('ngaydi').value)$('chuve').textContent+=', '+L.soDem($('ngaydi').value,$('ngayve').value)+' đêm'};
+$('ngaydi').value=iso(7);$('ngayve').value=iso(KS?8:10);$('ngaydi').min=$('ngayve').min=iso(0);
+if(KS){$('tp').innerHTML=Object.keys(L.THANH_PHO).map(t=>`<option value="${t}">`).join('');$('noi').value=nho.noi||''}
+else{if(nho.loai==='tau')$('ltau').checked=true;lietKe();$('di').value=TEN[nho.di]?nho.di:'8';$('den').value=TEN[nho.den]?nho.den:'29';lietKe()}
+// Có kết quả thì ẩn các ô. Dấu X xóa kết quả và hiện lại các ô. Nút Tàu hỏa, Xe khách luôn hiện để so hai loại
+let dangHien=false,cauDoc='';
+const hien=co=>{dangHien=co;$('nhap').hidden=$('chieu').hidden=co;$('dong').hidden=!co;$('tom').hidden=!co;$('luot').hidden=!co||$('luot').children.length<2};
+const boCau=()=>{if($('cau').value.trim()===cauDoc)$('cau').value='';kieu()};
+$('dong').onclick=()=>{$('cau').value='';loi('');nhac('');gui({ve:'xoa'});hien(false);$(KS?'noi':'di').focus()};
+for(const i of['noi','sao','di','den','mot','hai','ngayve'])$(i).addEventListener('change',boCau);
+$('ngaydi').onchange=()=>{const v=$('ngaydi').value;if(v){const it=KS?cong(v,1):v;$('ngayve').min=it;if($('ngayve').value<it)$('ngayve').value=it}boCau()};
+$('ltau').onchange=$('lxe').onchange=()=>{const a=$('di').value,b=$('den').value;
+ if(tauHoa()&&!(L.coGa(a)&&L.coGa(b))){const m=L.coGa(a)?b:a;if(dangHien){$('lxe').checked=true;return nhac(TEN[m]+' không có ga tàu, chỉ tra được xe khách.')}lietKe();nhac(TEN[m]+' không có ga tàu, bạn chọn lại nơi khác.');return kieu()}
+ lietKe();nhac('');if(dangHien)tra()};
+$('doi').onclick=()=>{const a=$('di').value;$('di').value=$('den').value;$('den').value=a;boCau()};
+const sai=t=>{hien(false);gui({ve:'xoa'});loi(t)};
+$('nhap').onsubmit=e=>{e.preventDefault();const cau=$('cau').value.trim();if(cau&&cau!==cauDoc)docLenh();else tra()};
+$('lenh').onsubmit=e=>{e.preventDefault();if($('cau').value.trim())docLenh();else $('cau').focus()};
+const luu=o=>{try{localStorage.setItem(KHOA,JSON.stringify(o))}catch{}};
+function tra(){const a=$('ngaydi').value,b=$('ngayve').value;
+ if(!a||a<iso(0))return sai(KS?'Bạn chọn ngày nhận phòng từ hôm nay trở đi.':'Bạn chọn ngày đi từ hôm nay trở đi.');
+ if(KS){const noi=$('noi').value.trim(),sao=$('sao').value;
+  if(!noi)return sai('Bạn chọn hoặc gõ nơi ở, ví dụ: Đà Nẵng.');
+  if(!b||b<=a)return sai('Ngày trả phòng phải sau ngày nhận phòng.');
+  if(L.soDem(a,b)>30)return sai('Google chỉ tra được tối đa 30 đêm.');
+  loi('');nhac('');luu({noi});const hoi=L.hoiGoogle(noi).chu;$('tom').textContent=`${noi}${hoi.startsWith('gần ')&&hoi!==noi?' ('+hoi+')':''}${sao?', '+sao+' sao':''}, ${ngayChu(a)} đến ${ngayChu(b)}, ${L.soDem(a,b)} đêm`;hien(true);gui({ve:'mo',luot:{noi,sao,ngay:a,ra:b}});return}
+ const di=$('di').value,den=$('den').value,loai=tauHoa()?'tau':'xe';
+ if(di===den)return sai('Nơi đi và nơi đến đang trùng nhau.');
+ if(hai()&&(!b||b<a))return sai('Ngày về phải từ ngày đi trở đi.');
+ loi('');nhac('');luu({di,den,loai});
+ const ds=[{loai,di,den,ngay:a}];if(hai())ds.push({loai,di:den,den:di,ngay:b});
+ $('luot').innerHTML=ds.map((l,i)=>`<button type="button" title="${TEN[l.di]} đến ${TEN[l.den]}">${i?'Lượt về':'Lượt đi'} ${ngayChu(l.ngay)}</button>`).join('');
+ const nut=[...$('luot').children],chon=i=>{nut.forEach((n,k)=>n.setAttribute('aria-pressed',k===i));gui({ve:'mo',luot:ds[i]})};
+ nut.forEach((n,i)=>n.onclick=()=>chon(i));hien(true);chon(0)}
+// App tự đọc câu, không dùng AI. Phần câu chưa nói thì lấy mặc định và ghi rõ cho người dùng thấy
+function docLenh(){const cau=$('cau').value.trim();cauDoc=cau;loi('');nhac('');const lay=[];
+ if(KS){const k=L.docKhachSan(cau);$('sao').value=['2','3','4','5'].includes(k.sao)?k.sao:'';
+  if(!k.noi)return sai('Câu chưa nói ở đâu. Bạn viết thêm nơi ở, ví dụ: khách sạn Đà Nẵng, hoặc chọn ở ô bên dưới.');
+  $('noi').value=k.noi;const a=k.ngay||iso(1),b=k.ra||cong(a,k.dem||1);if(!k.ngay)lay.push('nhận phòng '+ngayChu(a));if(!k.ra&&!k.dem)lay.push('ở 1 đêm');
+  $('ngaydi').value=a;$('ngayve').min=cong(a,1);$('ngayve').value=b}
+ else{const k=L.docTauXe(cau);if(k.loai)$(k.loai==='tau'?'ltau':'lxe').checked=true;
+  if(!k.den)return sai('Chưa đọc được nơi đến trong câu này. Bạn viết thêm nơi đến, ví dụ: đi Sài Gòn, hoặc chọn ở các ô bên dưới.');
+  let di=k.di||$('di').value;if(di===k.den)di=k.den==='29'?'8':'29';
+  const thieuGa=tauHoa()&&[di,k.den].find(m=>!L.coGa(m));if(thieuGa)$('lxe').checked=true;
+  lietKe();$('di').value=di;$('den').value=k.den;
+  const a=k.ngayDi||(k.ngayVe&&k.ngayVe<iso(1)?iso(0):iso(1));if(!k.di)lay.push('đi từ '+TEN[di]);if(!k.ngayDi)lay.push('đi ngày '+ngayChu(a));
+  $('ngaydi').value=a;$('ngayve').min=a;if($('ngayve').value<a)$('ngayve').value=a;$(k.ngayVe?'hai':'mot').checked=true;if(k.ngayVe)$('ngayve').value=k.ngayVe;
+  kieu();tra();
+  return nhac([thieuGa?TEN[thieuGa]+' không có ga tàu nên app tra xe khách.':'',lay.length?'Câu chưa nói rõ nên app lấy: '+lay.join(', ')+'.':'',k.thieu.includes('ngày về')?'Ngày về chưa rõ nên app chỉ tra lượt đi.':'',lay.length?'Cần khác thì bấm X để chọn lại.':''].filter(Boolean).join(' '))}
+ kieu();tra();if(lay.length&&$('loi').hidden)nhac('Câu chưa nói rõ nên app lấy: '+lay.join(', ')+'. Cần khác thì bấm X để chọn lại.')}
+const batDau=c=>{if(c){$('cau').value=String(c).slice(0,300);docLenh()}else gui({ve:'xoa'})};
+addEventListener('message',e=>{if(e.source!==parent||!e.data)return;if(e.data.ve==='cau')batDau(e.data.cau)});
+document.querySelectorAll('.hang').forEach(n=>n.onclick=()=>gui({ve:'hang',ten:n.dataset.hang}));
+const doCao=new ResizeObserver(()=>gui({ve:'cao',px:Math.ceil($('tren').getBoundingClientRect().height)}));doCao.observe($('tren'));
+kieu();gui({ve:'san'});
+}
+</script></body></html>
