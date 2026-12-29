@@ -66,7 +66,7 @@
     <base target="_top">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PETEC BIDICO 3.7.60</title>
+    <title>PETEC BIDICO 3.7.61</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Vue 3 CDN (Cloudflare cdnjs tốc độ cao, ổn định tại VN) -->
@@ -1093,19 +1093,62 @@
             text-align: left;
         }
         @media (max-width: 760px) {
+            .water-home {
+                padding: 10px 10px 14px !important;
+            }
             .water-home .stage {
-                padding-top: 16px;
-                gap: 24px;
+                padding-top: 4px !important;
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 8px 6px !important;
+                align-items: start;
+                align-content: space-evenly;
+                min-height: calc(100dvh - 70px);
             }
-            .water-home nav {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+            .water-home .phan-he,
+            .water-home .ben,
+            .water-home .phong {
+                display: contents !important;
             }
-            .water-home .drop {
-                width: min(100%, 180px);
+            .water-home .drop,
+            .water-home .phong .drop,
+            .water-home .ben .drop {
+                width: 100%;
+                max-width: 112px;
+                margin: 0 !important;
+                justify-self: center;
             }
+            .water-home .orb,
             .water-home .phong .orb {
-                width: min(100%, 180px);
+                width: 64px;
+                height: 64px;
+                margin: 0 auto;
             }
+            .water-home .phan-he .drop:nth-child(1) { grid-column: 1; grid-row: 1; }
+            .water-home .phan-he .drop:nth-child(2) { grid-column: 2; grid-row: 1; }
+            .water-home .phan-he .drop:nth-child(3) { grid-column: 3; grid-row: 1; }
+            .water-home .ben .drop:nth-child(1)     { grid-column: 1; grid-row: 2; }
+            .water-home .ben .drop:nth-child(2)     { grid-column: 3; grid-row: 2; }
+            .water-home .search                     { grid-column: 1 / -1; grid-row: 3; width: 100%; margin: 2px 0; }
+            .water-home .phong .drop:nth-child(1)   { grid-column: 1; grid-row: 4; }
+            .water-home .phong .drop:nth-child(2)   { grid-column: 3; grid-row: 4; }
+            .water-home .phong .drop:nth-child(3)   { grid-column: 1; grid-row: 5; }
+            .water-home .phan-he .drop:nth-child(4) { grid-column: 2; grid-row: 5; }
+            .water-home .phong .drop:nth-child(4)   { grid-column: 3; grid-row: 5; }
+            .water-home .ben .drop strong,
+            .water-home .ben .drop + .drop strong,
+            .water-home .ben .drop[data-hinh=luat] strong {
+                left: 0 !important;
+                font-size: 11.5px;
+                letter-spacing: 0;
+            }
+            .water-home .drop strong {
+                font-size: 11.5px;
+                line-height: 1.2;
+                margin-top: 3px;
+                display: block;
+            }
+            .water-home .drop small,
             .water-home .brand b {
                 display: none;
             }
@@ -16326,6 +16369,7 @@
                         if (d.luat === 'khoa') { khoaNha.value = !!d.mo; return; }
                         if (d.ten === 'moBanGocLuat') { moGocLuat(...(d.ds || [])); return; }
                         if (d.ten === 'hoiGoogle') { moGoogle(...(d.ds || [])); return; }
+                        if (d.ten === 'taoMindMapLuat') { activePortal.value = 'docs'; openMindMapFromAiText(...(d.ds || [])); return; }
                         if (d.luat !== 'goi' || !VIEC_LUAT.includes(d.ten)) return;
                         const tra = { luat: 'tra', so: d.so };
                         try {

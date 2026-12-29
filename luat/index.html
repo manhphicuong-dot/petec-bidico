@@ -101,7 +101,7 @@ body:not(.da-hoi) #ve{filter:url(#be-tong)}#ve svg{stroke-width:1.75}#ve .dia{fi
 <feBlend in="mau" in2="mang" mode="multiply"/><feBlend in2="min" mode="multiply"/><feBlend in2="sang" mode="multiply" result="khoi"/><feMerge result="than"><feMergeNode in="khoi"/><feMergeNode in="lo"/></feMerge><feComposite in="than" in2="SourceAlpha" operator="in" result="chu"/>
 <feGaussianBlur in="SourceAlpha" stdDeviation="1"/><feOffset dx="1" dy="1.800" result="b"/><feFlood class="bong-xi"/><feComposite in2="b" operator="in" result="bong"/><feMerge><feMergeNode in="bong"/><feMergeNode in="chu"/></feMerge></filter></svg>
 <main>
-<div id="dau"><h1><button id="ve" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="dia" d="M2.200 14.500h6.600a3.300 3.300 0 0 1-6.600 0zM15.200 14.500h6.600a3.300 3.300 0 0 1-6.600 0z"/><path d="M12 5v15.500M7.500 20.500h9M4.500 7.500C7 7.500 9.500 6.500 12 6.500s5 1 7.500 1M5.500 7.500l-3.300 7h6.600zM18.500 7.500l-3.300 7h6.600zM2.200 14.500a3.300 3.300 0 0 0 6.600 0M15.200 14.500a3.300 3.300 0 0 0 6.600 0"/><circle cx="12" cy="4" r="1.300"/></svg>TRA CỨU LUẬT</button></h1><button id="moi" type="button" hidden>Chuyện mới</button></div>
+<div id="dau"><h1><button id="ve" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="dia" d="M2.200 14.500h6.600a3.300 3.300 0 0 1-6.600 0zM15.200 14.500h6.600a3.300 3.300 0 0 1-6.600 0z"/><path d="M12 5v15.500M7.500 20.500h9M4.500 7.500C7 7.500 9.500 6.500 12 6.500s5 1 7.500 1M5.500 7.500l-3.300 7h6.600zM18.500 7.500l-3.300 7h6.600zM2.200 14.500a3.300 3.300 0 0 0 6.600 0M15.200 14.500a3.300 3.300 0 0 0 6.600 0"/><circle cx="12" cy="4" r="1.300"/></svg>TRA CỨU LUẬT</button></h1><div style="display:flex;gap:8px;align-items:center"><button id="mmAll" type="button" hidden>🗺️ Sơ đồ tư duy cả đoạn</button><button id="moi" type="button" hidden>Chuyện mới</button></div></div>
 <section id="kq" hidden></section>
 <div id="o"><form id="f"><textarea id="q" rows="1" aria-label="Câu hỏi" placeholder="Bạn muốn hỏi gì?"></textarea><button id="hoi" aria-label="Hỏi"></button></form>
 <fieldset id="nhom"><legend>Hỏi trong nhóm, chọn được nhiều nhóm</legend><button id="them" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Thêm văn bản luật</button></fieldset><section id="ds" class="ds" aria-label="Văn bản trong nhóm" hidden></section></div>
@@ -266,11 +266,13 @@ function ketThuc(L, tl, ds, choPhep) {
   // Tình trạng hiệu lực chỉ nhắc một lần cho mỗi văn bản trong một cuộc trò chuyện
   L.vb.filter(v => v.tinh_trang === 'chua_xac_nhan' && !chuyen.some(x => x.vb.includes(v))).forEach(v => { const tt = tinhTrang(v);
     L.can.after(el('p', `${tenVb(v)}: ${tt === 'phan' ? 'đã bị thay đổi một phần, bạn xem thêm văn bản sửa đổi trước khi áp dụng.' : tt ? `${TINH_TRANG[tt].toLowerCase()}, theo Google ngày ${ngay(v.hieu_luc_ngay)}.` : 'chưa xác nhận được còn hiệu lực hay không.'} ${v.ghi_chu_tinh_trang}`, tt === 'phan' ? 'nho canh' : 'nho')); });
-  L.xong = true; L.tl = tl; L.trich = k.dung; chuyen.push(L); veCham(L);
+  L.xong = true; L.tl = tl; L.trich = k.dung; chuyen.push(L); $('mmAll').hidden = false; veCham(L);
 }
 function veCham(L) {
+  const mm = el('button', '🗺️ Tạo sơ đồ tư duy'); mm.type = 'button';
+  mm.onclick = () => goi('taoMindMapLuat', `Câu hỏi: ${L.cau}\n\nTrả lời:\n${L.tl}`, String(L.cau || 'Sơ đồ tư duy luật').slice(0, 80));
   L.cham.replaceChildren(el('span', 'Câu trả lời này'), ...['Đúng', 'Sai'].map(v => { const b = el('button', v); b.type = 'button'; b.setAttribute('aria-pressed', L.kq === v);
-    b.onclick = () => { L.kq = v; if (L.ghi) L.ghi.cham = v; else nk.push(L.ghi = { cau: L.cau, tl: L.tl, trich: L.trich, truoc: chuyen.slice(0, chuyen.indexOf(L)).map(x => x.cau), cham: v }); try { localStorage.setItem('cham-luat', JSON.stringify(nk)); } catch {} veCham(L); }; return b; }));
+    b.onclick = () => { L.kq = v; if (L.ghi) L.ghi.cham = v; else nk.push(L.ghi = { cau: L.cau, tl: L.tl, trich: L.trich, truoc: chuyen.slice(0, chuyen.indexOf(L)).map(x => x.cau), cham: v }); try { localStorage.setItem('cham-luat', JSON.stringify(nk)); } catch {} veCham(L); }; return b; }), mm);
   if (!L.kq) return;
   const c = el('button', `Chép ${nk.length} câu đã chấm`); c.type = 'button';
   c.onclick = async () => { try { await navigator.clipboard.writeText(nk.map((x, i) => `${i + 1}. [${x.cham}] ${x.cau}${x.truoc?.length ? `\n(hỏi tiếp sau: ${x.truoc.join(' / ')})` : ''}\n${x.tl}`).join('\n\n')); c.textContent = 'Đã chép'; } catch { c.textContent = 'Trình duyệt không cho chép'; } };
@@ -363,7 +365,12 @@ const cao = () => { const q = $('q'); q.style.height = '45px'; q.style.height = 
 $('q').oninput = cao;
 $('f').onsubmit = e => { e.preventDefault(); dangHoi ? dung() : hoi($('q').value.trim()); };
 $('q').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!dangHoi) $('f').requestSubmit(); } };
-$('ve').onclick = $('moi').onclick = () => { if (dangHoi) dung(); chuyen = []; cuoi = null; $('kq').replaceChildren(); $('kq').hidden = $('moi').hidden = true; document.body.classList.remove('da-hoi'); $('q').value = ''; $('q').placeholder = 'Bạn muốn hỏi gì?'; cao(); $('q').focus(); };
+$('ve').onclick = $('moi').onclick = () => { if (dangHoi) dung(); chuyen = []; cuoi = null; $('kq').replaceChildren(); $('kq').hidden = $('moi').hidden = $('mmAll').hidden = true; document.body.classList.remove('da-hoi'); $('q').value = ''; $('q').placeholder = 'Bạn muốn hỏi gì?'; cao(); $('q').focus(); };
+$('mmAll').onclick = () => {
+  if (!chuyen.length) return;
+  const noiDung = chuyen.map((x, idx) => `Câu ${idx + 1}: ${x.cau}\nTrả lời:\n${x.tl}`).join('\n\n---\n\n');
+  goi('taoMindMapLuat', noiDung, String(chuyen[0].cau || 'Sơ đồ tư duy hội thoại luật').slice(0, 80));
+};
 let muonDs = false; // đã bấm chọn nhóm khi văn bản còn đang tải
 const bat = () => document.querySelectorAll('#nhom input').forEach(r => { r.checked = r.value ? chon.includes(r.value) : !chon.length; });
 function veNhom() {
@@ -417,6 +424,10 @@ function veDs(moMa) {
       if (v.link_goc?.length) them(v.trang_goc ? `Đọc lại ${t.length} trang này` : 'Đọc lại cả văn bản', 'chinh', () => moThem(v));
     }
     if (v.link_goc?.length) them('Mở bản gốc', '', () => goi('moBanGocLuat', [...v.link_goc], 0, tenVb(v), 1));
+    them('🗺️ Sơ đồ tư duy', '', () => {
+      const dsMuc = kho.filter(d => d.ma_vb === v.ma).slice(0, 120).map(d => [d.ngu_canh, (d.dong[0] && d.dong[0].trich_dan), (d.dong[0] && d.dong[0].chu)].filter(Boolean).join(' — ')).join('\n');
+      goi('taoMindMapLuat', `${tenVb(v)} — ${v.ten}\n\n${dsMuc || v.ten}`, tenVb(v));
+    });
     them('Kiểm tra hiệu lực văn bản', '', () => goi('hoiGoogle', ThemLuat.cauHoiGoogle(v.so_hieu ? tenVb(v) : v.loai, v.ten), { id: v.id_file || '', ten: tenVb(v), da: !!v.da_thay_the }));
     // Nút "Đã bị thay thế" nằm trong khung Google. Ở đây chỉ còn nút đưa văn bản đã loại trở lại
     if (v.id_file && v.da_thay_the) them('Bạn muốn dùng lại không?', '', async e => {
