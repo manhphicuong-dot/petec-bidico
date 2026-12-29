@@ -10,12 +10,16 @@ function initKhoiNuoc(luoi) {
     'khong-mau': [[128, 127, 124], [176, 174, 170], [240, 238, 234]],   // nước trong, như giọt Quay lại
     'giao-viec': [[180, 84, 154], [214, 128, 190], [255, 222, 244]],
     'xang-dau': [[220, 110, 60], [246, 150, 104], [255, 230, 212]], 'ke-toan': [[70, 150, 94], [114, 190, 134], [220, 248, 226]],
+    'luat': [[122, 30, 54], [162, 56, 82], [250, 206, 212]],
   };
   const NHA = -126 * Math.PI / 180, LE = 4;   // hướng đèn ban đầu (trên, trái); lề quanh khối trong ảnh (px)
   const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const quay = (d) => Math.atan2(Math.sin(d), Math.cos(d));
   const lang = matchMedia('(prefers-reduced-motion: reduce)');
-  const khoi = [...luoi.querySelectorAll('.khoi')].map((el, i) => {
+  const sel = luoi.classList.contains('stage') ? '.drop' : '.khoi';
+  const khoi = [...luoi.querySelectorAll(sel)].map((el, i) => {
+    for (const old of el.querySelectorAll(':scope > .bong, :scope > .than, :scope > .den, :scope > .vet')) old.remove();
+    if (!el.dataset.mau && el.dataset.hinh) el.dataset.mau = el.dataset.hinh;
     el.insertAdjacentHTML('afterbegin', '<span class="bong"><i></i></span><canvas class="than"></canvas>' + '<canvas class="den"></canvas>'.repeat(4) + '<svg class="vet" aria-hidden="true"><path/><path/><path/></svg>');
     const q = (s) => [...el.querySelectorAll(s)];
     return { el, i, than: q('.than')[0], den: q('.den'), vet: q('.vet path'), svg: q('.vet')[0], bong: q('.bong i')[0], a: NHA, to: NHA, len: 1, lenTo: 1 };
@@ -144,6 +148,29 @@ function initKhoiNuoc(luoi) {
   const di = () => { if (!raf) { truoc = performance.now(); raf = requestAnimationFrame(khung); } };
   const chuot = (e) => { if (lang.matches || e.pointerType === 'touch') return; mx = e.clientX; my = e.clientY; ngam = true; di(); };
   const nghi = () => { khoi.forEach((o) => { o.to = NHA; o.lenTo = 1; }); ngam = false; di(); };
+  const nghieng = (e) => {
+    if (lang.matches || e.gamma == null || e.beta == null) return;
+    const gx = Math.max(-35, Math.min(35, e.gamma)) / 35;
+    const gy = Math.max(-35, Math.min(35, (e.beta - 35))) / 35;
+    if (Math.hypot(gx, gy) < 0.08) return;
+    const g = Math.atan2(-gy, -gx);
+    khoi.forEach((o) => { o.to = g; o.lenTo = 1.25; });
+    ngam = false;
+    di();
+  };
+  let daXinNghieng = false;
+  const xinNghieng = () => {
+    if (daXinNghieng) return;
+    daXinNghieng = true;
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      DeviceOrientationEvent.requestPermission().then((st) => { if (st === 'granted') addEventListener('deviceorientation', nghieng, { passive: true }); }).catch(() => {});
+    }
+  };
+  if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+    addEventListener('deviceorientation', nghieng, { passive: true });
+  } else if (typeof DeviceOrientationEvent !== 'undefined') {
+    addEventListener('pointerdown', xinNghieng, { passive: true, once: true });
+  }
   let veRaf = 0;
   const veDan = () => {
     cancelAnimationFrame(veRaf);
@@ -167,7 +194,7 @@ function initKhoiNuoc(luoi) {
   let hen = 0; const veHet = () => { clearTimeout(hen); hen = setTimeout(veDan, khoi[0].P ? 90 : 0); };
   const ro = new ResizeObserver(veHet); ro.observe(luoi);
   addEventListener('pointermove', chuot, { passive: true }); document.documentElement.addEventListener('pointerleave', nghi);
-  return () => { cancelAnimationFrame(raf); cancelAnimationFrame(veRaf); clearTimeout(hen); ro.disconnect(); removeEventListener('pointermove', chuot); document.documentElement.removeEventListener('pointerleave', nghi); };
+  return () => { cancelAnimationFrame(raf); cancelAnimationFrame(veRaf); clearTimeout(hen); ro.disconnect(); removeEventListener('pointermove', chuot); removeEventListener('deviceorientation', nghieng); removeEventListener('pointerdown', xinNghieng); document.documentElement.removeEventListener('pointerleave', nghi); };
 }
 
 function prewarmKhoiNuoc(dsPhong) {
@@ -242,7 +269,11 @@ function prewarmKhoiNuoc(dsPhong) {
       let s = 0; P.forEach((v, j) => { if (j) s += Math.hypot(v[0] - P[j - 1][0], v[1] - P[j - 1][1]); v.s = v[4] = s; });
       CACHE.set(cKey, { W, H, r, P: P.map((v) => [...v]), dai: s, day: Math.min(6.5, Math.min(w, h) * 0.032), nua: Math.min(0.5 * Math.min(w, h), 96), clip, bg: `rgb(${toi.map((v) => Math.round(v * 0.72 * 255))})`, cv });
     }
-    window.__khoiPrewarmTimer = setTimeout(chayMot, 16);
+    const henSau = () => {
+      if (typeof requestIdleCallback === 'function') window.__khoiPrewarmTimer = requestIdleCallback(chayMot, { timeout: 250 });
+      else window.__khoiPrewarmTimer = setTimeout(chayMot, 55);
+    };
+    henSau();
   };
-  window.__khoiPrewarmTimer = setTimeout(chayMot, 260);
+  window.__khoiPrewarmTimer = setTimeout(chayMot, 1100);
 }

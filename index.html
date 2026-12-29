@@ -66,7 +66,7 @@
     <base target="_top">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PETEC BIDICO 3.7.66</title>
+    <title>PETEC BIDICO 3.7.68</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Vue 3 CDN (Cloudflare cdnjs tốc độ cao, ổn định tại VN) -->
@@ -644,7 +644,7 @@
         html[data-web="1"] .water-home .bead { display: none !important; }
         html[data-web="1"] .water-home *,
         html[data-web="1"] .water-home *::before,
-        html[data-web="1"] .water-home *::after { animation: none !important; transition: none !important; }
+        html[data-web="1"] .water-home *::after { animation: none !important; }
         .water-home .phong .orb {
             width: min(100%, 23.500vh, 270px);
             margin: 0 auto;
@@ -1130,36 +1130,34 @@
                 justify-content: space-between;
                 align-items: flex-start;
                 text-align: left;
-                padding: 11px 10px 10px;
+                padding: 12px 11px 11px;
                 border-radius: 26px;
-                overflow: hidden;
-                background: linear-gradient(155deg, rgba(255, 255, 255, .48) 0%, rgba(210, 214, 222, .28) 55%, rgba(255, 255, 255, .42) 100%);
-                box-shadow: 0 6px 16px rgba(20, 24, 34, .22), 0 0 0 1.5px rgba(255, 255, 255, .52), inset 2px 3px 6px rgba(255, 255, 255, .85), inset -2px -3px 6px rgba(30, 35, 45, .18);
-                backdrop-filter: blur(4px);
+                background: none;
+                overflow: visible;
             }
-            .water-home .drop[data-hinh="cong-van"]   { background: linear-gradient(155deg, rgba(96, 165, 250, .42), rgba(59, 130, 246, .26)); }
-            .water-home .drop[data-hinh="trinh-ky"]   { background: linear-gradient(155deg, rgba(244, 114, 136, .42), rgba(225, 29, 72, .24)); }
-            .water-home .drop[data-hinh="thanh-toan"] { background: linear-gradient(155deg, rgba(77, 182, 172, .42), rgba(13, 148, 136, .25)); }
-            .water-home .drop[data-hinh="cai-dat"]    { background: linear-gradient(155deg, rgba(167, 139, 250, .42), rgba(109, 40, 217, .24)); }
-            .water-home .drop[data-hinh="luat"]       { background: linear-gradient(155deg, rgba(225, 75, 105, .44), rgba(136, 19, 55, .28)); }
-            .water-home .drop[data-hinh="giao-viec"]  { background: linear-gradient(155deg, rgba(232, 121, 249, .42), rgba(162, 28, 175, .24)); }
-            .water-home .drop[data-hinh="hanh-chinh"] { background: linear-gradient(155deg, rgba(251, 191, 36, .44), rgba(217, 119, 6, .26)); }
-            .water-home .drop[data-hinh="xi-mang"]    { background: linear-gradient(155deg, rgba(148, 163, 184, .42), rgba(71, 85, 105, .26)); }
-            .water-home .drop[data-hinh="xang-dau"]   { background: linear-gradient(155deg, rgba(251, 146, 60, .46), rgba(234, 88, 12, .28)); }
-            .water-home .drop[data-hinh="ke-toan"]    { background: linear-gradient(155deg, rgba(74, 222, 128, .44), rgba(22, 163, 74, .26)); }
-            .water-home .drop::before {
-                content: "";
+            .water-home .drop > canvas {
                 position: absolute;
-                left: 10%;
-                top: 6%;
-                width: 66%;
-                height: 16%;
-                border-radius: 99px;
-                background: linear-gradient(180deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0));
+                left: -4px;
+                top: -4px;
+                width: calc(100% + 8px);
+                height: calc(100% + 8px);
+                max-width: none;
                 pointer-events: none;
+                z-index: 0;
             }
+            .water-home .drop > .den { opacity: 0; z-index: 2; }
+            .water-home .drop > .bong { position: absolute; inset: -90px; pointer-events: none; z-index: 0; }
+            .water-home .drop > .bong i { position: absolute; inset: 93px; opacity: .6; filter: blur(12px); will-change: translate; }
+            :root[data-theme=dark] .water-home .drop > .bong i { opacity: .75; filter: brightness(.22) blur(12px); }
+            .water-home .drop > .vet { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #fff; pointer-events: none; z-index: 3; }
+            .water-home .drop > .vet path:nth-child(1) { opacity: .2; }
+            .water-home .drop > .vet path:nth-child(2) { opacity: .38; }
+            .water-home .drop > .vet path:nth-child(3) { opacity: .72; }
+            .water-home .drop > strong { position: relative; z-index: 1; color: #17191d; text-shadow: 0 1px 1px rgba(255, 255, 255, .35); }
             .water-home .orb,
             .water-home .phong .orb {
+                position: relative;
+                z-index: 1;
                 width: 30px !important;
                 height: 30px !important;
                 margin: 0 !important;
@@ -1182,7 +1180,7 @@
                 width: 28px !important;
                 height: 28px !important;
                 stroke: #fff;
-                filter: drop-shadow(0 1px 2px rgba(20, 30, 50, .4));
+                filter: drop-shadow(0 1px 3px rgba(20, 40, 80, .4));
             }
             .water-home .phan-he .drop:nth-child(1) { grid-column: 1; grid-row: 1; }
             .water-home .phan-he .drop:nth-child(2) { grid-column: 2; grid-row: 1; }
@@ -5690,8 +5688,8 @@
                         <button type="button" @click="settingSubTab = 'vpp'"
                             :class="settingSubTab === 'vpp' ? 'border-sky-500 text-sky-700 bg-sky-50/50 font-bold' : 'border-transparent text-slate-500 hover:bg-slate-50'"
                             class="flex-1 py-3.5 border-b-2 transition-all flex items-center justify-center gap-2 text-[13px] cursor-pointer">
-                            <i class="fa-solid fa-box-open"></i>
-                            <span>Văn Phòng Phẩm</span>
+                            <i class="fa-solid fa-sitemap"></i>
+                            <span>Luồng Phê Duyệt</span>
                         </button>
                         <button v-if="currentUser?.role === 'admin'" type="button" @click="settingSubTab = 'capnhat'"
                             :class="settingSubTab === 'capnhat' ? 'border-sky-500 text-sky-700 bg-sky-50/50 font-bold' : 'border-transparent text-slate-500 hover:bg-slate-50'"
@@ -5704,8 +5702,64 @@
                     <div class="flex-1 min-h-0 overflow-y-auto app-scroll p-6">
                         <!-- Thẻ 4: quản trị đăng bản cập nhật, nội dung do cap-nhat.js vẽ -->
                         <div v-if="settingSubTab === 'capnhat' && currentUser?.role === 'admin'" key="cap-nhat" :ref="ganCapNhat" class="max-w-4xl"></div>
-                        <!-- Thẻ 5: ai được duyệt văn phòng phẩm, nội dung do van-phong-pham/bao.js vẽ -->
-                        <div v-else-if="settingSubTab === 'vpp'" key="vpp" :ref="ganVpp" class="max-w-4xl"></div>
+                        <!-- Thẻ 5: Luồng Phê Duyệt cố định cho các nghiệp vụ & Văn phòng phẩm -->
+                        <div v-else-if="settingSubTab === 'vpp'" key="vpp" class="max-w-4xl space-y-5">
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                                            <i class="fa-solid fa-sitemap text-sky-600"></i> CẤU HÌNH LUỒNG PHÊ DUYỆT CỐ ĐỊNH
+                                        </h3>
+                                        <p class="text-xs text-slate-500 mt-0.5">Quy định từng bước duyệt: chọn Cấp duyệt trước rồi chỉ định người cụ thể trong cấp đó.</p>
+                                    </div>
+                                    <button type="button" @click="saveApprovalFlowsUI"
+                                        class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                                        <i class="fa-solid fa-floppy-disk"></i> Lưu Luồng Phê Duyệt
+                                    </button>
+                                </div>
+
+                                <div class="flex flex-wrap gap-2 border-b border-slate-100 pb-3">
+                                    <button v-for="[fk, flabel] in [['nghiPhep','Đơn xin nghỉ phép'],['thanhToan','Đề xuất thanh toán / Phê duyệt chung']]" :key="fk" type="button"
+                                        @click="activeFlowKey = fk"
+                                        :class="activeFlowKey === fk ? 'bg-sky-600 text-white border-sky-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'"
+                                        class="px-3.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer transition-all">{{ flabel }}</button>
+                                </div>
+
+                                <div class="space-y-2.5">
+                                    <div v-for="(step, sIdx) in (approvalFlows[activeFlowKey] || [])" :key="sIdx"
+                                        class="flex flex-wrap items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70">
+                                        <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold shrink-0">Luồng {{ sIdx + 1 }}</span>
+                                        <select v-model="step.cap" @change="onFlowCapChange(step)"
+                                            class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 min-w-[210px]">
+                                            <option value="tp_gui">Trưởng phòng của người gửi</option>
+                                            <option value="bod">Ban Tổng Giám Đốc (Cấp 0–2)</option>
+                                            <option value="tp">Trưởng phòng (Cấp 3)</option>
+                                            <option value="pp">Phó phòng (Cấp 4)</option>
+                                            <option value="custom">Chỉ định nhân sự bất kỳ</option>
+                                        </select>
+                                        <select v-if="step.cap !== 'tp_gui'" v-model="step.userId"
+                                            class="flex-1 min-w-[220px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-800">
+                                            <option value="">-- Bất kỳ ai thuộc cấp này --</option>
+                                            <option v-for="emp in employeesByCap(step.cap)" :key="emp.email || emp.name" :value="emp.email || emp.name">
+                                                {{ emp.name }} — {{ emp.role || 'Nhân sự' }}{{ emp.department ? ', ' + emp.department : '' }}
+                                            </option>
+                                        </select>
+                                        <span v-else class="flex-1 text-xs text-slate-500 italic">Tự động gửi tới Trưởng/Phó phòng của người tạo đơn</span>
+                                        <div class="flex items-center gap-1 shrink-0">
+                                            <button type="button" :disabled="sIdx === 0" @click="moveFlowStep(activeFlowKey, sIdx, -1)" class="px-2 py-1 rounded border border-slate-300 bg-white text-xs disabled:opacity-40 cursor-pointer">↑</button>
+                                            <button type="button" :disabled="sIdx === (approvalFlows[activeFlowKey] || []).length - 1" @click="moveFlowStep(activeFlowKey, sIdx, 1)" class="px-2 py-1 rounded border border-slate-300 bg-white text-xs disabled:opacity-40 cursor-pointer">↓</button>
+                                            <button type="button" :disabled="(approvalFlows[activeFlowKey] || []).length <= 1" @click="removeFlowStep(activeFlowKey, sIdx)" class="px-2 py-1 rounded border border-rose-200 bg-white text-rose-600 text-xs disabled:opacity-40 cursor-pointer">Xóa</button>
+                                        </div>
+                                    </div>
+                                    <button type="button" @click="addFlowStep(activeFlowKey)"
+                                        class="px-3.5 py-2 rounded-lg border border-dashed border-sky-400 text-sky-700 hover:bg-sky-50 text-xs font-bold cursor-pointer">
+                                        + Thêm luồng duyệt
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div :ref="ganVpp"></div>
+                        </div>
                         <!-- Thẻ 1: Thông Tin Công Ty (dùng cho hợp đồng) -->
                         <div v-else-if="settingSubTab === 'company'" class="max-w-4xl space-y-5">
                             <div class="bg-orange-50/50 p-5 rounded-xl border border-orange-200/80 shadow-xs space-y-4">
@@ -13927,6 +13981,10 @@
                                         if (emp && emp.staffCode) histSet.add(String(emp.staffCode).trim().toUpperCase());
                                     }
                                     usedStaffCodes.value = Array.from(histSet);
+                                    if (res.approvalFlows && typeof res.approvalFlows === 'object') {
+                                        if (Array.isArray(res.approvalFlows.nghiPhep) && res.approvalFlows.nghiPhep.length) approvalFlows.value.nghiPhep = res.approvalFlows.nghiPhep;
+                                        if (Array.isArray(res.approvalFlows.thanhToan) && res.approvalFlows.thanhToan.length) approvalFlows.value.thanhToan = res.approvalFlows.thanhToan;
+                                    }
                                     if (!formDoc.value.luuY) {
                                         const firstEmpName = (res.employeesFull && res.employeesFull.length > 0)
                                             ? res.employeesFull[0].name
@@ -13978,7 +14036,8 @@
                                 })).sort((a, b) => a.level - b.level),
                                 usedStaffCodes: usedStaffCodes.value,
                                 companyName: (companyName.value || '').trim(),
-                                companyInfo: { ...(companyInfoForm.value || {}) }
+                                companyInfo: { ...(companyInfoForm.value || {}) },
+                                approvalFlows: JSON.parse(JSON.stringify(approvalFlows.value || {}))
                             };
                             await callAppScript('saveSettingsData', payload);
                             await fetchSettingsData();
@@ -13987,6 +14046,44 @@
                             console.error('Error saving settings:', e);
                             showAlert('Lỗi lưu cài đặt: ' + e.message, 'Lỗi', 'error');
                             return false;
+                        }
+                    };
+
+                    const activeFlowKey = ref('nghiPhep');
+                    const approvalFlows = ref({
+                        nghiPhep: [{ cap: 'tp_gui', userId: '' }, { cap: 'bod', userId: '' }],
+                        thanhToan: [{ cap: 'tp_gui', userId: '' }, { cap: 'bod', userId: '' }]
+                    });
+                    const employeesByCap = (cap) => {
+                        const list = settingsRows.value.employees || [];
+                        return list.filter(e => {
+                            if (!e || !e.name) return false;
+                            const lv = Number(e.level);
+                            if (cap === 'bod') return !isNaN(lv) && lv >= 0 && lv <= 2;
+                            if (cap === 'tp') return lv === 3;
+                            if (cap === 'pp') return lv === 4;
+                            return true;
+                        });
+                    };
+                    const onFlowCapChange = (step) => { if (step) step.userId = ''; };
+                    const addFlowStep = (key) => {
+                        if (!approvalFlows.value[key]) approvalFlows.value[key] = [];
+                        approvalFlows.value[key].push({ cap: 'bod', userId: '' });
+                    };
+                    const removeFlowStep = (key, idx) => {
+                        const arr = approvalFlows.value[key];
+                        if (Array.isArray(arr) && arr.length > 1) arr.splice(idx, 1);
+                    };
+                    const moveFlowStep = (key, idx, dir) => {
+                        const arr = approvalFlows.value[key];
+                        const to = idx + dir;
+                        if (!Array.isArray(arr) || to < 0 || to >= arr.length) return;
+                        const [item] = arr.splice(idx, 1);
+                        arr.splice(to, 0, item);
+                    };
+                    const saveApprovalFlowsUI = async () => {
+                        if (await saveSettingsData()) {
+                            showAlert('Đã lưu cấu hình Luồng Phê Duyệt cố định!', 'Thành Công', 'success');
                         }
                     };
 
@@ -14056,6 +14153,17 @@
                         };
                     };
 
+                    const scrollSettingsToTop = () => {
+                        nextTick(() => {
+                            const main = document.querySelector('main');
+                            if (main) {
+                                main.querySelectorAll('.app-scroll').forEach(el => el.scrollTo({ top: 0, behavior: 'smooth' }));
+                                main.scrollTo({ top: 0, behavior: 'smooth' });
+                            }
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        });
+                    };
+
                     const editDepartmentRow = (idx) => {
                         const d = departmentsList.value[idx];
                         if (!d) return;
@@ -14064,6 +14172,7 @@
                             code: d.code || '',
                             name: d.name || ''
                         };
+                        scrollSettingsToTop();
                     };
 
                     const saveDepartmentUI = async () => {
@@ -14109,6 +14218,7 @@
                         const p = positionsCatalog.value[idx];
                         if (!p) return;
                         positionForm.value = { editIndex: idx, level: p.level, title: p.title || '' };
+                        scrollSettingsToTop();
                     };
 
                     const savePositionUI = async () => {
@@ -14212,17 +14322,21 @@
                         const emp = settingsRows.value.employees[idx];
                         if (!emp) return;
                         const matchedUser = getUserPermForEmployee(emp);
-                        const lv = emp.level !== undefined && emp.level !== null ? String(emp.level) : '';
+                        const deptByName = departmentsList.value.find(d => String(d.name || '').trim().toLowerCase() === String(emp.department || '').trim().toLowerCase());
+                        const deptCode = emp.deptCode || (matchedUser ? matchedUser.deptCode : '') || (deptByName ? deptByName.code : '');
                         const roleTitle = String(emp.role || '').trim();
+                        const posMatch = positionsCatalog.value.find(p => String(p.title || '').trim().toLowerCase() === roleTitle.toLowerCase());
+                        const lv = emp.level !== undefined && emp.level !== null && emp.level !== '' ? String(emp.level) : (posMatch ? String(posMatch.level) : '');
+                        const matchedPosTitle = posMatch ? posMatch.title : roleTitle;
                         newEmployee.value = {
                             editIndex: idx,
                             name: emp.name || '',
                             phone: emp.phone || '',
                             email: emp.email || (matchedUser ? matchedUser.email : ''),
-                            department: emp.department || '',
-                            deptCode: emp.deptCode || (matchedUser ? matchedUser.deptCode : ''),
-                            role: roleTitle,
-                            roleKey: (lv !== '' && roleTitle) ? `${lv}::${roleTitle}` : '',
+                            department: emp.department || (deptByName ? deptByName.name : ''),
+                            deptCode,
+                            role: matchedPosTitle,
+                            roleKey: (lv !== '' && matchedPosTitle) ? `${lv}::${matchedPosTitle}` : '',
                             level: lv,
                             staffCode: emp.staffCode || (matchedUser ? matchedUser.staffCode : ''),
                             authRole: matchedUser ? (matchedUser.role === 'admin' ? 'admin' : 'staff') : 'staff',
@@ -14241,6 +14355,7 @@
                                 canSettings: matchedUser ? Boolean(matchedUser.permissions?.canSettings) : false
                             }
                         };
+                        scrollSettingsToTop();
                     };
 
                     const generateUniqueStaffCode = (deptCode, level) => {
@@ -14262,6 +14377,10 @@
                     const onNewEmployeeDeptChange = () => {
                         const dept = departmentsList.value.find(d => d.code === newEmployee.value.deptCode);
                         newEmployee.value.department = dept ? dept.name : '';
+                        if (newEmployee.value.editIndex >= 0 && newEmployee.value.level !== '') {
+                            newEmployee.value.staffCode = generateUniqueStaffCode(newEmployee.value.deptCode, newEmployee.value.level);
+                            return;
+                        }
                         newEmployee.value.role = '';
                         newEmployee.value.roleKey = '';
                         newEmployee.value.level = '';
@@ -16116,8 +16235,12 @@
                             stopHomeEffects();
                             const nha = stage.closest('.water-home');
                             if (typeof window.initRon === 'function' && !nha.querySelector('.ron')) window.initRon(nha);
-                            if (typeof window.initNozzle === 'function') _stopNozzle = window.initNozzle(stage);
-                            if (typeof window.initLight === 'function') _stopLight = window.initLight(stage);
+                            if (window.innerWidth <= 760 && typeof window.initKhoiNuoc === 'function') {
+                                _stopLight = window.initKhoiNuoc(stage);
+                            } else {
+                                if (typeof window.initNozzle === 'function') _stopNozzle = window.initNozzle(stage);
+                                if (typeof window.initLight === 'function') _stopLight = window.initLight(stage);
+                            }
                             prewarmPhong();
                         });
                     };
@@ -19648,7 +19771,7 @@
                         toggleFolder, expandAllFolders, collapseAllFolders, getAllDescendantFolderCodes, renameFolderUI, deleteFolderUI, deleteDocumentUI, getDocumentsForFolder, getDocumentsForFolderRecursive, openDocumentFile, copyToClipboard, openExternalAi, showMindMapColorPicker, mindMapColorPresets, applyMindMapNodeColor, applyMindMapCustomColor, mindMapViewMode, backToMindMapsList, openedMindMapTabs, activeMindMapTabId, activeMindMapTabObj, mindMapCanvasRef, savedMindMaps, loadingSavedMindMaps, savingMindMap, mindMapSearchQuery, mindMapCreateModal, filteredSavedMindMaps, countMindMapNodes, formatMindMapTime, fetchSavedMindMaps, createBlankMindMap, openCreateAiMindMapModal, submitCreateAiMindMap, openSavedMindMap, saveActiveMindMap, renameSavedMindMap, deleteSavedMindMap, deleteActiveSavedMindMap, selectMindMapTab, closeMindMapTab, openMindMapFromAiText, openMindMapFromFullConversation, setMindMapLayout, mindMapZoomIn, mindMapZoomOut, mindMapFit, mindMapUndo, mindMapRedo, mindMapAddChild, mindMapDeleteNode, exportMindMapJson, exportMindMapPng, mainNavRef, onNavMouseDown, onNavMouseMove, onNavMouseUp, onNavWheel, openedFileTabs, activeFileTabId, splitFileTabId, activeFileTabObj, splitFileTabObj, openInAppFileTab, closeFileTab, downloadFileTab, escapeHtmlText, formatAiMessageHtml, handleAiRichTextClick,
                         openMoveDocumentModal, openMoveFolderModal, confirmMove, uploadToFolder,
                         saveSettingsData, fetchSettingsData,
-                        settingsActiveSubTab, settingSubTab, ganCapNhat, ganVpp, companyName, companyNameInput, companyInfoForm, companyMismatchWarning, saveCompanyName, saveCompanyInfo, copyCompanyInfo, openCloudLocalSetup, newEmployee, newOfflineLoc,
+                        settingsActiveSubTab, settingSubTab, ganCapNhat, ganVpp, companyName, companyNameInput, companyInfoForm, companyMismatchWarning, saveCompanyName, activeFlowKey, approvalFlows, employeesByCap, onFlowCapChange, addFlowStep, removeFlowStep, moveFlowStep, saveApprovalFlowsUI, saveCompanyInfo, copyCompanyInfo, openCloudLocalSetup, newEmployee, newOfflineLoc,
                         departmentsList, positionsCatalog, usedStaffCodes, deptForm, positionForm, resetDeptForm, editDepartmentRow, saveDepartmentUI, deleteDepartmentRow, resetPositionForm, editPositionRow, savePositionUI, deletePositionRow, getPositionsForDept, getEmployeesInDept, getUserPermForEmployee, resetNewEmployeeForm, editEmployeeRow, onNewEmployeeDeptChange, onNewEmployeeRoleChange,
                         addNewEmployee, renameEmployee, addNewOfflineLoc, renameOfflineLoc, removeEmployee, removeOfflineLoc, addNewOfflineLocFromForm,
                         expandedEmployee, getDocsForEmployee, expandedOfflineLoc, getDocsForOfflineLoc, getOfflineLocStats,
