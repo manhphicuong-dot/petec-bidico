@@ -626,14 +626,22 @@
             }
         }
         @media (max-width: 760px) {
-            .water-home nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
-            .water-home .drop, .water-home .phong .drop { width: min(100%, 148px); }
-            .water-home .phong .orb { width: min(100%, 136px); }
-            .water-home .ben { height: auto; margin: 14px 0 0; justify-content: center; gap: 10px 14px; flex-wrap: wrap; }
-            .water-home .ben .drop { margin: 0; width: min(46%, 148px); }
-            .water-home .ben .drop strong { left: 0 !important; font-size: 14.5px; }
-            .water-home .drop strong { font-size: 14.5px; }
+            .water-home { padding: 10px 10px 14px !important; }
+            .water-home .stage { padding-top: 46px !important; gap: 8px !important; }
+            .water-home nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 8px; }
+            .water-home .drop, .water-home .phong .drop { width: min(100%, 84px); }
+            .water-home .phong .orb { width: min(100%, 78px); }
+            .water-home .ben { height: auto; margin: 4px 0 0; justify-content: center; gap: 6px 8px; flex-wrap: wrap; }
+            .water-home .ben .drop { margin: 0; width: min(30%, 84px); }
+            .water-home .ben .drop strong { left: 0 !important; font-size: 12px; line-height: 1.2; }
+            .water-home .drop strong { font-size: 12px; line-height: 1.2; }
+            .water-home .drop small { display: none; }
         }
+        html[data-web="1"] .water-home .binh,
+        html[data-web="1"] .water-home .bead { display: none !important; }
+        html[data-web="1"] .water-home *,
+        html[data-web="1"] .water-home *::before,
+        html[data-web="1"] .water-home *::after { animation: none !important; transition: none !important; }
         .water-home .phong .orb {
             width: min(100%, 23.500vh, 270px);
             margin: 0 auto;
@@ -15943,7 +15951,10 @@
                     const homeTheme = ref((() => {
                         try { return localStorage.getItem('petec_home_theme') === 'dark' ? 'dark' : 'light'; } catch (_e) { return 'light'; }
                     })());
+                    const isWebMode = Boolean(window.vggDesktopBridge && window.vggDesktopBridge.isWeb);
+                    if (isWebMode) document.documentElement.dataset.web = '1';
                     const reduceEffects = ref((() => {
+                        if (isWebMode) return true;
                         try { return localStorage.getItem('petec_reduce_effects') === '1'; } catch (_e) { return false; }
                     })());
                     const showHomeUserMenu = ref(false);
