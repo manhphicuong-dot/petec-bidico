@@ -244,6 +244,10 @@ function prewarmKhoiNuoc(dsPhong) {
   const chayMot = () => {
     window.__khoiPrewarmTimer = 0;
     if (window.__khoiPrewarmPause) { don(); return; }
+    if (window.__homeMouseBusyUntil && window.__homeMouseBusyUntil > Date.now()) {
+      window.__khoiPrewarmTimer = setTimeout(chayMot, 600);
+      return;
+    }
     if (bIdx >= items.length && !napPhong()) return;
     const { el, i } = items[bIdx++];
     const w = el.offsetWidth, h = el.offsetHeight, mau = el.dataset.mau, cKey = `${mau}|${w}|${h}|${i}`;
@@ -278,10 +282,10 @@ function prewarmKhoiNuoc(dsPhong) {
       CACHE.set(cKey, { W, H, r, P: P.map((v) => [...v]), dai: s, day: Math.min(6.5, Math.min(w, h) * 0.032), nua: Math.min(0.5 * Math.min(w, h), 96), clip, bg: `rgb(${toi.map((v) => Math.round(v * 0.72 * 255))})`, cv });
     }
     const henSau = () => {
-      if (typeof requestIdleCallback === 'function') window.__khoiPrewarmTimer = requestIdleCallback(chayMot, { timeout: 250 });
-      else window.__khoiPrewarmTimer = setTimeout(chayMot, 55);
+      if (typeof requestIdleCallback === 'function') window.__khoiPrewarmTimer = requestIdleCallback(chayMot, { timeout: 1500 });
+      else window.__khoiPrewarmTimer = setTimeout(chayMot, 120);
     };
     henSau();
   };
-  window.__khoiPrewarmTimer = setTimeout(chayMot, 1100);
+  window.__khoiPrewarmTimer = setTimeout(chayMot, 2800);
 }

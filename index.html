@@ -8,8 +8,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="PETEC BIDICO">
     <meta name="theme-color" content="#7c1c47">
-    <script src="./web-config.js?v=1798534063997"></script>
-    <script type="module" src="./web-bridge.js?v=1798534063997"></script>
+    <script src="./web-config.js?v=1798534295456"></script>
+    <script type="module" src="./web-bridge.js?v=1798534295456"></script>
     <script src="./muon-tra.js"></script>
     <script src="./home/hinh.js"></script>
     <script src="./home/nhap-anh.js"></script>
@@ -27,9 +27,9 @@
     <script src="./home/voi.js"></script>
     <script src="./home/lan-giot.js"></script>
     <script src="./home/anh-sang.js"></script>
-    <script src="./home/khoi-nuoc.js?v=1798534063997"></script>
+    <script src="./home/khoi-nuoc.js?v=1798534295456"></script>
     <script src="./home/phong.js"></script>
-    <link rel="stylesheet" href="./home/khoi-nuoc.css?v=1798534063997">
+    <link rel="stylesheet" href="./home/khoi-nuoc.css?v=1798534295456">
     <script>
         (function () {
             if (!window.vggDesktopBridge || !window.vggDesktopBridge.callRpc) return;
@@ -66,7 +66,7 @@
     <base target="_top">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PETEC BIDICO 3.7.68</title>
+    <title>PETEC BIDICO 3.7.69</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Vue 3 CDN (Cloudflare cdnjs tốc độ cao, ổn định tại VN) -->
@@ -1107,15 +1107,22 @@
             .water-home {
                 padding: 10px 10px calc(86px + env(safe-area-inset-bottom, 0px)) !important;
             }
+            .water-home main {
+                flex: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+            }
             .water-home .stage {
-                padding-top: 0 !important;
-                padding-bottom: 12px;
+                padding: 0 !important;
                 display: grid;
                 grid-template-columns: repeat(3, minmax(0, 1fr));
                 gap: 8px 6px !important;
                 align-items: start;
                 align-content: center;
-                min-height: calc(100dvh - 160px);
+                min-height: 0 !important;
+                width: 100%;
             }
             .water-home .phan-he,
             .water-home .ben,
@@ -1168,8 +1175,8 @@
                 color: #17191d;
                 text-shadow: 0 1px 1px rgba(255, 255, 255, .35);
             }
-            .water-home .orb,
-            .water-home .phong .orb {
+            .water-home .drop .orb,
+            .water-home .phong .drop .orb {
                 display: none !important;
             }
             .water-home .orb .bong,
@@ -16365,6 +16372,10 @@
                             if (!stage) return;
                             stopHomeEffects();
                             const nha = stage.closest('.water-home');
+                            if (nha && !nha._busyBound) {
+                                nha._busyBound = true;
+                                nha.addEventListener('pointermove', () => { window.__homeMouseBusyUntil = Date.now() + 1800; }, { passive: true });
+                            }
                             if (typeof window.initRon === 'function' && !nha.querySelector('.ron')) window.initRon(nha);
                             if (window.innerWidth <= 760 && typeof window.initKhoiNuoc === 'function') {
                                 _stopLight = window.initKhoiNuoc(stage);
@@ -17643,23 +17654,41 @@
                         syncAuthFromBackend();
                         if (window.vggDesktopBridge && window.vggDesktopBridge.getStatus) { window.vggDesktopBridge.getStatus().then((st) => { isLocalMode.value = Boolean(st && st.storageMode === 'local'); isFirebaseMode.value = Boolean(st && st.storageMode === 'firebase'); }).catch(() => { }); }
                         loadScanHistory();
-                        // Giao việc, Tra cứu luật, Phê duyệt tải trước. Phần còn lại tải khi ba mục này xong, chậm nhất sau 4 giây,
-                        // hoặc ngay khi mở một mục khác
+                        // Ưu tiên tuyệt đối cho giọt nước trang chủ khi mới mở app: vẽ & ổn định trang chủ trước,
+                        // sau 1.8s mới tải ngầm 3 trang chính, và sau 5.5s mới tải giãn nhịp phần còn lại (hoặc tải ngay khi rời trang chủ)
+                        let daTaiBa = false;
+                        const chayTaiBa = () => {
+                            if (daTaiBa) return;
+                            daTaiBa = true;
+                            taiSanBaTrang().then(() => setTimeout(taiNot, 1200), () => setTimeout(taiNot, 1200));
+                        };
                         let daTaiNot = false;
-                        const taiNot = () => {
+                        const taiNot = (ngay = false) => {
                             if (daTaiNot) return;
                             daTaiNot = true;
-                            fetchFolders();
-                            fetchDocuments(true);
-                            fetchHandoverLogs();
-                            fetchBorrowLogs();
+                            if (ngay) {
+                                fetchFolders();
+                                fetchDocuments(true);
+                                fetchHandoverLogs();
+                                fetchBorrowLogs();
+                                fetchSettingsData();
+                                fetchDocEditGrants();
+                                return;
+                            }
                             fetchSettingsData();
-                            fetchDocEditGrants();
+                            setTimeout(() => { fetchFolders(); }, 250);
+                            setTimeout(() => { fetchDocuments(true); }, 550);
+                            setTimeout(() => { fetchHandoverLogs(); fetchBorrowLogs(); fetchDocEditGrants(); }, 950);
                         };
-                        taiSanBaTrang().then(taiNot, taiNot);
-                        setTimeout(taiNot, 4000);
-                        watch(activePortal, (v) => { if (v !== 'home' && v !== 'giao-viec' && v !== 've-may-bay' && v !== 'tra-khach-san' && v !== 'tra-tau-xe' && v !== 'van-phong-pham' && v !== 'approvals' && v !== 'payments') taiNot(); }, { flush: 'sync' });
                         startHomeEffects();
+                        setTimeout(chayTaiBa, 1800);
+                        setTimeout(() => taiNot(false), 5500);
+                        watch(activePortal, (v) => {
+                            if (v !== 'home') {
+                                chayTaiBa();
+                                if (v !== 'giao-viec' && v !== 've-may-bay' && v !== 'tra-khach-san' && v !== 'tra-tau-xe' && v !== 'van-phong-pham' && v !== 'approvals' && v !== 'payments') taiNot(true);
+                            }
+                        }, { flush: 'sync' });
                         window.addEventListener('paste', handlePasteEvent);
                         document.addEventListener('paste', handlePasteEvent);
                         document.addEventListener('click', (evt) => {
@@ -20020,7 +20049,7 @@
         }
     </script>
     <script src="./mindmap_engine.js"></script>
-    <script src="./desktop_setup.js?v=1798534063997"></script>
+    <script src="./desktop_setup.js?v=1798534295456"></script>
     <script src="./cap-nhat.js"></script>
     <script src="./van-phong-pham/bao.js"></script>
 </body>
