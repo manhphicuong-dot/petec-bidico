@@ -12,6 +12,24 @@ window.ganKhungVe = function (khung, moNgoai, hoiAi, layCau, rieng = {}) {
     const url = (rieng.link || window.VeMayBay.linkVe)(luot);
     if (!url) return;
     if (w) w.remove();
+    if (window.vggDesktopBridge && window.vggDesktopBridge.isWeb) {
+      noi('');
+      const box = w = document.createElement('div');
+      box.style.cssText = 'padding:20px;text-align:center;display:grid;gap:12px;place-items:center';
+      const a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = 'Mở trang tra giá ↗';
+      a.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:12px;background:#7c1c47;color:#fff;font-weight:700;text-decoration:none';
+      const p = document.createElement('p');
+      p.textContent = 'Bấm nút bên dưới để mở trang tra cứu giá trực tiếp:';
+      p.style.cssText = 'margin:0;color:#334155;font-size:14px';
+      box.append(p, a);
+      cho.append(box);
+      try { moNgoai(url); } catch (_e) {}
+      return;
+    }
     const nay = w = document.createElement('webview');
     let loi = false, coTrang = false, daSoi = !rieng.soiTen, canhBao = '';
     const luc = Date.now();

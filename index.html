@@ -8,8 +8,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="PETEC BIDICO">
     <meta name="theme-color" content="#7c1c47">
-    <script src="./web-config.js?v=1798535691725"></script>
-    <script type="module" src="./web-bridge.js?v=1798535691725"></script>
+    <script src="./web-config.js?v=1798535965099"></script>
+    <script type="module" src="./web-bridge.js?v=1798535965099"></script>
     <script src="./muon-tra.js"></script>
     <script src="./home/hinh.js"></script>
     <script src="./home/nhap-anh.js"></script>
@@ -27,9 +27,9 @@
     <script src="./home/voi.js"></script>
     <script src="./home/lan-giot.js"></script>
     <script src="./home/anh-sang.js"></script>
-    <script src="./home/khoi-nuoc.js?v=1798535691725"></script>
+    <script src="./home/khoi-nuoc.js?v=1798535965099"></script>
     <script src="./home/phong.js"></script>
-    <link rel="stylesheet" href="./home/khoi-nuoc.css?v=1798535691725">
+    <link rel="stylesheet" href="./home/khoi-nuoc.css?v=1798535965099">
     <script>
         (function () {
             if (!window.vggDesktopBridge || !window.vggDesktopBridge.callRpc) return;
@@ -1423,7 +1423,7 @@
                                 <svg class="vet" viewBox="-1.165 -1.165 2.33 2.33" aria-hidden="true"><path/><path/><path/></svg>
                                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4z"/><path d="M9 8V5h6v3M4 13h16M12 12v2"/></svg>
                             </span>
-                            <strong><span class="ten-dai">Phòng Tổ&nbsp;chức&nbsp;- Hành&nbsp;chính&nbsp;- Tổng&nbsp;hợp</span><span class="ten-ngan">P. TC - HC - TH</span></strong>
+                            <strong><span class="ten-dai">Phòng Tổ&nbsp;chức&nbsp;- Hành&nbsp;chính&nbsp;- Tổng&nbsp;hợp</span><span class="ten-ngan">P. Tổ chức - Hành chính - Tổng hợp</span></strong>
                         </button>
 
                         <button type="button" class="drop" data-hinh="xi-mang" data-a="#5c6e88" data-b="#8496b0" data-c="#e6eef6"
@@ -1553,6 +1553,47 @@
                 </section>
             </div>
         </template>
+
+        <!-- ==================== CHECK GIÁ VÉ (MÁY BAY, TÀU XE, KHÁCH SẠN) ==================== -->
+        <div v-else-if="activePortal === 'check-gia-ve'" class="water-home trong min-h-screen flex flex-col items-center justify-center p-6">
+            <div class="ron" aria-hidden="true" v-html="homeRonHtml"></div>
+            <div class="vung-cum goc"><button type="button" class="vung tron" data-hinh="trang-chu" data-a="#8c8b88" data-b="#b3b1ad" data-c="#eceae6" title="Về trang chủ" aria-label="Về trang chủ" @click="veTrangChu"><span class="orb"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 3 10.6v9.9a.9.9 0 0 0 .9.9h5.6v-6.2h5v6.2h5.6a.9.9 0 0 0 .9-.9v-9.9L12 3.2Z"/></svg></span></button><button type="button" class="vung tron" data-hinh="trang-chu" data-a="#8c8b88" data-b="#b3b1ad" data-c="#eceae6" title="Quay lại" aria-label="Quay lại" @click="quayLai"><span class="orb"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 7.4V4.4L3.2 9l6.2 4.6v-3h4.8a2.6 2.6 0 0 1 0 5.2h-3.7a1.6 1.6 0 0 0 0 3.2h3.7a5.8 5.8 0 0 0 0-11.6H9.4Z"/></svg></span></button></div>
+            <div class="relative z-10 w-full max-w-4xl space-y-6">
+                <h1 class="text-center text-2xl sm:text-3xl font-extrabold tracking-tight" style="color:var(--chu);text-shadow:var(--khac)">Check giá vé &amp; Đặt chỗ công tác</h1>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                    <button type="button" @click="activePortal = 've-may-bay'"
+                        class="group text-left p-6 rounded-3xl bg-white/90 hover:bg-white border border-amber-200/80 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-plane-departure"></i>
+                        </div>
+                        <div>
+                            <div class="text-lg font-extrabold text-slate-800">Tra vé máy bay</div>
+                            <p class="text-xs text-slate-500 mt-1">So sánh giá vé nội địa, quốc tế các hãng hàng không</p>
+                        </div>
+                    </button>
+                    <button type="button" @click="activePortal = 'tra-tau-xe'"
+                        class="group text-left p-6 rounded-3xl bg-white/90 hover:bg-white border border-emerald-200/80 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-train"></i>
+                        </div>
+                        <div>
+                            <div class="text-lg font-extrabold text-slate-800">Tra vé tàu - xe</div>
+                            <p class="text-xs text-slate-500 mt-1">Tra cứu tuyến đường sắt, xe khách liên tỉnh</p>
+                        </div>
+                    </button>
+                    <button type="button" @click="activePortal = 'tra-khach-san'"
+                        class="group text-left p-6 rounded-3xl bg-white/90 hover:bg-white border border-pink-200/80 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-pink-100 text-pink-700 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-bed"></i>
+                        </div>
+                        <div>
+                            <div class="text-lg font-extrabold text-slate-800">Tra khách sạn</div>
+                            <p class="text-xs text-slate-500 mt-1">Tìm phòng nghỉ, khách sạn khu vực công tác</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
 
         <!-- ==================== TRA VÉ MÁY BAY ==================== -->
         <template v-else-if="activePortal === 've-may-bay'">
@@ -16543,7 +16584,7 @@
                     const chamCongPhong = ref('');
                     const moNutPhong = (n) => {
                         if (n.kin) { showAlert('Chức năng này chỉ dành cho người trong phòng.', 'Nội bộ ' + phong.value.ten, 'info'); return; }
-                        if (n.mo === 'tb') moThongBaoModal(); else if (n.mo === 'sn') sinhNhatModal.value = true; else if (n.mo === 'htb') { if (thongBaoMoiNhatPhong.value) moThongBaoModal(); } else if (n.mo === 've') activePortal.value = 've-may-bay'; else if (n.mo === 'ks') activePortal.value = 'tra-khach-san'; else if (n.mo === 'tau') activePortal.value = 'tra-tau-xe'; else if (n.mo === 'vpp') activePortal.value = 'van-phong-pham'; else if (n.mo === 'phep') activePortal.value = 'nghi-phep'; else if (n.mo === 'cong') { chamCongPhong.value = activePortal.value; activePortal.value = 'cham-cong'; } else if (n.mo === 'cd') moCaiDat();
+                        if (n.mo === 'tb') moThongBaoModal(); else if (n.mo === 'sn') sinhNhatModal.value = true; else if (n.mo === 'htb') { if (thongBaoMoiNhatPhong.value) moThongBaoModal(); } else if (n.mo === 'check-ve') activePortal.value = 'check-gia-ve'; else if (n.mo === 've') activePortal.value = 've-may-bay'; else if (n.mo === 'ks') activePortal.value = 'tra-khach-san'; else if (n.mo === 'tau') activePortal.value = 'tra-tau-xe'; else if (n.mo === 'vpp') activePortal.value = 'van-phong-pham'; else if (n.mo === 'phep') activePortal.value = 'nghi-phep'; else if (n.mo === 'cong') { chamCongPhong.value = activePortal.value; activePortal.value = 'cham-cong'; } else if (n.mo === 'cd') moCaiDat();
                     };
                     let _dungKhoi = null;   // ánh sáng theo chuột của các khối nước trong phòng
                     watch(() => phong.value && phong.value.khoa, (v) => {
@@ -17750,7 +17791,7 @@
                         watch(activePortal, (v) => {
                             if (v !== 'home') {
                                 chayTaiBa();
-                                if (v !== 'giao-viec' && v !== 've-may-bay' && v !== 'tra-khach-san' && v !== 'tra-tau-xe' && v !== 'van-phong-pham' && v !== 'approvals' && v !== 'payments') taiNot(true);
+                                if (v !== 'giao-viec' && v !== 'check-gia-ve' && v !== 've-may-bay' && v !== 'tra-khach-san' && v !== 'tra-tau-xe' && v !== 'van-phong-pham' && v !== 'approvals' && v !== 'payments') taiNot(true);
                             }
                         }, { flush: 'sync' });
                         window.addEventListener('paste', handlePasteEvent);
@@ -20113,7 +20154,7 @@
         }
     </script>
     <script src="./mindmap_engine.js"></script>
-    <script src="./desktop_setup.js?v=1798535691725"></script>
+    <script src="./desktop_setup.js?v=1798535965099"></script>
     <script src="./cap-nhat.js"></script>
     <script src="./van-phong-pham/bao.js"></script>
 </body>

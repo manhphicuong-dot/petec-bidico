@@ -7,6 +7,7 @@
   // tên hình: nét vẽ trong khung 24 x 24
   const H = {
     ve: '<path d="M3.200 11.600l2-.6 2.700 1.700 4-1.200L7.300 5.700l2.200-.7 6.700 5.200 3.300-1c1.100-.3 2.100.1 2.300.9s-.4 1.600-1.500 1.900L7.400 15.900c-.9.3-1.700 0-2.200-.7z"/><path d="M4 20h16"/>',
+    check_ve: '<path d="M1.8 6.8l1.3-.4 1.7 1 2.3-.7L4.5 3.1l1.3-.4 3.8 3 1.9-.6c.6-.2 1.1.1 1.2.5s-.2.9-.8 1.1L6.6 8.3c-.5.2-1 0-1.3-.4z"/><path d="M15 2.5h5a1.4 1.4 0 011.4 1.4v4.6a1.4 1.4 0 01-1.4 1.4h-5a1.4 1.4 0 01-1.4-1.4V3.9A1.4 1.4 0 0115 2.5zM13.6 6.8h7.8M15.8 9.9l-1 1.6M19.2 9.9l1 1.6"/><path d="M3.5 21.5v-6.5M3.5 19.5h17M20.5 21.5v-3.2a1.8 1.8 0 00-1.8-1.8H10.5v3M6.6 15.6a1.3 1.3 0 100 2.6 1.3 1.3 0 000-2.6z"/>',
     ks: '<path d="M3.500 19V6M3.500 16h17M20.500 19v-5.500a3 3 0 00-3-3H11V16M7.300 9.800a1.700 1.700 0 100 3.400 1.700 1.700 0 000-3.400z"/>',
     tau: '<path d="M8 4h8a2.500 2.500 0 012.500 2.500v8A2.500 2.500 0 0116 17H8a2.500 2.500 0 01-2.500-2.500v-8A2.500 2.500 0 018 4zM5.500 11h13M12 4v7M8.700 14h.1M15.200 14h.1M8.500 17l-2 3M15.500 17l2 3"/>',
     lct: '<path d="M5.500 8h13A1.500 1.500 0 0120 9.500V18a1.500 1.500 0 01-1.500 1.500h-13A1.500 1.500 0 014 18V9.500A1.500 1.500 0 015.500 8zM9 8V6a1.500 1.500 0 011.500-1.500h3A1.500 1.500 0 0115 6v2M4 13h16M12 12v2.200"/>',
@@ -33,8 +34,8 @@
     'trong-hanh-chinh': {
       ten: 'Phòng Tổ chức - Hành chính - Tổng hợp', nhan: /hanh chinh|tong hop|tchc/,
       nut: [
-        nut('lct', '', 'khong-mau', '', 1, 'htb'), nut('ks', 'Tra khách sạn', 'giao-viec', 'ks', 1, 'ks'), nut('tau', 'Tra vé tàu - xe', 'ke-toan', 'tau', 1, 'tau'),
-        nut('ve', 'Tra vé máy bay', 'hanh-chinh', 've', 1, 've'), nut('ctp', 'Công tác phí', 'xi-mang', 'ctp'), nut('lich', 'Sinh nhật trong tháng', 'cong-van', 'sn', 0, 'sn'),
+        nut('lct', '', 'khong-mau', '', 1, 'htb'), nut('ks', '', 'khong-mau', '', 1), nut('tau', '', 'khong-mau', '', 1),
+        nut('ve', 'Check giá vé', 'hanh-chinh', 'check_ve', 1, 'check-ve'), nut('ctp', 'Công tác phí', 'xi-mang', 'ctp'), nut('lich', 'Sinh nhật trong tháng', 'cong-van', 'sn', 0, 'sn'),
         nut('xe', 'Đăng ký xe', 'thanh-toan', 'xe', 1), nut('phep', 'Nghỉ phép', 'trinh-ky', 'phep', 1, 'phep'), nut('su', 'Hồ sơ nhân sự', 'giao-viec', 'su'), nut('cong', 'Chấm công', 'thanh-toan', 'cong', 1, 'cong'),
         nut('t1', '', 'khong-mau', ''), nut('t2', '', 'khong-mau', ''),   // t1 đến t5 là nút trống, đặt tên sau
         nut('vpp', 'Văn phòng phẩm', 'ke-toan', 'vpp', 1, 'vpp'), nut('sua', 'Báo sửa chữa', 'xang-dau', 'sua', 1), nut('cd', 'Cài đặt', 'cai-dat', 'cd', 0, 'cd'),
