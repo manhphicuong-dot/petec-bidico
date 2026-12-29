@@ -32,7 +32,21 @@ function initKhoiNuoc(luoi) {
   }
 
   function ve(o) {
-    const w = o.el.offsetWidth, h = o.el.offsetHeight, k = Math.min(2, devicePixelRatio || 1); if (!w || (o.w === w && o.h === h && o.k === k)) return;
+    const w = o.el.offsetWidth, h = o.el.offsetHeight, k = 1; if (!w || (o.w === w && o.h === h && o.k === k)) return;
+    const CACHE = window.__khoiNuocCache || (window.__khoiNuocCache = new Map());
+    const cKey = `${o.el.dataset.mau}|${w}|${h}|${o.i}`;
+    if (CACHE.has(cKey)) {
+      const c = CACHE.get(cKey);
+      Object.assign(o, { w, h, k, r: c.r, P: c.P, dai: c.dai, day: c.day, nua: c.nua });
+      const cv = [o.than, ...o.den];
+      cv.forEach((el, idx) => { el.width = c.W; el.height = c.H; el.getContext('2d').drawImage(c.cv[idx], 0, 0); });
+      o.bong.style.borderRadius = o.el.style.borderRadius = c.r + 'px';
+      o.bong.parentNode.style.clipPath = c.clip;
+      o.bong.style.background = c.bg;
+      o.svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      chieu(o);
+      return;
+    }
     Object.assign(o, { w, h, k, r: Math.min(Math.min(w, h) * 0.36, 78) });
     const W = Math.round((w + LE * 2) * k), H = Math.round((h + LE * 2) * k), L = Math.min(Math.min(w, h) * 0.46, 120);
     const [dam, vua, sang] = MAU[o.el.dataset.mau].map((m) => m.map((v) => v / 255)), toi = dam.map((v) => 0.68 * v ** 2.1 * 0.92 + 0.32 * v);
@@ -71,6 +85,8 @@ function initKhoiNuoc(luoi) {
     cung(a - r, b - r, 0); cung(r - a, b - r, Math.PI / 2); cung(r - a, r - b, Math.PI); cung(a - r, r - b, -Math.PI / 2); P.push(P[0]);
     let s = 0; P.forEach((v, j) => { if (j) s += Math.hypot(v[0] - P[j - 1][0], v[1] - P[j - 1][1]); v.s = v[4] = s; });
     o.P = P.map((v) => [...v]); o.dai = s; o.day = Math.min(6.5, Math.min(w, h) * 0.032); o.nua = Math.min(0.5 * Math.min(w, h), 96);
+    const saved = cv.map((src) => { const d = document.createElement('canvas'); d.width = W; d.height = H; d.getContext('2d').drawImage(src, 0, 0); return d; });
+    CACHE.set(cKey, { W, H, r: o.r, P: o.P, dai: o.dai, day: o.day, nua: o.nua, clip: o.bong.parentNode.style.clipPath, bg: o.bong.style.background, cv: saved });
     chieu(o);
   }
 
@@ -128,9 +144,28 @@ function initKhoiNuoc(luoi) {
   const di = () => { if (!raf) { truoc = performance.now(); raf = requestAnimationFrame(khung); } };
   const chuot = (e) => { if (lang.matches || e.pointerType === 'touch') return; mx = e.clientX; my = e.clientY; ngam = true; di(); };
   const nghi = () => { khoi.forEach((o) => { o.to = NHA; o.lenTo = 1; }); ngam = false; di(); };
-  khoi.forEach(ve);
-  let hen = 0; const veHet = () => { clearTimeout(hen); hen = setTimeout(() => khoi.forEach(ve), khoi[0].P ? 90 : 0); };
+  let veRaf = 0;
+  const veDan = () => {
+    cancelAnimationFrame(veRaf);
+    const CACHE = window.__khoiNuocCache;
+    const cho = [];
+    for (const o of khoi) {
+      const w = o.el.offsetWidth, h = o.el.offsetHeight;
+      if (CACHE && w && CACHE.has(`${o.el.dataset.mau}|${w}|${h}|${o.i}`)) ve(o);
+      else cho.push(o);
+    }
+    let idx = 0;
+    const buoc = () => {
+      veRaf = 0;
+      const end = Math.min(idx + 3, cho.length);
+      for (; idx < end; idx++) ve(cho[idx]);
+      if (idx < cho.length) veRaf = requestAnimationFrame(buoc);
+    };
+    if (cho.length) buoc();
+  };
+  veDan();
+  let hen = 0; const veHet = () => { clearTimeout(hen); hen = setTimeout(veDan, khoi[0].P ? 90 : 0); };
   const ro = new ResizeObserver(veHet); ro.observe(luoi);
   addEventListener('pointermove', chuot, { passive: true }); document.documentElement.addEventListener('pointerleave', nghi);
-  return () => { cancelAnimationFrame(raf); clearTimeout(hen); ro.disconnect(); removeEventListener('pointermove', chuot); document.documentElement.removeEventListener('pointerleave', nghi); };
+  return () => { cancelAnimationFrame(raf); cancelAnimationFrame(veRaf); clearTimeout(hen); ro.disconnect(); removeEventListener('pointermove', chuot); document.documentElement.removeEventListener('pointerleave', nghi); };
 }

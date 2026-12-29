@@ -7,16 +7,16 @@
 .khoi.trai { margin-right: calc(var(--khe) / 2); }
 .khoi.phai { margin-left: calc(var(--khe) / 2); }
 .khoi > * { position: relative; }
-.khoi > canvas { position: absolute; left: -4px; top: -4px; width: calc(100% + 8px); height: calc(100% + 8px); max-width: none; pointer-events: none; }
-.khoi > .den { opacity: 0; }
+.khoi > canvas { position: absolute; left: -4px; top: -4px; width: calc(100% + 8px); height: calc(100% + 8px); max-width: none; pointer-events: none; z-index: 0; }
+.khoi > .den { opacity: 0; z-index: 2; }
 .khoi > .bong { position: absolute; inset: -90px; pointer-events: none; }
 .bong i { position: absolute; inset: 93px; opacity: .6; filter: blur(12px); will-change: translate; }
 :root[data-theme=dark] .bong i { opacity: .75; filter: brightness(.22) blur(12px); }
 :root[data-theme=dark] .khoi::before { content: ""; position: absolute; inset: 4px; border-radius: inherit; background: rgba(255, 255, 255, .34); }   /* nền tối: lót sáng nhẹ để màu nước không bị xỉn */
-.khoi > .vet { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #fff; pointer-events: none; }
+.khoi > .vet { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #fff; pointer-events: none; z-index: 3; }
 .vet path:nth-child(1) { opacity: .2; } .vet path:nth-child(2) { opacity: .38; } .vet path:nth-child(3) { opacity: .72; }
-.khoi .hinh { flex: none; width: clamp(36px, 6.4vh, 58px); aspect-ratio: 1; margin: 0 0 0 -3px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 3px rgba(20, 40, 80, .4)); }
-.khoi b { white-space: pre-line; text-wrap: balance; font-weight: 800; text-shadow: 0 1px 1px rgba(255, 255, 255, .35); }
+.khoi .hinh { position: relative; z-index: 1; flex: none; width: clamp(36px, 6.4vh, 58px); aspect-ratio: 1; margin: 0 0 0 -3px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 3px rgba(20, 40, 80, .4)); }
+.khoi b { position: relative; z-index: 1; white-space: pre-line; text-wrap: balance; font-weight: 800; text-shadow: 0 1px 1px rgba(255, 255, 255, .35); }
 .khoi.to { padding: clamp(26px, 5vh, 46px); font-size: clamp(26px, 4.7vh, 42px); line-height: 1.12; letter-spacing: -.022em; }
 .khoi.to .hinh { width: min(68%, 26vh); margin: 0 0 0 -4%; stroke-width: 1; }
 .khoi.nho { flex-direction: row; justify-content: flex-start; align-items: center; gap: clamp(10px, 1.8vh, 16px); padding: 0 clamp(14px, 2.4vh, 24px); }
