@@ -626,8 +626,13 @@
             }
         }
         @media (max-width: 760px) {
-            .water-home .ben { height: auto; margin: 34px 0 0; justify-content: center; gap: 24px; }
-            .water-home .ben .drop { margin: 0; width: min(46%, 180px); }
+            .water-home nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+            .water-home .drop, .water-home .phong .drop { width: min(100%, 148px); }
+            .water-home .phong .orb { width: min(100%, 136px); }
+            .water-home .ben { height: auto; margin: 14px 0 0; justify-content: center; gap: 10px 14px; flex-wrap: wrap; }
+            .water-home .ben .drop { margin: 0; width: min(46%, 148px); }
+            .water-home .ben .drop strong { left: 0 !important; font-size: 14.5px; }
+            .water-home .drop strong { font-size: 14.5px; }
         }
         .water-home .phong .orb {
             width: min(100%, 23.500vh, 270px);
