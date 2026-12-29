@@ -38,12 +38,15 @@ const fsDel = async (col, id) => {
   await deleteDoc(doc(db, col, String(id)));
 };
 
+const gonMa = (v) => String(v || '').replace(/\s/g, '').toUpperCase();
+const gonSo = (v) => String(v || '').replace(/\D/g, '');
+
 async function layNguoiHienTai() {
   await authReady;
   if (!currentAuthUser || !currentAuthUser.email) return null;
   const email = currentAuthUser.email.trim().toLowerCase();
   const u = await fsGet('users', email);
-  return u ? { ...u, email } : { email, name: currentAuthUser.displayName || email, role: 'guest', status: 'Chưa cấp quyền' };
+  return u ? { ...u, email } : { email, name: currentAuthUser.displayName || email, role: 'staff', unregistered: true };
 }
 
 const WEB_RPC = {
@@ -59,10 +62,26 @@ const WEB_RPC = {
       googleEmail: currentAuthUser ? currentAuthUser.email : ''
     };
   },
+  async getAuthBootstrapStatus() {
+    await authReady;
+    const users = currentAuthUser ? await fsList('users').catch(() => []) : [];
+    const currentUser = await layNguoiHienTai();
+    const realAdmin = Boolean(currentUser && currentUser.role === 'admin');
+    return {
+      hasAnyUser: users.length > 0,
+      currentUser,
+      realAdmin,
+      activeTestEmail: '',
+      testUsersList: realAdmin ? users.filter((u) => u.active !== false) : [],
+      googleSignedIn: Boolean(currentAuthUser),
+      googleEmail: currentAuthUser ? currentAuthUser.email : ''
+    };
+  },
+  async getLicenseUnlockStatus() { return { unlocked: true, hasSavedKey: true }; },
   async getUserInfo() {
     const u = await layNguoiHienTai();
     if (!u) return { isRegistered: false, email: '' };
-    return { isRegistered: u.role !== 'guest', ...u };
+    return { isRegistered: !u.unregistered, ...u };
   },
   async getUsersList() { return await fsList('users'); },
   async saveUserAccount(u) {
@@ -78,8 +97,63 @@ const WEB_RPC = {
   },
   async getDocuments() { return await fsList('documents'); },
   async getFolders() { return await fsList('folders'); },
-  async getConfigDoc(id) { return await fsGet('config', id); },
-  async saveConfigDoc(id, data) { await fsSet('config', id, data); return { ok: true }; }
+  async getSettingsData() { return (await fsGet('config', 'settings')) || {}; },
+  async saveSettingsData(data) { await fsSet('config', 'settings', data || {}); return { ok: true }; },
+  async getWorkflowTemplates() { return await fsList('workflow_templates').catch(() => []); },
+  async getHandoverLogs() { return await fsList('handover_logs').catch(() => []); },
+  async getBorrowLogs() { return await fsList('borrow_logs').catch(() => []); },
+  async getActivityLogs() { return await fsList('activity_logs').catch(() => []); },
+  async getDocEditGrants() { return await fsList('doc_edit_grants').catch(() => []); },
+  async getMindMaps() { return await fsList('mind_maps').catch(() => []); },
+  async getDriveFolderUrl() { return { url: '' }; },
+  async layPheDuyetCan() { return []; },
+  async layBanGiu() { return null; },
+  async verifyApprovalCode(rawInput) {
+    let raw = String(rawInput || '').trim();
+    if (!raw) throw new Error('Chưa có mã duyệt hoặc dữ liệu QR để kiểm tra.');
+    let code = raw;
+    try {
+      if (raw.startsWith('{')) {
+        const p = JSON.parse(raw);
+        code = String(p.code || p.approvalCode || '').trim();
+      } else if (raw.includes('|')) {
+        code = String(raw.split('|')[0] || '').trim();
+      }
+    } catch (_e) {}
+    const upper = gonMa(code), num = gonSo(code);
+    const now = new Date().toISOString();
+
+    const approvals = await fsList('approvals').catch(() => []);
+    const ap = approvals.find((x) => gonMa(x.approvalCode) === upper);
+    if (ap) return { valid: true, code: ap.approvalCode, scannedAt: now, scanHistory: [], proposal: ap };
+
+    const stepAp = approvals.find((x) => (x.steps || []).some((s) => gonMa(s.ma) === upper));
+    if (stepAp && stepAp.status !== 'APPROVED') {
+      const b = stepAp.steps.findIndex((s) => gonMa(s.ma) === upper) + 1;
+      return { valid: false, code: upper, scannedAt: now, message: `Mã ${upper} là của bước ${b}/${stepAp.steps.length}, "${stepAp.title}". Yêu cầu này chưa được duyệt đủ các bước.` };
+    }
+
+    const nghiPhep = await fsList('nghi_phep').catch(() => []);
+    for (const v of nghiPhep) {
+      if (v.tt === 'xoa') continue;
+      if (v.bgdDuyet && gonSo(v.bgdDuyet.ma) === num) {
+        return { valid: true, code: num, scannedAt: now, scanHistory: [], proposal: { approvalCode: num, title: `Đơn xin nghỉ phép — ${v.ten}`, requesterName: v.ten, requesterStaffCode: v.phong || '', amount: 0, steps: [{ roleTitle: 'Trưởng phòng', actedBy: v.tpDuyet ? v.tpDuyet.ten : '', actedAt: v.tpDuyet ? v.tpDuyet.luc : '' }, { roleTitle: 'Ban Tổng Giám Đốc', actedBy: v.bgdDuyet.ten, actedAt: v.bgdDuyet.luc }] } };
+      }
+      if (v.tpDuyet && gonSo(v.tpDuyet.ma) === num) {
+        return { valid: true, code: num, scannedAt: now, scanHistory: [], proposal: { approvalCode: num, title: `Đơn xin nghỉ phép — ${v.ten}`, requesterName: v.ten, requesterStaffCode: v.phong || '', amount: 0, steps: [{ roleTitle: 'Trưởng phòng', actedBy: v.tpDuyet.ten, actedAt: v.tpDuyet.luc }] } };
+      }
+    }
+
+    const pheDuyet = await fsList('phe_duyet').catch(() => []);
+    const pd = pheDuyet.find((x) => gonSo(x.ma) === num || gonMa(x.ma) === upper);
+    if (pd) return { valid: true, code: upper, scannedAt: now, scanHistory: [], proposal: { approvalCode: upper, title: pd.ten || 'Yêu cầu phê duyệt', requesterName: (pd.nguoiGui && pd.nguoiGui.ten) || '', requesterStaffCode: '', amount: pd.tien || 0, steps: [{ roleTitle: (pd.nguoiDuyet && pd.nguoiDuyet.chuc) || 'Người duyệt', actedBy: pd.ai || '', actedAt: pd.luc || '' }] } };
+
+    const vpp = await fsList('van_phong_pham').catch(() => []);
+    const kv = vpp.find((x) => gonSo(x.ma) === num);
+    if (kv) return { valid: true, code: num, scannedAt: now, scanHistory: [], proposal: { approvalCode: num, title: kv.tenFile ? `Bảng báo giá VPP (${kv.tenFile})` : 'Tổng hợp văn phòng phẩm', requesterName: kv.guiTen || '', requesterStaffCode: '', amount: 0, steps: [{ roleTitle: 'Người duyệt VPP', actedBy: kv.duyetTen || '', actedAt: kv.lucDuyet || kv.luc || '' }] } };
+
+    return { valid: false, code: upper, scannedAt: now, message: `Không tìm thấy mã duyệt "${upper}" trên hệ thống.` };
+  }
 };
 
 const bridgeImpl = {
