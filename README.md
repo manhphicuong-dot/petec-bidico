@@ -14,9 +14,13 @@ Thư mục `github/` chứa toàn bộ mã nguồn **bản Web**, dùng **chung 
 2. **Bật bảo mật theo danh sách Nhân sự (`users`):**
    - Vào **Firestore Database → Rules** trên Firebase Console.
    - Dán nội dung từ file `firestore.rules` rồi bấm **Publish**.
-   - Từ giờ chỉ những email nhân viên đã thêm trong mục **Cài đặt → Nhân sự** của app mới đăng nhập và xem được dữ liệu.
+   - Lãnh đạo và quản trị (theo mục **Cài đặt → Nhân sự** của app) đọc được công văn. Người khác thấy yêu cầu phê duyệt của mình và hồ sơ kèm theo. Không ai sửa thẳng được dữ liệu từ trình duyệt, trừ quyết định duyệt đúng lượt của mình.
 
 3. **Đưa thư mục `github/` lên GitHub Pages hoặc Firebase Hosting:**
    - Đẩy thư mục `github/` lên repository GitHub (file `.gitignore` đã chặn sẵn các file key bí mật).
    - Bật **Settings → Pages** chọn nhánh chứa thư mục này, hoặc dùng `firebase deploy --only hosting`.
    - Gửi đường link Web cho nhân viên — mọi người mở trên máy tính hoặc điện thoại và bấm **Đăng nhập Google** là dùng chung dữ liệu tức thì với bản Windows.
+
+## Phê duyệt trên Web
+
+`phe-duyet-web.js` nối màn Phê duyệt với Firestore, `web-bridge.js` nạp file này. App từ bản 3.7.101 ghi quyền duyệt theo email (`webNguoi`, `webPhieu`), web ghi quyết định, app mở lên thì đưa vào hồ sơ. Duyệt không cần máy nào mở app. Gửi mới, gửi lại, rút cần một máy đang mở app 3.7.101. Hai file này không nằm trong `renderer/`, `npm run sync-web` không ghi đè.

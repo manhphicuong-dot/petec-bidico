@@ -1,17 +1,72 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function daDangNhap() {
-      return request.auth != null && request.auth.token.email != null;
-    }
-    function laNhanVien() {
-      return daDangNhap() &&
-        exists(/databases/$(database)/documents/users/$(request.auth.token.email.lower()));
+    function daVao() { return request.auth != null && request.auth.token.email_verified == true; }
+    function toi() { return request.auth.token.email.lower(); }
+
+    // Danh sách phê duyệt của riêng từng người. App ghi, web chỉ đọc bản của mình.
+    function maToi() { return 'id_' + toi().toUtf8().toBase64().replace('=', '').replace('[+]', '-').replace('/', '_'); }
+    function hoSoToi() { return get(/databases/$(database)/documents/users/$(maToi())).data; }
+    function laLanhDao() {
+      return daVao() && (toi() == 'manhphicuong@gmail.com'
+        || (hoSoToi().get('active', true) != false
+          && (hoSoToi().get('role', '') == 'admin' || int(hoSoToi().get('level', 99)) <= 2)));
     }
 
-    // Chỉ nhân viên có email trong danh sách Nhân sự (collection `users`) mới được đọc/ghi dữ liệu
-    match /{document=**} {
-      allow read, write: if laNhanVien();
+    match /users/{ma} {
+      allow get: if daVao() && (ma == maToi() || laLanhDao());
+      allow list: if laLanhDao();
     }
+    match /settings/{ma} {
+      allow get: if ma == 'id_bWFpbg' && laLanhDao();
+    }
+    match /{bang}/{ma} {
+      allow read: if bang in ['documents', 'folders', 'handoverLogs', 'borrowLogs', 'workflowTemplates', 'mindMaps', 'activityLogs', 'docEditGrants', 'approvals', 'nghiPhep', 'pheDuyet', 'vanPhongPham'] && laLanhDao();
+    }
+
+    match /webNguoi/{email} {
+      allow get: if daVao() && email == toi();
+    }
+
+    // Yêu cầu đang chờ, kèm email được duyệt ở từng bước. App ghi, người duyệt chỉ thêm được quyết định của chính mình.
+    match /webPhieu/{ma} {
+      function b() { return 'b' + string(resource.data.buoc); }
+      function q() { return request.resource.data.qd[b()]; }
+      allow read: if daVao() && toi() in resource.data.xem;
+      allow update: if daVao()
+        && exists(/databases/$(database)/documents/webNguoi/$(toi()))
+        && resource.data.tt == 'cho' && resource.data.khoa == ''
+        && toi() in resource.data.nguoi[b()]
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['qd', 'buoc', 'tt', 'co'])
+        && request.resource.data.co == true
+        && request.resource.data.qd.diff(resource.data.qd).affectedKeys() == [b()].toSet()
+        && !(b() in resource.data.qd)
+        && q().keys().hasOnly(['ai', 'viec', 'chu', 'luc', 'ma']) && q().keys().hasAll(['ai', 'viec', 'chu', 'luc', 'ma'])
+        && q().ai == toi() && q().luc == request.time
+        && q().chu is string && q().chu.size() <= 1900
+        && ((q().viec == 'duyet' && q().ma.matches('^[1-9][0-9]{5}$')
+              && request.resource.data.buoc == resource.data.buoc + 1
+              && request.resource.data.tt == (resource.data.buoc + 1 == resource.data.so ? 'xong' : 'cho'))
+          || ((q().viec == 'tra' || (q().viec == 'tuchoi' && resource.data.tuchoi == true))
+              && q().ma == '' && q().chu.size() > 0
+              && request.resource.data.buoc == resource.data.buoc
+              && request.resource.data.tt == q().viec));
+    }
+
+    // Gửi mới, gửi lại, rút từ web: để lại lời nhắn đứng tên mình, app đang mở sẽ làm.
+    match /webDuyet/{ma} {
+      allow create: if daVao()
+        && request.resource.data.keys().hasOnly(['email', 'nguoi', 'ten', 'p', 'tt', 'luc'])
+        && request.resource.data.email == toi()
+        && request.resource.data.tt == 'cho'
+        && request.resource.data.luc == request.time
+        && request.resource.data.ten in ['pheDuyetGuiLai', 'pheDuyetRut', 'pheDuyetGui']
+        && request.resource.data.nguoi is string && request.resource.data.nguoi.size() < 200
+        && request.resource.data.p is string && request.resource.data.p.size() < 30000;
+      allow get: if daVao() && resource.data.email == toi();
+      allow delete: if daVao() && resource.data.email == toi() && resource.data.tt == 'cho';
+    }
+
+    // Mọi bảng khác: trình duyệt không đọc, không ghi. App dùng khóa quản trị nên không bị ảnh hưởng.
   }
 }

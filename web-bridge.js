@@ -1,7 +1,8 @@
 // Cầu nối Web dùng Firebase Web SDK v10 — đọc/ghi chung 100% collection Firestore với bản Windows
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getFirestore, collection, doc, getDoc, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { taoPheDuyet } from './phe-duyet-web.js?v=1';
 
 const cfg = (window.VGG_WEB_CONFIG && window.VGG_WEB_CONFIG.firebaseConfig) || {};
 let app = null, auth = null, db = null;
@@ -32,14 +33,17 @@ const fsGet = async (col, id) => {
   const snap = await getDoc(doc(db, col, String(id)));
   return snap.exists() ? snap.data() : null;
 };
-const fsSet = async (col, id, data) => {
-  if (!db) throw new Error('Chưa điền firebaseConfig trong github/web-config.js');
-  await setDoc(doc(db, col, String(id)), data, { merge: true });
-};
-const fsDel = async (col, id) => {
-  if (!db) throw new Error('Chưa điền firebaseConfig trong github/web-config.js');
-  await deleteDoc(doc(db, col, String(id)));
-};
+// App lưu mỗi bản ghi dưới mã "id_" + base64url của tên
+const maApp = (id) => 'id_' + btoa(String.fromCharCode(...new TextEncoder().encode(String(id)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const CHI_TRONG_APP = 'Việc này làm trong app trên máy tính.';
+const pheDuyet = taoPheDuyet({
+  projectId: cfg.projectId,
+  nguoiDung: () => currentAuthUser,
+  baoTin: (tieuDe, ds) => { if (window.Swal) window.Swal.fire({ title: tieuDe, text: ds.join('\n'), icon: 'warning', confirmButtonText: 'Đóng' }); else alert(tieuDe + '\n' + ds.join('\n')); }
+});
+// Các cột app dùng cho danh sách Công văn (DOC_LIST_FIELDS trong src/firebaseBackend.js)
+const COT_HO_SO = ['_order', 'sku', 'loaiCongVan', 'soCongVan', 'tenCongVan', 'noiDung', 'noiDungCongVan', 'coQuanBanHanh', 'ngayBanHanh', 'nguoiBanGiao', 'nguoiGiaoNhan', 'ngayTiepNhan', 'phuongThuc', 'ngayGioGiaoNhan', 'luuY', 'folderCode', 'offlineLoc', 'fileUrl', 'thoiGianTao', 'createdAt', 'soBanDienTu', 'soBanGiayGoc', 'soBanCongChung', 'kyXacNhan', 'fileName', 'parentSku', 'hasAiJson', 'giaTriTaiChinh', 'soBanPhoto', 'attachments', 'extraAttachments', 'revisions', 'ownerDeptCode', 'shareScope', 'sharedDepts', 'viTri', 'nguoiDang'];
+const biChan = (e) => e && (e.ma === 403 || e.code === 'permission-denied');
 
 const gonMa = (v) => String(v || '').replace(/\s/g, '').toUpperCase();
 const gonSo = (v) => String(v || '').replace(/\D/g, '');
@@ -49,7 +53,7 @@ async function layNguoiHienTai(usersCache = null) {
   if (!currentAuthUser || !currentAuthUser.email) return null;
   const email = currentAuthUser.email.trim().toLowerCase();
   let u = null;
-  try { u = await fsGet('users', email); } catch (_e) {}
+  try { u = await fsGet('users', maApp(email)); } catch (_e) {}
   if (!u && Array.isArray(usersCache)) {
     u = usersCache.find((x) => String(x.email || '').trim().toLowerCase() === email) || null;
   }
@@ -64,6 +68,7 @@ async function layNguoiHienTai(usersCache = null) {
 }
 
 const WEB_RPC = {
+  ...pheDuyet.rpc,
   async getStatus() {
     await authReady;
     return {
@@ -82,7 +87,7 @@ const WEB_RPC = {
     const currentUser = await layNguoiHienTai(users);
     const realAdmin = Boolean(currentUser && currentUser.role === 'admin');
     return {
-      hasAnyUser: users.length > 0,
+      hasAnyUser: users.length > 0 || Boolean(currentUser && !currentUser.unregistered),
       currentUser,
       realAdmin,
       activeTestEmail: '',
@@ -98,27 +103,27 @@ const WEB_RPC = {
     return { isRegistered: !u.unregistered, ...u };
   },
   async getUsersList() { return await fsList('users'); },
-  async saveUserAccount(u) {
-    const email = String((u && u.email) || '').trim().toLowerCase();
-    if (!email) throw new Error('Thiếu email nhân sự.');
-    await fsSet('users', email, { ...u, email });
-    return { ok: true };
+  async saveUserAccount() { throw new Error(CHI_TRONG_APP); },
+  async deleteUserAccount() { throw new Error(CHI_TRONG_APP); },
+  // Luật Firestore cho lãnh đạo và quản trị đọc toàn bộ. Người khác thấy hồ sơ kèm các yêu cầu đang chờ mình
+  async getDocuments() {
+    await authReady;
+    if (!currentAuthUser) return [];
+    let ds;
+    try { ds = await pheDuyet.docBang('documents', COT_HO_SO); }
+    catch (e) { if (!biChan(e)) throw e; return await pheDuyet.hoSoKem().catch(() => []); }
+    const thuTu = (d) => Number(d._order) || Date.parse(d.createdAt || d.thoiGianTao || '') || 0;
+    return ds.map((d) => ({ ...d, noiDungCongVan: d.noiDungCongVan || d.noiDung || '', nguoiBanGiao: d.nguoiBanGiao || d.nguoiGiaoNhan || '', hasAiJson: Boolean(d.hasAiJson) })).sort((a, b) => thuTu(b) - thuTu(a));
   },
-  async deleteUserAccount(email) {
-    const e = String(email || '').trim().toLowerCase();
-    if (e) await fsDel('users', e);
-    return { ok: true };
-  },
-  async getDocuments() { return await fsList('documents'); },
-  async getFolders() { return await fsList('folders'); },
-  async getSettingsData() { return (await fsGet('config', 'settings')) || {}; },
-  async saveSettingsData(data) { await fsSet('config', 'settings', data || {}); return { ok: true }; },
-  async getWorkflowTemplates() { return await fsList('workflow_templates').catch(() => []); },
-  async getHandoverLogs() { return await fsList('handover_logs').catch(() => []); },
-  async getBorrowLogs() { return await fsList('borrow_logs').catch(() => []); },
-  async getActivityLogs() { return await fsList('activity_logs').catch(() => []); },
-  async getDocEditGrants() { return await fsList('doc_edit_grants').catch(() => []); },
-  async getMindMaps() { return await fsList('mind_maps').catch(() => []); },
+  async getFolders() { await authReady; return await fsList('folders').catch((e) => { if (biChan(e)) return []; throw e; }); },
+  async getSettingsData() { await authReady; return (await fsGet('settings', maApp('main')).catch((e) => { if (biChan(e)) return null; throw e; })) || {}; },
+  async saveSettingsData() { throw new Error(CHI_TRONG_APP); },
+  async getWorkflowTemplates() { return await fsList('workflowTemplates').catch(() => []); },
+  async getHandoverLogs() { return await fsList('handoverLogs').catch(() => []); },
+  async getBorrowLogs() { return await fsList('borrowLogs').catch(() => []); },
+  async getActivityLogs() { return await fsList('activityLogs').catch(() => []); },
+  async getDocEditGrants() { const ra = {}; for (const x of await fsList('docEditGrants').catch(() => [])) if (x.sku) ra[String(x.sku).trim().toUpperCase()] = x.assignedEditors || []; return ra; },
+  async getMindMaps() { return await fsList('mindMaps').catch(() => []); },
   async getDriveFolderUrl() { return { url: '' }; },
   async layPheDuyetCan() { return []; },
   async layBanGiu() { return null; },
@@ -147,7 +152,7 @@ const WEB_RPC = {
       return { valid: false, code: upper, scannedAt: now, message: `Mã ${upper} là của bước ${b}/${stepAp.steps.length}, "${stepAp.title}". Yêu cầu này chưa được duyệt đủ các bước.` };
     }
 
-    const nghiPhep = await fsList('nghi_phep').catch(() => []);
+    const nghiPhep = await fsList('nghiPhep').catch(() => []);
     for (const v of nghiPhep) {
       if (v.tt === 'xoa') continue;
       if (v.bgdDuyet && gonSo(v.bgdDuyet.ma) === num) {
@@ -158,11 +163,11 @@ const WEB_RPC = {
       }
     }
 
-    const pheDuyet = await fsList('phe_duyet').catch(() => []);
+    const pheDuyet = await fsList('pheDuyet').catch(() => []);
     const pd = pheDuyet.find((x) => gonSo(x.ma) === num || gonMa(x.ma) === upper);
     if (pd) return { valid: true, code: upper, scannedAt: now, scanHistory: [], proposal: { approvalCode: upper, title: pd.ten || 'Yêu cầu phê duyệt', requesterName: (pd.nguoiGui && pd.nguoiGui.ten) || '', requesterStaffCode: '', amount: pd.tien || 0, steps: [{ roleTitle: (pd.nguoiDuyet && pd.nguoiDuyet.chuc) || 'Người duyệt', actedBy: pd.ai || '', actedAt: pd.luc || '' }] } };
 
-    const vpp = await fsList('van_phong_pham').catch(() => []);
+    const vpp = await fsList('vanPhongPham').catch(() => []);
     const kv = vpp.find((x) => gonSo(x.ma) === num);
     if (kv) return { valid: true, code: num, scannedAt: now, scanHistory: [], proposal: { approvalCode: num, title: kv.tenFile ? `Bảng báo giá VPP (${kv.tenFile})` : 'Tổng hợp văn phòng phẩm', requesterName: kv.guiTen || '', requesterStaffCode: '', amount: 0, steps: [{ roleTitle: 'Người duyệt VPP', actedBy: kv.duyetTen || '', actedAt: kv.lucDuyet || kv.luc || '' }] } };
 
@@ -190,6 +195,7 @@ const bridgeImpl = {
   logoutGoogle: async () => {
     if (auth) await signOut(auth);
     currentAuthUser = null;
+    pheDuyet.quen();
     return { ok: true };
   },
   saveConfig: async () => ({ ok: true }),
