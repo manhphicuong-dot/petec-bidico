@@ -148,37 +148,6 @@ function initKhoiNuoc(luoi) {
   const di = () => { if (!raf) { truoc = performance.now(); raf = requestAnimationFrame(khung); } };
   const chuot = (e) => { if (lang.matches || e.pointerType === 'touch') return; mx = e.clientX; my = e.clientY; ngam = true; di(); };
   const nghi = () => { khoi.forEach((o) => { o.to = NHA; o.lenTo = 1; }); ngam = false; di(); };
-  const nghieng = (e) => {
-    if (lang.matches || e.gamma == null || e.beta == null) return;
-    const gx = Math.max(-38, Math.min(38, e.gamma)) / 38;
-    const gy = Math.max(-38, Math.min(38, (e.beta - 40))) / 38;
-    const mag = Math.min(1, Math.hypot(gx, gy));
-    if (mag < 0.12) return;
-    const g = Math.atan2(-gy, -gx);
-    khoi.forEach((o) => { o.to = g; o.lenTo = 0.75 + 0.45 * mag; });
-    ngam = false;
-    di();
-  };
-  let daXinNghieng = false;
-  const xinNghieng = () => {
-    if (daXinNghieng) return;
-    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-      DeviceOrientationEvent.requestPermission().then((st) => {
-        if (st === 'granted') {
-          daXinNghieng = true;
-          addEventListener('deviceorientation', nghieng, { passive: true });
-          removeEventListener('touchend', xinNghieng);
-          removeEventListener('click', xinNghieng);
-        }
-      }).catch(() => {});
-    }
-  };
-  if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission !== 'function') {
-    addEventListener('deviceorientation', nghieng, { passive: true });
-  } else if (typeof DeviceOrientationEvent !== 'undefined') {
-    addEventListener('touchend', xinNghieng, { passive: true });
-    addEventListener('click', xinNghieng, { passive: true });
-  }
   let veRaf = 0;
   const veDan = () => {
     cancelAnimationFrame(veRaf);
@@ -202,7 +171,7 @@ function initKhoiNuoc(luoi) {
   let hen = 0; const veHet = () => { clearTimeout(hen); hen = setTimeout(veDan, khoi[0].P ? 90 : 0); };
   const ro = new ResizeObserver(veHet); ro.observe(luoi);
   addEventListener('pointermove', chuot, { passive: true }); document.documentElement.addEventListener('pointerleave', nghi);
-  return () => { cancelAnimationFrame(raf); cancelAnimationFrame(veRaf); clearTimeout(hen); ro.disconnect(); removeEventListener('pointermove', chuot); removeEventListener('deviceorientation', nghieng); removeEventListener('touchend', xinNghieng); removeEventListener('click', xinNghieng); document.documentElement.removeEventListener('pointerleave', nghi); };
+  return () => { cancelAnimationFrame(raf); cancelAnimationFrame(veRaf); clearTimeout(hen); ro.disconnect(); removeEventListener('pointermove', chuot); document.documentElement.removeEventListener('pointerleave', nghi); };
 }
 
 function prewarmKhoiNuoc(dsPhong) {
