@@ -28,6 +28,8 @@ export function taoPheDuyet({ projectId, nguoiDung, baoTin }) {
     if (n.fields.may) localStorage.setItem('may', gt(n.fields.may));
     return S;
   }
+  // Phiếu văn phòng phẩm của từng phòng không lưu mã trong hồ sơ, nên không hiện mã
+  const coMa = (id) => !String(id).startsWith('vpp:P|');
   async function layPheDuyet() {
     const [, p] = await Promise.all([docNguoi(), goi(':runQuery', { method: 'POST', body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'webPhieu' }], where: { fieldFilter: { field: { fieldPath: 'xem' }, op: 'ARRAY_CONTAINS', value: { stringValue: email() } } } } }) })]);
     P = new Map(p.filter((x) => x.document).map(({ document: d }) => { const v = gt({ mapValue: d }); return [v.ma, { ...v, ten: d.name, moc: d.updateTime }]; }));
@@ -38,7 +40,7 @@ export function taoPheDuyet({ projectId, nguoiDung, baoTin }) {
       if (y.tt !== 'cho') return y;
       const d = P.get(y.id), { qb, ...z } = y;
       if (!d || d.v !== String(y.moc || '')) return { ...z, q: '' };   // app đang cập nhật yêu cầu này
-      z.b = z.b.map((b, i) => { const q = d.qd['b' + i]; return q ? { ...b, tt: q.viec, ai: ten.get(q.ai) || q.ai, luc: q.luc, chu: q.chu, ma: q.ma } : b; });
+      z.b = z.b.map((b, i) => { const q = d.qd['b' + i]; return q ? { ...b, tt: q.viec, ai: ten.get(q.ai) || q.ai, luc: q.luc, chu: q.chu, ma: coMa(y.id) ? q.ma : '' } : b; });
       z.tt = d.tt; z.i = Math.min(d.buoc, z.b.length - 1);
       z.q = d.tt === 'cho' && (d.nguoi['b' + d.buoc] || []).includes(email()) ? (qb ? qb[d.buoc] : y.q) || '' : '';
       return z;
@@ -74,7 +76,7 @@ export function taoPheDuyet({ projectId, nguoiDung, baoTin }) {
     }
     goiMay();
     const kq = await layPheDuyet(), z = kq.ds.find((x) => x.id === p.id);
-    kq.bao = viec === 'tra' ? 'Đã trả lại để sửa.' : viec === 'tuchoi' ? 'Đã từ chối.' : `Mã duyệt ${ma}. ${het ? 'Đã duyệt xong.' : `Đã chuyển sang ${z && z.b[z.i] ? z.b[z.i].ten : 'bước sau'}.`}`;
+    kq.bao = viec === 'tra' ? 'Đã trả lại để sửa.' : viec === 'tuchoi' ? 'Đã từ chối.' : `${coMa(p.id) ? `Mã duyệt ${ma}. ` : ''}${het ? 'Đã duyệt xong.' : `Đã chuyển sang ${z && z.b[z.i] ? z.b[z.i].ten : 'bước sau'}.`}`;
     return kq;
   }
 
@@ -109,6 +111,15 @@ export function taoPheDuyet({ projectId, nguoiDung, baoTin }) {
     return { ...await layPheDuyet(), bao };
   };
 
+  // Tra mã trong các yêu cầu của người này, kể cả lượt vừa duyệt trên web chưa vào hồ sơ
+  async function timMa(ma) {
+    const so = (v) => String(v || '').replace(/\s/g, ''), { ds } = await layPheDuyet();
+    const y = ds.find((x) => x.b.some((b) => b.tt === 'duyet' && so(b.ma) === ma));
+    if (!y) return ds.some((x) => x.b.some((b) => (b.ls || []).some((l) => so(l.ma) === ma))) ? { loi: `Mã ${ma} đã hết hiệu lực vì nội dung được sửa và duyệt lại.` } : null;
+    if (y.tt !== 'xong') return { loi: `Mã ${ma} là của bước ${y.b.findIndex((b) => so(b.ma) === ma) + 1}/${y.b.length}, "${y.ten}". Yêu cầu này chưa được duyệt đủ các bước.` };
+    return { phieu: { approvalCode: ma, title: y.ten, requesterName: y.gui.ten, requesterStaffCode: '', amount: y.tien || 0, steps: y.b.filter((b) => b.tt === 'duyet').map((b) => ({ roleTitle: b.chuc || '', actedBy: b.ai || b.ten, actedByCode: '', actedAt: b.luc })) } };
+  }
+
   // Hồ sơ kèm các yêu cầu đang chờ người này, để mở được file ngay trong lúc duyệt
   async function hoSoKem() {
     const s = S || await docNguoi();
@@ -125,5 +136,5 @@ export function taoPheDuyet({ projectId, nguoiDung, baoTin }) {
     } while (trang);
     return ra;
   }
-  return { docBang, hoSoKem, docNguoi, quen: () => { S = null; P = new Map(); }, rpc: { layPheDuyet, pheDuyetXuLy, pheDuyetGui: quaApp('pheDuyetGui'), pheDuyetGuiLai: quaApp('pheDuyetGuiLai'), pheDuyetRut: quaApp('pheDuyetRut'), pheDuyetCaiDat: async () => { throw new Error('Đổi quy trình làm trong app trên máy tính.'); } } };
+  return { docBang, hoSoKem, timMa, docNguoi, quen: () => { S = null; P = new Map(); }, rpc: { layPheDuyet, pheDuyetXuLy, pheDuyetGui: quaApp('pheDuyetGui'), pheDuyetGuiLai: quaApp('pheDuyetGuiLai'), pheDuyetRut: quaApp('pheDuyetRut'), pheDuyetCaiDat: async () => { throw new Error('Đổi quy trình làm trong app trên máy tính.'); } } };
 }

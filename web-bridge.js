@@ -2,7 +2,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { getFirestore, collection, doc, getDoc, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-import { taoPheDuyet } from './phe-duyet-web.js?v=1';
+import { taoPheDuyet } from './phe-duyet-web.js?v=2';
 
 const cfg = (window.VGG_WEB_CONFIG && window.VGG_WEB_CONFIG.firebaseConfig) || {};
 let app = null, auth = null, db = null;
@@ -142,7 +142,14 @@ const WEB_RPC = {
     const upper = gonMa(code), num = gonSo(code);
     const now = new Date().toISOString();
 
-    const approvals = await fsList('approvals').catch(() => []);
+    await authReady;
+    const cuaToi = await pheDuyet.timMa(upper).catch((e) => { if (e.mang) throw e; return null; });
+    if (cuaToi) return cuaToi.phieu ? { valid: true, code: upper, scannedAt: now, scanHistory: [], proposal: cuaToi.phieu } : { valid: false, code: upper, scannedAt: now, message: cuaToi.loi };
+
+    // Phần dưới chỉ Ban lãnh đạo và quản trị đọc được
+    let chan = false;
+    const approvals = await fsList('approvals').catch((e) => { chan = biChan(e); return []; });
+    if (chan) return { valid: false, code: upper, scannedAt: now, message: `Không tìm thấy mã duyệt "${upper}" trong các yêu cầu của bạn. Mã của người khác thì bạn kiểm tra trong app.` };
     const ap = approvals.find((x) => gonMa(x.approvalCode) === upper);
     if (ap) return { valid: true, code: ap.approvalCode, scannedAt: now, scanHistory: [], proposal: ap };
 
@@ -155,6 +162,8 @@ const WEB_RPC = {
     const nghiPhep = await fsList('nghiPhep').catch(() => []);
     for (const v of nghiPhep) {
       if (v.tt === 'xoa') continue;
+      const luot = Array.isArray(v.duyet) ? v.duyet : [], k = luot.findIndex((x) => num && gonSo(x.ma) === num);
+      if (k >= 0) return { valid: true, code: num, scannedAt: now, scanHistory: [], proposal: { approvalCode: num, title: `Đơn xin nghỉ phép — ${v.ten}`, requesterName: v.ten, requesterStaffCode: v.phong || '', amount: 0, steps: luot.slice(0, k + 1).map((x) => ({ roleTitle: x.cot === 'bgd' ? 'Ban Tổng Giám Đốc' : 'Trưởng phòng', actedBy: x.ten, actedByCode: '', actedAt: x.luc })) } };
       if (v.bgdDuyet && gonSo(v.bgdDuyet.ma) === num) {
         return { valid: true, code: num, scannedAt: now, scanHistory: [], proposal: { approvalCode: num, title: `Đơn xin nghỉ phép — ${v.ten}`, requesterName: v.ten, requesterStaffCode: v.phong || '', amount: 0, steps: [{ roleTitle: 'Trưởng phòng', actedBy: v.tpDuyet ? v.tpDuyet.ten : '', actedAt: v.tpDuyet ? v.tpDuyet.luc : '' }, { roleTitle: 'Ban Tổng Giám Đốc', actedBy: v.bgdDuyet.ten, actedAt: v.bgdDuyet.luc }] } };
       }
@@ -163,8 +172,8 @@ const WEB_RPC = {
       }
     }
 
-    const pheDuyet = await fsList('pheDuyet').catch(() => []);
-    const pd = pheDuyet.find((x) => gonSo(x.ma) === num || gonMa(x.ma) === upper);
+    const rieng = await fsList('pheDuyet').catch(() => []);
+    const pd = rieng.find((x) => gonSo(x.ma) === num || gonMa(x.ma) === upper);
     if (pd) return { valid: true, code: upper, scannedAt: now, scanHistory: [], proposal: { approvalCode: upper, title: pd.ten || 'Yêu cầu phê duyệt', requesterName: (pd.nguoiGui && pd.nguoiGui.ten) || '', requesterStaffCode: '', amount: pd.tien || 0, steps: [{ roleTitle: (pd.nguoiDuyet && pd.nguoiDuyet.chuc) || 'Người duyệt', actedBy: pd.ai || '', actedAt: pd.luc || '' }] } };
 
     const vpp = await fsList('vanPhongPham').catch(() => []);
